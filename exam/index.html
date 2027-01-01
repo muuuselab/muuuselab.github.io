@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>醫考一點通｜護理師・醫事放射師國考刷題</title>
+<meta name="description" content="一價全包的護理師與醫事放射師國考刷題：免費即時解析、錯題本、弱點分析、模擬考。NT$199/月，不拆賣、不賣幣、零廣告。">
+<style>
+:root{--bg:#eef2f1;--card:#fff;--ink:#17201e;--mut:#5c6b67;--line:#d8e0dd;--teal:#0f766e;--teal2:#0b5e57;--tealbg:#e0efec;--blue:#2f5d8a;--amber:#a16207;--amberbg:#fff4e0;--red:#b42318;--redbg:#fdecea;--green:#15803d;--greenbg:#e7f6ec;--r:20px;--sh:0 8px 28px rgba(15,60,55,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 110px}
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(238,242,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;letter-spacing:.02em;white-space:nowrap}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#14b8a6);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:var(--sh)}
+.logo small{display:block;font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.18em}
+.topnav{display:flex;gap:6px;margin-left:auto}
+.topnav button{min-height:48px;padding:10px 16px;border-radius:999px;font-weight:800;color:var(--mut)}
+.topnav button.on{background:var(--teal);color:#fff}
+.topcta{min-height:48px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;white-space:nowrap}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .85fr;gap:22px;padding:34px 0 8px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--tealbg);color:var(--teal2);font-weight:900;font-size:14px;padding:7px 14px;border-radius:999px}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.15;font-weight:900;letter-spacing:-.01em;margin:16px 0 12px}
+h1 .hl{color:var(--teal);background:linear-gradient(transparent 62%,#bfe6df 62%)}
+.lead{font-size:19px;color:var(--mut);max-width:34em}
+.lead b{color:var(--ink)}
+.catswitch{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin:24px 0 14px;max-width:520px;box-shadow:var(--sh)}
+.catswitch button{flex:1;min-height:54px;border-radius:999px;font-weight:900;font-size:18px;color:var(--mut);transition:.2s}
+.catswitch button.on{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.35)}
+.ctarow{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn{white-space:nowrap;min-height:56px;padding:14px 28px;border-radius:16px;font-weight:900;font-size:18px;display:inline-flex;align-items:center;gap:9px;justify-content:center;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(15,118,110,.32)}
+.btn-p:hover{background:var(--teal2)}
+.btn-s{background:#fff;color:var(--teal2);border:2px solid var(--teal)}
+.btn-g{background:var(--tealbg);color:var(--teal2)}
+.btn-dark{background:var(--ink);color:#fff}
+.trustline{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;color:var(--mut);font-size:15px;font-weight:700}
+.trustline span::before{content:"✓ ";color:var(--teal);font-weight:900}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--sh)}
+.panel h3{font-size:19px;font-weight:900}
+.today{display:flex;align-items:center;gap:20px}
+.ringwrap{position:relative;width:118px;height:118px;flex:none}.ring{width:118px;height:118px}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .bgc{stroke:var(--tealbg)}
+.ring .fgc{stroke:var(--teal);transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .6s}
+.ringtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ringtxt b{font-size:30px;display:block;line-height:1.1}
+.ringtxt span{font-size:13px;color:var(--mut);font-weight:800}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:var(--bg);border-radius:16px;padding:14px 10px;text-align:center}
+.stat b{font-size:26px;display:block;line-height:1.15}
+.stat span{font-size:13px;color:var(--mut);font-weight:800}
+.task{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px dashed var(--line);min-height:56px}
+.task:last-child{border-bottom:0}
+.task .box{width:30px;height:30px;flex:none;border-radius:9px;border:2px solid var(--teal);display:grid;place-items:center;color:#fff;font-weight:900}
+.task.done .box{background:var(--teal)}
+.task.done .tt{color:var(--mut);text-decoration:line-through}
+.task .tt{font-weight:800;flex:1}
+.task .xp{font-size:13px;font-weight:900;color:var(--amber);background:var(--amberbg);padding:3px 10px;border-radius:999px}
+/* sections */
+section{margin-top:44px}
+.sechead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.sechead h2{font-size:clamp(25px,3.4vw,34px);font-weight:900;line-height:1.25}
+.sechead p{color:var(--mut);font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mode{background:#fff;border:2px solid transparent;border-radius:var(--r);padding:20px 16px;text-align:left;box-shadow:var(--sh);min-height:150px;transition:.15s}
+.mode:hover{border-color:var(--teal);transform:translateY(-2px)}
+.mode .ic{font-size:30px;display:block;margin-bottom:8px}
+.mode b{font-size:19px;display:block}
+.mode span{color:var(--mut);font-size:14px;font-weight:700;line-height:1.45;display:block;margin-top:3px}
+.mode .cnt{margin-top:10px;display:inline-block;background:var(--tealbg);color:var(--teal2);font-weight:900;font-size:13px;padding:2px 10px;border-radius:999px}
+.subj{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.subcard{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--sh);text-align:left;border:2px solid transparent;min-height:132px}
+.subcard:hover{border-color:var(--teal)}
+.subcard b{font-size:18px;line-height:1.4;display:block;min-height:50px}
+.bar{height:10px;background:var(--tealbg);border-radius:99px;overflow:hidden;margin:10px 0 7px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#14b8a6);border-radius:99px;transition:width .5s}
+.bar i.low{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.submeta{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--mut)}
+.submeta .acc{color:var(--teal2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.searchrow{display:flex;gap:10px}
+.searchrow input{flex:1;min-height:56px;border:2px solid var(--line);border-radius:16px;padding:12px 18px;font-size:17px;background:#fff;min-width:0}
+.searchrow input:focus{outline:3px solid #bfe6df;border-color:var(--teal)}
+.result{padding:14px 4px;border-bottom:1px dashed var(--line);display:flex;gap:12px;align-items:center}
+.result:last-child{border-bottom:0}
+.result .q{flex:1;font-weight:700}
+.tag{font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px;background:var(--tealbg);color:var(--teal2);white-space:nowrap}
+.tag.amber{background:var(--amberbg);color:var(--amber)}
+.tag.blue{background:#e3edf7;color:var(--blue)}
+.mini{min-height:48px;padding:9px 18px;border-radius:12px;background:var(--teal);color:#fff;font-weight:900;white-space:nowrap}
+.mini.ghost{background:var(--tealbg);color:var(--teal2)}
+.paper{display:flex;align-items:center;gap:14px;padding:16px 4px;border-bottom:1px dashed var(--line)}
+.paper:last-child{border-bottom:0}
+.paper .yr{width:62px;height:62px;flex:none;border-radius:16px;background:var(--tealbg);color:var(--teal2);display:grid;place-items:center;font-weight:900;font-size:19px;text-align:center;line-height:1.15}
+.paper .yr small{font-size:11px}
+.paper .info{flex:1;min-width:0}
+.paper b{display:block}
+.paper span{color:var(--mut);font-size:14px;font-weight:700}
+.weakrow{margin:16px 0}
+.weakrow .wr-head{display:flex;justify-content:space-between;gap:10px;font-weight:900;flex-wrap:wrap}
+.weakrow .wr-head span{color:var(--mut);font-size:14px}
+.nextbox{background:var(--amberbg);border-radius:16px;padding:16px 18px;margin-top:16px}
+.nextbox b{color:var(--amber)}
+/* pricing */
+.pricegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.price{background:#fff;border-radius:24px;padding:26px;box-shadow:var(--sh);border:2px solid var(--line);display:flex;flex-direction:column}
+.price.hot{border-color:var(--teal);position:relative}
+.price .badge{position:absolute;top:-15px;left:24px;background:var(--teal);color:#fff;font-weight:900;font-size:14px;padding:4px 14px;border-radius:999px}
+.price h3{font-size:20px;font-weight:900}
+.price .amt{font-size:44px;font-weight:900;line-height:1.15;margin:8px 0 2px}
+.price .amt small{font-size:17px;color:var(--mut)}
+.price .per{color:var(--mut);font-weight:700;font-size:15px}
+.price ul{list-style:none;margin:16px 0 20px;flex:1}
+.price li{padding:7px 0 7px 30px;position:relative;font-weight:700}
+.price li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:900}
+.price li.no{color:var(--mut)}
+.price li.no::before{content:"—";color:var(--mut)}
+.anchor{background:var(--ink);color:#fff;border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:16px}
+.anchor b{font-size:22px}
+.anchor p{color:#c8d6d2;font-weight:700}
+.anchor .big{font-size:40px;font-weight:900;white-space:nowrap}
+.anchor .big s{color:#8fa8a2;font-size:24px}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh);font-size:16px}
+table.cmp th,table.cmp td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{background:var(--teal);color:#fff;font-size:17px}
+table.cmp th:first-child{background:var(--teal2)}
+table.cmp td:first-child{font-weight:900;width:24%}
+table.cmp .yes{color:var(--green);font-weight:900}
+table.cmp .no2{color:var(--red);font-weight:800}
+.faq{background:#fff;border-radius:18px;box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
+.faq button{width:100%;min-height:60px;text-align:left;padding:16px 20px;font-weight:900;font-size:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq .a{display:none;padding:0 20px 18px;color:var(--mut);font-weight:600}
+.faq.open .a{display:block}
+.legal{background:var(--tealbg);border-radius:20px;padding:22px 24px}
+.legal b{color:var(--teal2)}
+/* practice */
+.view{display:none}
+.view.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.phead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 14px}
+.phead h2{font-size:27px;font-weight:900}
+.phead .sp{flex:1}
+.progress{height:12px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#14b8a6);transition:width .4s}
+.qcard{background:#fff;border-radius:26px;padding:28px;box-shadow:var(--sh);margin-top:16px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.qmeta .sp{flex:1}
+.iconbtn{min-width:52px;min-height:52px;border-radius:14px;background:var(--bg);font-size:21px;display:grid;place-items:center;padding:6px 12px;font-weight:900}
+.iconbtn.on{background:var(--amberbg)}
+.qtext{font-size:clamp(20px,2.6vw,25px);font-weight:900;line-height:1.55;margin-bottom:20px}
+.opts{display:grid;gap:12px}
+.opt{min-height:64px;text-align:left;border:2px solid var(--line);border-radius:16px;padding:15px 18px;font-size:18px;font-weight:700;display:flex;gap:14px;align-items:center;background:#fff;transition:.15s;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt .k{width:38px;height:38px;flex:none;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:900}
+.opt.sel{border-color:var(--blue);background:#eef4fa}
+.opt.sel .k{background:var(--blue);color:#fff}
+.opt.right{border-color:var(--green);background:var(--greenbg)}
+.opt.right .k{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--redbg);animation:shake .35s}
+.opt.wrong .k{background:var(--red);color:#fff}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.exp{margin-top:20px;border-radius:18px;padding:20px;display:none}
+.exp.show{display:block;animation:fade .3s}
+.exp.ok{background:var(--greenbg)}
+.exp.bad{background:var(--redbg)}
+.exp h4{font-size:19px;font-weight:900;margin-bottom:6px}
+.exp .point{margin-top:12px;background:#fff;border-radius:12px;padding:12px 16px;font-weight:800}
+.exp .src{margin-top:10px;font-size:14px;color:var(--mut);font-weight:700}
+.qfoot{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.qfoot .btn{flex:1;min-width:150px}
+.notebox{margin-top:16px;display:none}
+.notebox.show{display:block}
+.notebox textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:14px;padding:12px 16px;resize:vertical}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.chip{min-height:50px;padding:10px 20px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:900;color:var(--mut)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+select.subsel{min-height:50px;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:900;background:#fff;max-width:100%}
+.empty{text-align:center;padding:44px 20px;color:var(--mut);font-weight:800}
+.empty .big{font-size:46px;display:block;margin-bottom:8px}
+.listcard{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--sh);margin-bottom:14px}
+.listcard .q{font-weight:900;font-size:18px;margin:8px 0}
+.listcard .ans{color:var(--green);font-weight:900}
+.listcard .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.timer{font-size:24px;font-weight:900;background:var(--ink);color:#fff;border-radius:14px;padding:8px 20px;font-variant-numeric:tabular-nums}
+.timer.low{background:var(--red)}
+.scorehero{text-align:center;padding:34px 20px}
+.scorehero .score{font-size:76px;font-weight:900;line-height:1;color:var(--teal)}
+.rankbar{height:16px;background:linear-gradient(90deg,#f59e0b,#14b8a6,var(--teal));border-radius:99px;position:relative;margin:26px 6px 8px}
+.rankbar .pin{position:absolute;top:-9px;width:34px;height:34px;border-radius:50%;background:#fff;border:4px solid var(--ink);transform:translateX(-50%)}
+.noteitem{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:var(--sh);margin-bottom:12px}
+.noteitem p{font-weight:700;white-space:pre-wrap}
+.noteitem .meta{color:var(--mut);font-size:13px;font-weight:800;margin-top:6px}
+textarea.newnote{width:100%;min-height:92px;border:2px solid var(--line);border-radius:16px;padding:14px 16px;resize:vertical;background:#fff}
+footer{margin-top:56px;color:var(--mut);font-size:14px;font-weight:600;border-top:1px solid var(--line);padding-top:22px}
+/* bottom nav */
+.botnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.botnav .in{display:grid;grid-template-columns:repeat(5,1fr);max-width:560px;margin:0 auto}
+.botnav button{min-height:58px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;font-weight:900;color:var(--mut)}
+.botnav button .ic{font-size:22px;line-height:1}
+.botnav button.on{color:var(--teal2);background:var(--tealbg)}
+/* modal + toast */
+.modal{display:none;position:fixed;inset:0;z-index:80;background:rgba(23,32,30,.55);place-items:center;padding:20px}
+.modal.show{display:grid}
+.modal .box{background:#fff;border-radius:26px;padding:30px;max-width:460px;width:100%;text-align:center;animation:fade .25s}
+.modal h3{font-size:24px;font-weight:900;margin-bottom:8px}
+.modal p{color:var(--mut);font-weight:700}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:900;padding:14px 24px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){
+ .hero{grid-template-columns:1fr}
+ .modes{grid-template-columns:repeat(3,1fr)}
+ .grid2,.pricegrid{grid-template-columns:1fr}
+ .grid3{grid-template-columns:1fr}
+ .anchor{grid-template-columns:1fr}
+}
+@media(max-width:700px){.topnav{display:none}}
+@media(max-width:640px){
+ body{font-size:16px}
+ .wrap{padding:0 16px 120px}
+ .topin{padding:10px 16px}
+ .topcta{padding:9px 14px;font-size:15px}
+ .logo small{display:none}
+ .hero{padding-top:22px}
+ .modes{grid-template-columns:repeat(2,1fr)}
+ .mode{min-height:132px;padding:16px 14px}
+ .mode:last-child{grid-column:span 2}
+ .botnav{display:block}
+ .qcard{padding:20px 16px}
+ .opt{font-size:17px;min-height:60px}
+ .ctarow .btn{flex:1}
+ table.cmp{font-size:14px}
+ table.cmp th,table.cmp td{padding:12px 10px}
+ .stat b{font-size:22px}
+ .today{gap:14px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <button class="logo" onclick="go('home')" aria-label="回首頁"><span class="mark">✓</span><span>醫考一點通<small>EXAM FOCUS</small></span></button>
+    <nav class="topnav" id="topnav">
+      <button data-v="home" class="on" onclick="go('home')">首頁</button>
+      <button data-v="practice" onclick="go('practice')">刷題</button>
+      <button data-v="mock" onclick="go('mock')">模擬考</button>
+      <button data-v="wrong" onclick="go('wrong')">錯題本</button>
+      <button data-v="me" onclick="go('me')">我的</button>
+    </nav>
+    <button class="topcta" onclick="openUnlock('NT$199/月 一價全包')">NT$199 全包</button>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- ============ HOME ============ -->
+<div class="view on" id="view-home">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">護理師 × 醫事放射師・專為醫事國考而做</span>
+      <h1>打開就刷，<br>答完<span class="hl">立刻懂</span>。</h1>
+      <p class="lead">不用先搞懂五種幣、不用 VIP 和詳解卡分開買。<b>逐題即時批改＋解析免費就給</b>，錯題自動收好，弱點直接告訴你下一步練什麼。一價 <b>NT$199/月</b> 全包，零廣告。</p>
+      <div class="catswitch" role="tablist" aria-label="選擇類科">
+        <button id="cat-nurse" class="on" onclick="setCat('nurse')">🩺 護理師</button>
+        <button id="cat-radio" onclick="setCat('radio')">☢️ 醫事放射師</button>
+      </div>
+      <div class="ctarow">
+        <button class="btn btn-p" onclick="startPractice('today')">▶ 今日20題・開始</button>
+        <button class="btn btn-s" onclick="go('mock')">模擬考</button>
+      </div>
+      <div class="trustline"><span>免費版含即時解析</span><span>不拆賣・不賣幣</span><span>零廣告</span><span>紀錄永久保存</span></div>
+    </div>
+    <div class="panel">
+      <div class="today">
+        <div class="ringwrap">
+          <svg class="ring" viewBox="0 0 118 118"><circle class="bgc" cx="59" cy="59" r="50"></circle><circle class="fgc" id="ringfg" cx="59" cy="59" r="50" stroke-dasharray="314" stroke-dashoffset="120"></circle></svg>
+          <div class="ringtxt"><b id="todayNum">18</b><span>今日題數 / 20</span></div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <h3>今天的進度</h3>
+          <p style="color:var(--mut);font-weight:700" id="todayHint">再刷 2 題就達標，連續學習不中斷。</p>
+          <button class="mini" style="margin-top:10px" onclick="startPractice('today')">繼續刷題 →</button>
+        </div>
+      </div>
+      <div class="statgrid">
+        <div class="stat"><b id="stStreak">6 天</b><span>連續學習</span></div>
+        <div class="stat"><b id="stAcc">—</b><span>整體正確率</span></div>
+        <div class="stat"><b id="stWrong">0</b><span>錯題待克服</span></div>
+      </div>
+      <h3 style="margin-top:20px">今日打卡任務</h3>
+      <div id="taskList"></div>
+      <p style="font-size:13px;color:var(--mut);font-weight:700;margin-top:8px">＊預覽版統計為示範數據，你的作答會即時更新並存在本機。</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="sechead"><div><h2>五種刷法，一鍵開始</h2><p>不用學模式名詞，選一個就刷；解析每一題都免費看。</p></div></div>
+    <div class="modes">
+      <button class="mode" onclick="startPractice('seq')"><span class="ic">📚</span><b>循序刷題</b><span>照科目順序一題一題打底</span><span class="cnt" id="cntSeq"></span></button>
+      <button class="mode" onclick="startPractice('random')"><span class="ic">🎲</span><b>自由隨機</b><span>全科隨機抽題，碎片時間快刷</span><span class="cnt">隨機出題</span></button>
+      <button class="mode" onclick="document.getElementById('subjSec').scrollIntoView({behavior:'smooth'})"><span class="ic">🎯</span><b>主題練習</b><span>挑一科專攻，看強弱主題</span><span class="cnt" id="cntSubj"></span></button>
+      <button class="mode" onclick="startPractice('wrong')"><span class="ic">🔁</span><b>錯題重練</b><span>只練錯過的，練到克服為止</span><span class="cnt" id="cntWrong"></span></button>
+      <button class="mode" onclick="startPractice('fav')"><span class="ic">⭐</span><b>我的收藏</b><span>星號題目集中複習</span><span class="cnt" id="cntFav"></span></button>
+    </div>
+  </section>
+
+  <section id="subjSec">
+    <div class="sechead"><div><h2 id="subjTitle">護理師科目</h2><p>點科目直接練該科；正確率來自你的作答紀錄。</p></div></div>
+    <div class="subj" id="subjGrid"></div>
+  </section>
+
+  <section>
+    <div class="grid2">
+      <div class="panel">
+        <h3>🔍 搜尋題目關鍵字</h3>
+        <p style="color:var(--mut);font-weight:700;margin:6px 0 14px">輸入考點，例如「胰島素」「半衰期」「壓傷」。</p>
+        <div class="searchrow">
+          <input id="searchInput" type="search" placeholder="輸入關鍵字…" onkeydown="if(event.key==='Enter')doSearch()">
+          <button class="btn btn-p" style="min-height:56px" onclick="doSearch()">搜尋</button>
+        </div>
+        <div id="searchResults"></div>
+      </div>
+      <div class="panel">
+        <h3>📄 歷屆試題</h3>
+        <p style="color:var(--mut);font-weight:700;margin:6px 0 6px">正式版收錄考選部公開歷屆試題（合法來源，見下方說明）。預覽版以自製範例題示範整卷流程。</p>
+        <div id="paperList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid2">
+      <div class="panel">
+        <h3>📊 弱點分析</h3>
+        <p style="color:var(--mut);font-weight:700">不是只給你分數，每個弱點旁邊就是下一步。</p>
+        <div id="weakList"></div>
+        <div class="nextbox" id="nextBox"></div>
+      </div>
+      <div class="panel">
+        <h3>🏁 落點示意</h3>
+        <p style="color:var(--mut);font-weight:700">安靜的進步感：跟及格線比，不跟陌生人比。排名預設關閉，想比再開。</p>
+        <div class="rankbar"><div class="pin" id="rankPin" style="left:68%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:900;color:var(--mut)"><span>還在暖身</span><span>及格線附近</span><span>穩定領先</span></div>
+        <div class="statgrid">
+          <div class="stat"><b id="rankPR">PR 68</b><span>落點示意</span></div>
+          <div class="stat"><b id="rankGap">—</b><span>距穩定及格</span></div>
+          <div class="stat"><b>示範</b><span>數據性質</span></div>
+        </div>
+        <button class="btn btn-g" style="width:100%;margin-top:16px" onclick="toast('排名預設關閉。正式版可自行開啟同類科排名。')">開啟排名（預設關閉）</button>
+        <div class="legal" style="margin-top:16px"><b>題源合法說明</b><br>依著作權法第 9 條，依法令舉行之考試試題不得為著作權標的；正式版歷屆試題取自考選部公開資料，<b>正確答案為國考公布答案，詳解為 AI 即時解題說明</b>，不抄襲任何競品詳解。預覽版題目為自製範例題，非歷屆試題。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="sechead"><div><h2>一價全包，不玩拆賣</h2><p>10 秒看懂要付多少、含什麼。沒有幣、沒有鑽石、沒有隱藏版。</p></div></div>
+    <div class="pricegrid">
+      <div class="price">
+        <h3>免費版</h3>
+        <div class="amt">NT$0</div>
+        <p class="per">先刷了再說，不用綁卡</p>
+        <ul>
+          <li>每日 20 題，含逐題即時解析</li>
+          <li>錯題本＋收藏＋個人筆記</li>
+          <li>弱點分析與下一步建議</li>
+          <li class="no">歷屆整卷與模擬考限額</li>
+          <li class="no">紀錄保存 30 天</li>
+        </ul>
+        <button class="btn btn-s" onclick="startPractice('today')">免費開始刷</button>
+      </div>
+      <div class="price hot">
+        <span class="badge">最多人選</span>
+        <h3>全包月費</h3>
+        <div class="amt">NT$199<small> /月</small></div>
+        <p class="per">護理師＋放射師雙類科都含</p>
+        <ul>
+          <li>無限刷題＋全部詳解（不拆軸）</li>
+          <li>歷屆整卷＋模擬考＋成績單</li>
+          <li>弱點分析、落點、錯題克服追蹤</li>
+          <li>紀錄永久保存、零廣告</li>
+          <li>續訂前主動提醒，一鍵取消</li>
+        </ul>
+        <button class="btn btn-p" onclick="openUnlock('全包月費 NT$199/月')">解鎖全包 NT$199/月</button>
+      </div>
+      <div class="price">
+        <h3>90 天衝刺包</h3>
+        <div class="amt">NT$399<small> /90天</small></div>
+        <p class="per">約 NT$133/月，考季一次到位</p>
+        <ul>
+          <li>全包月費的全部功能</li>
+          <li>依考試日自動排衝刺進度</li>
+          <li>考前 7 天弱點總複習包</li>
+          <li>到期自動停，不怕忘記取消</li>
+        </ul>
+        <button class="btn btn-dark" onclick="openUnlock('90 天衝刺包 NT$399')">解鎖衝刺包 NT$399</button>
+      </div>
+    </div>
+    <div class="anchor">
+      <div><b>同樣的完整功能，別人要分開買兩份。</b><p>阿摩組合包 NT$440/33 天（VIP NT$140＋詳解卡 NT$300 分拆販售）；我們一價 NT$199/月，刷題與詳解一次到位。</p></div>
+      <div class="big"><s>NT$440</s> → NT$199</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><div><h2>跟阿摩比，差在哪？</h2><p>功能他們有的我們都有；差別在價格結構、解析門檻與手機體驗。</p></div></div>
+    <div style="overflow-x:auto;border-radius:20px">
+    <table class="cmp">
+      <tr><th>項目</th><th>醫考一點通</th><th>阿摩線上測驗</th></tr>
+      <tr><td>價格</td><td><span class="yes">NT$199/月一價全包</span>，雙類科都含</td><td>組合包 NT$440/33 天，VIP 與詳解卡<span class="no2">分拆販售</span></td></tr>
+      <tr><td>逐題即時解析</td><td><span class="yes">免費版就給</span>，答完立刻看</td><td>逐題模式為 VIP 功能，免費版整卷交卷才對答案</td></tr>
+      <tr><td>詳解方式</td><td>AI 即時解題＋國考正確答案對照，標示需自行查證</td><td>UGC 詳解為主，品質參差、靠讚數排序</td></tr>
+      <tr><td>虛擬貨幣</td><td><span class="yes">沒有</span>，不用換算</td><td>Y 幣、鑽石、點數多種單位並存</td></tr>
+      <tr><td>廣告</td><td><span class="yes">全站零廣告</span></td><td>免費版含廣告，手機版較多</td></tr>
+      <tr><td>弱點分析</td><td>免費可看，每個弱點直接接「練 10 題」</td><td>個人分析／落點鎖 VIP</td></tr>
+      <tr><td>學習紀錄</td><td>付費永久保存，免費 30 天</td><td>免費 30 天、VIP 365 天</td></tr>
+      <tr><td>開始刷題</td><td><span class="yes">首屏一鍵</span>（≤2 次點擊）</td><td>選群組→類科→科目→模式→設定</td></tr>
+      <tr><td>類科範圍</td><td>專注護理師＋醫事放射師，窄而深</td><td>全類科海量題庫，廣而全</td></tr>
+    </table>
+    </div>
+    <p style="color:var(--mut);font-size:14px;font-weight:700;margin-top:10px">對照依阿摩公開定價頁與使用手冊（2026-12-31 查證）；阿摩為其商標，本站與阿摩無關。</p>
+  </section>
+
+  <section>
+    <div class="sechead"><div><h2>常見問題</h2></div></div>
+    <div id="faqList"></div>
+  </section>
+
+  <footer>
+    醫考一點通（預覽版）・題目為自製範例題，非歷屆試題；正式版歷屆試題來源為考選部公開資料，詳解為 AI 解題說明，僅供參考，請自行查證。內容僅供備考學習，不保證及格；臨床處置請依現行指引與醫囑。付費按鈕為示意，不會收款。
+  </footer>
+</div>
+
+<!-- ============ PRACTICE ============ -->
+<div class="view" id="view-practice">
+  <div class="phead"><h2>刷題</h2><span class="tag" id="pCatTag"></span><span class="sp"></span><button class="mini ghost" onclick="go('home')">← 回首頁</button></div>
+  <div class="chips" id="modeChips">
+    <button class="chip" data-m="seq" onclick="startPractice('seq')">📚 循序</button>
+    <button class="chip" data-m="random" onclick="startPractice('random')">🎲 自由隨機</button>
+    <button class="chip" data-m="topic" onclick="startPractice('topic')">🎯 主題</button>
+    <button class="chip" data-m="wrong" onclick="startPractice('wrong')">🔁 錯題重練</button>
+    <button class="chip" data-m="fav" onclick="startPractice('fav')">⭐ 收藏</button>
+    <select class="subsel" id="topicSel" aria-label="主題科目"></select>
+  </div>
+  <div style="display:flex;justify-content:space-between;font-weight:900;color:var(--mut);margin-bottom:8px"><span id="pModeLabel">循序刷題</span><span id="pCount"></span></div>
+  <div class="progress"><i id="pBar" style="width:0%"></i></div>
+  <div id="pArea"></div>
+</div>
+
+<!-- ============ MOCK ============ -->
+<div class="view" id="view-mock">
+  <div class="phead"><h2>模擬考</h2><span class="tag blue">整卷計時・交卷看成績單</span><span class="sp"></span><span class="timer" id="mockTimer" style="display:none">10:00</span></div>
+  <div id="mockArea"></div>
+</div>
+
+<!-- ============ WRONG ============ -->
+<div class="view" id="view-wrong">
+  <div class="phead"><h2>錯題本</h2><span class="tag amber" id="wrongCntTag"></span><span class="sp"></span><button class="btn btn-p" style="min-height:52px" onclick="startPractice('wrong')">🔁 全部重練</button></div>
+  <p style="color:var(--mut);font-weight:700;margin-bottom:16px">答錯自動收進來；重練答對就移出，練到「已克服」為止。收藏題也在下方。</p>
+  <div id="wrongList"></div>
+  <h2 style="font-size:24px;font-weight:900;margin:30px 0 14px">⭐ 我的收藏</h2>
+  <div id="favList"></div>
+</div>
+
+<!-- ============ ME ============ -->
+<div class="view" id="view-me">
+  <div class="phead"><h2>我的學習</h2><span class="tag" id="meCatTag"></span><span class="sp"></span>
+    <div class="catswitch" style="margin:0;max-width:360px;flex:1">
+      <button id="cat2-nurse" onclick="setCat('nurse')">🩺 護理師</button>
+      <button id="cat2-radio" onclick="setCat('radio')">☢️ 放射師</button>
+    </div>
+  </div>
+  <div class="statgrid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+    <div class="stat" style="background:#fff;box-shadow:var(--sh)"><b id="meToday">—</b><span>今日題數</span></div>
+    <div class="stat" style="background:#fff;box-shadow:var(--sh)"><b id="meStreak">—</b><span>連續天數</span></div>
+    <div class="stat" style="background:#fff;box-shadow:var(--sh)"><b id="meAcc">—</b><span>整體正確率</span></div>
+    <div class="stat" style="background:#fff;box-shadow:var(--sh)"><b id="meTotal">—</b><span>累計作答</span></div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="panel"><h3>📊 各科正確率與弱點</h3><div id="meWeak"></div><div class="nextbox" id="meNext"></div></div>
+    <div class="panel">
+      <h3>✅ 打卡任務</h3><div id="meTasks"></div>
+      <h3 style="margin-top:22px">🏁 落點示意</h3>
+      <div class="rankbar"><div class="pin" id="meRankPin" style="left:68%"></div></div>
+      <p style="color:var(--mut);font-weight:700" id="meRankTxt"></p>
+      <button class="btn btn-p" style="width:100%;margin-top:14px" onclick="openUnlock('全包月費 NT$199/月')">解鎖全包 NT$199/月</button>
+      <button class="btn btn-g" style="width:100%;margin-top:10px" onclick="resetDemo()">重設示範數據</button>
+    </div>
+  </div>
+  <section>
+    <div class="sechead"><div><h2>📝 個人筆記</h2><p>存在這台裝置（localStorage），考前速覽用。</p></div></div>
+    <textarea class="newnote" id="newNote" placeholder="寫下你的口訣、易錯點、考前提醒…"></textarea>
+    <button class="btn btn-p" style="margin-top:12px" onclick="addNote()">＋ 新增筆記</button>
+    <div id="noteList" style="margin-top:18px"></div>
+  </section>
+</div>
+</main>
+
+<nav class="botnav"><div class="in" id="botnav">
+  <button data-v="home" class="on" onclick="go('home')"><span class="ic">🏠</span>首頁</button>
+  <button data-v="practice" onclick="go('practice')"><span class="ic">✏️</span>刷題</button>
+  <button data-v="mock" onclick="go('mock')"><span class="ic">⏱️</span>模擬考</button>
+  <button data-v="wrong" onclick="go('wrong')"><span class="ic">🔁</span>錯題</button>
+  <button data-v="me" onclick="go('me')"><span class="ic">👤</span>我的</button>
+</div></nav>
+
+<div class="modal" id="unlockModal" onclick="if(event.target===this)closeUnlock()">
+  <div class="box">
+    <div style="font-size:46px">🔓</div>
+    <h3 id="unlockTitle">解鎖全包</h3>
+    <p>這是預覽版示意按鈕，<b>不會收款</b>。正式版將串接金流（信用卡／超商代碼），續訂前主動提醒、一鍵取消。</p>
+    <button class="btn btn-p" style="width:100%;margin-top:20px" onclick="closeUnlock();toast('預覽版：未收款，功能已全開試用')">知道了，繼續試用</button>
+    <button class="btn btn-g" style="width:100%;margin-top:10px" onclick="closeUnlock()">先免費刷</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 資料：自製範例題（非歷屆試題），解析原創 ================= */
+const CATS={nurse:{name:"護理師",icon:"🩺",subjects:["基礎醫學","內外科護理學","產兒科護理學","精神科與社區衛生護理學","基本護理學與護理行政"]},
+radio:{name:"醫事放射師",icon:"☢️",subjects:["醫學物理學與輻射安全","放射線診斷原理與技術學","放射線治療原理與技術學","核子醫學診療原理與技術學","放射線器材學（含 CT/MRI）"]}};
+const Q=[
+{id:"n1",cat:"nurse",sub:"基礎醫學",topic:"內分泌",q:"胰島素主要由胰臟蘭氏小島的哪一種細胞分泌？",opts:["α 細胞","β 細胞","δ 細胞","PP 細胞"],ans:1,exp:"β 細胞分泌胰島素，負責降低血糖；α 細胞分泌升糖素（glucagon）升高血糖，兩者互相拮抗調節。δ 細胞分泌生長抑素。",point:"口訣：β＝胰島素降血糖，α＝升糖素升血糖。"},
+{id:"n2",cat:"nurse",sub:"基礎醫學",topic:"電解質",q:"正常成人血清鉀離子濃度範圍約為下列何者？",opts:["2.0–3.0 mEq/L","3.5–5.0 mEq/L","5.5–6.5 mEq/L","135–145 mEq/L"],ans:1,exp:"血清鉀正常約 3.5–5.0 mEq/L；135–145 是血清鈉的範圍。鉀過高或過低都可能引起心律不整，是國考高頻數值。",point:"鉀 3.5–5.0、鈉 135–145，兩個一起背。"},
+{id:"n3",cat:"nurse",sub:"基礎醫學",topic:"心臟解剖",q:"左心室收縮時，血液經由哪一個瓣膜進入主動脈？",opts:["二尖瓣","三尖瓣","主動脈瓣","肺動脈瓣"],ans:2,exp:"左心房→二尖瓣→左心室→主動脈瓣→主動脈。右側則是三尖瓣與肺動脈瓣。瓣膜功能是防止血液逆流。",point:"左心出口＝主動脈瓣；右心出口＝肺動脈瓣。"},
+{id:"n4",cat:"nurse",sub:"內外科護理學",topic:"糖尿病",q:"糖尿病病人出現冒冷汗、手抖，血糖 62 mg/dL 且意識清楚，護理師第一步應給予？",opts:["注射胰島素","約 15 公克快速吸收醣類（如葡萄糖錠或果汁）","大量飲水","立即禁食觀察"],ans:1,exp:"低血糖（<70 mg/dL）且意識清楚、能吞嚥時，依 15-15 原則給 15 公克快速醣類，15 分鐘後複測血糖。意識不清才考慮靜脈葡萄糖或升糖素。",point:"低血糖 15-15：15 克醣、15 分鐘複測。"},
+{id:"n5",cat:"nurse",sub:"內外科護理學",topic:"心衰竭",q:"心衰竭病人居家自我監測，下列哪一項最能早期發現體液滯留惡化？",opts:["每日固定時間量體重","每週量一次血壓","記錄食慾變化","觀察指甲顏色"],ans:0,exp:"短期體重快速增加（如 2–3 天增加 1.5–2 公斤）常代表體液滯留，是心衰竭惡化的早期警訊，應每日晨起如廁後、早餐前固定量測並記錄。",point:"心衰竭看體重：短時間變重＝水留住了。"},
+{id:"n6",cat:"nurse",sub:"內外科護理學",topic:"術後照護",q:"手術後鼓勵病人早期下床活動，主要目的不包括下列何者？",opts:["促進肺部擴張、預防肺塌陷","促進腸蠕動恢復","預防深部靜脈栓塞","提高傷口感染率以刺激免疫"],ans:3,exp:"早期活動可預防肺部併發症、腸阻塞與深部靜脈栓塞，並促進循環與傷口癒合；提高感染率不是目的，反而應避免。",point:"術後三防：防肺塌陷、防腸阻塞、防血栓。"},
+{id:"n7",cat:"nurse",sub:"產兒科護理學",topic:"母乳哺育",q:"產後最初幾天分泌的初乳，下列敘述何者正確？",opts:["量多且含水量最高","富含免疫球蛋白 IgA，有助新生兒免疫保護","應擠出丟棄不可餵食","顏色清澈如水"],ans:1,exp:"初乳量少、濃稠偏黃，富含 IgA 與免疫細胞，被稱為新生兒的第一劑疫苗，應鼓勵餵食而非丟棄。",point:"初乳＝第一劑疫苗，IgA 是主角。"},
+{id:"n8",cat:"nurse",sub:"產兒科護理學",topic:"新生兒黃疸",q:"新生兒接受光照治療（phototherapy）時，護理重點包括下列何者？",opts:["遮蓋眼睛保護視網膜","穿厚衣物保暖避免光線直射皮膚","限制餵食以減少排便","不需監測體溫"],ans:0,exp:"光照治療需讓皮膚充分暴露於光線下，同時以眼罩保護眼睛，並監測體溫、水分與排便（膽紅素經糞便排出），鼓勵持續餵食。",point:"光照治療：露皮膚、護眼睛、勤餵食、監體溫。"},
+{id:"n9",cat:"nurse",sub:"產兒科護理學",topic:"孕期營養",q:"懷孕前及懷孕初期補充葉酸，主要目的是預防胎兒下列何種問題？",opts:["先天性心臟病","神經管缺陷（如脊柱裂）","唐氏症","唇顎裂"],ans:1,exp:"葉酸參與 DNA 合成與神經管閉合，孕前至懷孕初期補充可降低神經管缺陷風險；唐氏症屬染色體異常，與葉酸無關。",point:"葉酸防神經管缺陷，孕前就要開始吃。"},
+{id:"n10",cat:"nurse",sub:"精神科與社區衛生護理學",topic:"自殺評估",q:"憂鬱症病人表示「活著沒意思」，護理師最適切的回應是？",opts:["轉移話題聊開心的事","直接而同理地詢問是否有自殺想法與計畫","保證不會告訴任何人","責備病人不珍惜生命"],ans:1,exp:"直接詢問自殺意念、計畫與手段不會「提醒」病人自殺，反而是風險評估的必要步驟；同時表達同理、確保安全並通報團隊，不承諾保密。",point:"自殺評估要直接問：想法、計畫、手段。"},
+{id:"n11",cat:"nurse",sub:"精神科與社區衛生護理學",topic:"社區預防",q:"施打疫苗在三段五級預防中屬於下列何者？",opts:["健康促進","特殊保護","早期診斷早期治療","復健"],ans:1,exp:"初段預防包含健康促進（一般性）與特殊保護（針對特定疾病，如疫苗、戴安全帽）；早期診斷治療屬次段，復健屬三段。",point:"疫苗＝特殊保護，屬於初段預防。"},
+{id:"n12",cat:"nurse",sub:"精神科與社區衛生護理學",topic:"幻聽照護",q:"思覺失調症病人表示聽到有人命令他，護理師最適當的回應是？",opts:["與病人爭辯「根本沒有聲音」","承認其感受、評估內容與安全，並引導回到現實活動","假裝也聽到聲音陪他聊","立即約束病人"],ans:1,exp:"不爭辯、不附和幻覺內容；先同理感受、評估命令性幻聽的安全風險，再以現實導向活動轉移注意力，必要時通報團隊。",point:"幻聽三原則：不同意、不爭辯、先顧安全。"},
+{id:"n13",cat:"nurse",sub:"基本護理學與護理行政",topic:"給藥安全",q:"給藥的「五對」原則不包括下列何者？",opts:["對的病人","對的藥物與劑量","對的途徑與時間","對的家屬在場"],ans:3,exp:"五對為病人、藥物、劑量、途徑、時間，給藥前須核對醫囑與藥物標籤；家屬在場不是五對項目。",point:"五對：人、藥、量、路、時。"},
+{id:"n14",cat:"nurse",sub:"基本護理學與護理行政",topic:"壓傷預防",q:"預防長期臥床病人發生壓傷，下列措施何者最重要？",opts:["定時翻身並使用減壓輔具","按摩已發紅的骨突處促進循環","保持皮膚潮濕柔軟","減少蛋白質攝取"],ans:0,exp:"壓傷源於長時間壓力，定時翻身（約每 2 小時）、減壓床墊與保持皮膚清潔乾燥是核心；發紅骨突不可按摩，營養（蛋白質）不足反而增加風險。",point:"防壓傷：勤翻身、減壓、乾爽、營養夠。"},
+{id:"n15",cat:"nurse",sub:"基本護理學與護理行政",topic:"護理過程",q:"護理過程的正確順序為下列何者？",opts:["診斷→評估→計畫→執行→評值","評估→診斷→計畫→執行→評值","計畫→評估→執行→診斷→評值","評估→計畫→診斷→評值→執行"],ans:1,exp:"護理過程五步驟：評估、護理診斷、計畫、執行、評值，評值後再回到評估形成循環。",point:"評、診、計、執、值——先評估才有診斷。"},
+{id:"r1",cat:"radio",sub:"醫學物理學與輻射安全",topic:"輻防原則",q:"輻射防護的 ALARA 原則指的是下列何者？",opts:["劑量越高影像越好","在合理可行範圍內使輻射劑量儘量低","只使用鉛衣即可完全防護","劑量低於限值就不用記錄"],ans:1,exp:"ALARA＝As Low As Reasonably Achievable，在考量社會與經濟因素下使劑量合理抑低；符合限值不等於可以不優化。",point:"ALARA＝合理抑低，不是零劑量也不是達標就好。"},
+{id:"r2",cat:"radio",sub:"醫學物理學與輻射安全",topic:"距離平方反比",q:"與輻射源的距離增加為原來的 2 倍，劑量率約變為原來的多少？",opts:["1/2","1/4","1/8","不變"],ans:1,exp:"劑量率與距離平方成反比，距離加倍→劑量率降為 1/4。時間、距離、屏蔽是外曝防護三原則，距離是最便宜有效的手段。",point:"距離加倍，劑量剩四分之一。"},
+{id:"r3",cat:"radio",sub:"醫學物理學與輻射安全",topic:"半衰期",q:"核醫常用核種 Tc-99m 的物理半衰期約為多少？",opts:["約 110 分鐘","約 6 小時","約 8 天","約 30 年"],ans:1,exp:"Tc-99m 半衰期約 6.02 小時，適合當日造影與輻防管理；110 分鐘是 F-18，8 天是 I-131，30 年約為 Cs-137。",point:"Tc-99m 六小時、F-18 兩小時、I-131 八天。"},
+{id:"r4",cat:"radio",sub:"放射線診斷原理與技術學",topic:"X 光參數",q:"一般 X 光攝影中，提高管電壓 kVp 的主要效果是？",opts:["穿透力增加、影像對比降低","穿透力降低、對比增加","只增加檢查時間","使影像放大"],ans:0,exp:"kVp 決定 X 光能量與穿透力，提高 kVp 使更多射線穿透組織、散射增加，影像對比下降；mAs 主要影響射線量與影像濃度／雜訊。",point:"kVp 管穿透與對比，mAs 管量與濃度。"},
+{id:"r5",cat:"radio",sub:"放射線診斷原理與技術學",topic:"CT 值",q:"CT 影像中，水的 HU 值（Hounsfield unit）定義為多少？",opts:["-1000","0","+100","+1000"],ans:1,exp:"HU 以水為 0、空氣約 -1000、緻密骨可達 +1000 以上。核醫用 CT 每日品保水假體 CT 值標準常以 0±7 HU 檢視。",point:"水 0、空氣 -1000、骨頭 +1000。"},
+{id:"r6",cat:"radio",sub:"放射線診斷原理與技術學",topic:"MRI 訊號",q:"未加脂肪抑制的 T1 加權 MRI 影像中，脂肪組織通常呈現？",opts:["低訊號（黑）","高訊號（亮）","與水完全相同","無訊號空洞"],ans:1,exp:"脂肪 T1 短，在 T1 加權影像呈高訊號（亮）；水／腦脊髓液在 T1 偏暗、T2 偏亮，是判讀加權的基本功。",point:"T1 脂肪亮、水暗；T2 水亮。"},
+{id:"r7",cat:"radio",sub:"放射線治療原理與技術學",topic:"治療設備",q:"現代放射治療最常用的直線加速器（LINAC）主要產生下列何種射線？",opts:["高能光子與電子射束","α 粒子","中子射束為主","紫外線"],ans:0,exp:"LINAC 加速電子撞擊靶產生高能 X 光（光子）治療深部腫瘤，也可直接使用電子射束治療淺部病灶。",point:"LINAC＝光子打深、電子打淺。"},
+{id:"r8",cat:"radio",sub:"放射線治療原理與技術學",topic:"分次治療",q:"放射治療採分次照射（fractionation）的主要生物學理由不包括？",opts:["讓正常組織有時間修復","腫瘤細胞再氧合提高敏感度","細胞週期再分布","讓腫瘤有時間長大"],ans:3,exp:"分次治療利用正常組織修復、腫瘤再氧合與細胞週期再分布等效應，提高治療比；讓腫瘤長大不是目的，療程過長反而可能降低控制率。",point:"分次四效應：修復、再氧合、再分布、再增殖（要避免拖長）。"},
+{id:"r9",cat:"radio",sub:"放射線治療原理與技術學",topic:"近接治療",q:"近接治療（brachytherapy）的特點是？",opts:["射源置於腫瘤內或緊鄰腫瘤處","射源距離病人 100 公分","只用於診斷造影","不需輻射防護"],ans:0,exp:"近接治療將密封射源置入腫瘤內或體腔緊鄰病灶，利用距離平方反比使腫瘤劑量高、周邊正常組織劑量快速下降；仍須嚴格輻防。",point:"近接＝射源貼著腫瘤，劑量陡降護正常組織。"},
+{id:"r10",cat:"radio",sub:"核子醫學診療原理與技術學",topic:"PET 藥物",q:"FDG PET 造影主要反映組織的下列何種生理特性？",opts:["葡萄糖代謝活性","骨骼礦物質密度","血流速度","膽汁排泄"],ans:0,exp:"F-18 FDG 是葡萄糖類似物，被細胞攝取後滯留，反映葡萄糖代謝；惡性腫瘤與發炎組織常呈高攝取，判讀須結合臨床。",point:"FDG 看糖代謝，腫瘤與發炎都會亮。"},
+{id:"r11",cat:"radio",sub:"核子醫學診療原理與技術學",topic:"同位素治療",q:"I-131 治療甲狀腺疾病的原理是利用甲狀腺組織的何種特性？",opts:["攝取碘以合成甲狀腺素","分泌胰島素","過濾血液","產生膽汁"],ans:0,exp:"甲狀腺會主動攝取碘，I-131 進入甲狀腺後以 β 射線產生治療劑量；同時發射 γ 射線可供造影，病人需依規定做輻防衛教。",point:"甲狀腺吃碘，I-131 順勢把劑量送進去。"},
+{id:"r12",cat:"radio",sub:"核子醫學診療原理與技術學",topic:"PET 原理",q:"PET 偵測的是正子與電子湮滅後產生的何種訊號？",opts:["一顆 140 keV 光子","兩顆方向約相反的 511 keV 光子","α 粒子","超音波回音"],ans:1,exp:"正子湮滅產生兩顆各 511 keV、方向約 180 度相反的光子，PET 以同時符合偵測定位；140 keV 是 Tc-99m 的 γ 能量，用於 SPECT。",point:"PET 雙光子 511，SPECT 單光子 140。"},
+{id:"r13",cat:"radio",sub:"放射線器材學（含 CT/MRI）",topic:"CT 構造",q:"螺旋 CT（spiral/helical CT）掃描時，下列敘述何者正確？",opts:["X 光管連續旋轉且檢查床同時移動","每切一張必須停床重新定位","不使用偵檢器","病人需旋轉"],ans:0,exp:"螺旋 CT 以滑環技術讓 X 光管連續旋轉、檢查床同步移動，取得容積資料，可重組任意平面影像。",point:"螺旋 CT＝管轉＋床移，連續掃容積。"},
+{id:"r14",cat:"radio",sub:"放射線器材學（含 CT/MRI）",topic:"MRI 構造",q:"MRI 系統中，接收人體發出射頻訊號的組件是？",opts:["梯度線圈","射頻（RF）線圈","準直儀","影像增強器"],ans:1,exp:"RF 線圈發射激發脈衝並接收組織回波訊號，線圈越貼近受檢部位訊噪比越好；梯度線圈負責空間編碼，準直儀是核醫／X 光組件。",point:"RF 線圈收訊號，梯度線圈做定位。"},
+{id:"r15",cat:"radio",sub:"放射線器材學（含 CT/MRI）",topic:"輻防裝備",q:"透視檢查時穿著鉛衣的主要防護對象是？",opts:["病人身上的原射線束","病人身體產生的散射輻射","背景輻射","磁場"],ans:1,exp:"工作人員主要暴露來自病人散射輻射，鉛衣用於衰減散射；原射線束不應直接照射工作人員，仍須配合距離、屏蔽與劑量監測。",point:"鉛衣擋散射，不擋主射束——站位更重要。"}
+];
+const FAQS=[
+["免費版真的能看解析嗎？","能。逐題即時批改＋解析是學習效果的核心，我們不把解析鎖進付費牆。免費版每日 20 題含解析，先刷了再決定要不要升級。"],
+["NT$199 包含什麼？會不會還要另外買詳解？","一價全包：無限刷題、全部詳解、歷屆整卷、模擬考、弱點分析、錯題本，護理師與放射師雙類科都含。沒有幣、沒有鑽石、沒有第二份要買。"],
+["題目來源合法嗎？","依著作權法第 9 條，依法令舉行之考試試題不得為著作權標的。正式版歷屆試題取自考選部公開資料；詳解為 AI 即時解題說明，不抄襲任何競品詳解；AI 解題僅供參考，請自行查證。本預覽版為自製範例題。"],
+["會自動續訂扣款嗎？","月費續訂前會主動提醒，可一鍵取消；90 天衝刺包到期自動停止，不怕考完忘記取消被扣款。"],
+["跟阿摩比，題庫量會不會輸？","阿摩是全類科平台，題量與社群規模我們不硬拚。我們專注護理師與醫事放射師兩類科，把解析品質、弱點處方與手機體驗做到最好，價格只要組合包的一半不到。"],
+["紀錄會保存多久？","付費版永久保存，錯題本與弱點趨勢不會因免費額度被截斷；免費版保存 30 天。"]];
+const PAPERS={nurse:[["115","第 2 次","五科各 50 題・應屆主場"],["115","第 1 次","五科各 50 題"],["114","第 3 次","五科各 50 題"],["114","第 2 次","五科各 50 題"],["114","第 1 次","五科各 50 題"]],
+radio:[["115","第 2 次","各科 80 題"],["115","第 1 次","各科 80 題"],["114","第 2 次","各科 80 題"],["114","第 1 次","各科 80 題"],["113","第 2 次","各科 80 題"]]};
+const TASKS=[["今日刷滿 20 題","+30 XP"],["完成 1 回錯題重練","+20 XP"],["看完 5 題解析","+10 XP"],["完成 1 次模擬考","+50 XP"]];
+
+/* ================= 狀態 ================= */
+const KEY="examfocus_v1";
+function seedStats(){const s={};const demo={nurse:[[42,29],[56,41],[38,24],[30,22],[44,35]],radio:[[48,34],[52,39],[36,25],[58,45],[40,27]]};
+ for(const c in CATS)CATS[c].subjects.forEach((sub,i)=>s[sub]={a:demo[c][i][0],c:demo[c][i][1]});return s}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.stats)S={cat:"nurse",wrong:[],fav:[],notes:[],stats:seedStats(),today:18,streak:6,tasks:[0],seqIdx:{nurse:0,radio:0}};
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const $=id=>document.getElementById(id);
+const catQ=()=>Q.filter(q=>q.cat===S.cat);
+const byId=id=>Q.find(q=>q.id===id);
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+
+/* ================= 導覽 ================= */
+let curView="home";
+function go(v){curView=v;document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="view-"+v));
+ document.querySelectorAll("#topnav button,#botnav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+ if(v==="wrong")renderWrong(); if(v==="me")renderMe(); if(v==="mock"&&!mock.on)renderMockHome();
+ window.scrollTo({top:0,behavior:"smooth"})}
+function setCat(c){S.cat=c;save();renderAll();toast("已切換為"+CATS[c].icon+" "+CATS[c].name)}
+
+/* ================= 首頁渲染 ================= */
+function accOf(sub){const s=S.stats[sub];return s&&s.a?Math.round(s.c/s.a*100):0}
+function overall(){let a=0,c=0;CATS[S.cat].subjects.forEach(s=>{a+=S.stats[s].a;c+=S.stats[s].c});return{a,c,p:a?Math.round(c/a*100):0}}
+function renderAll(){
+ ["nurse","radio"].forEach(c=>{$("cat-"+c).classList.toggle("on",S.cat===c);$("cat2-"+c).classList.toggle("on",S.cat===c)});
+ const ov=overall(),wrongN=S.wrong.filter(id=>byId(id)&&byId(id).cat===S.cat).length,favN=S.fav.filter(id=>byId(id)&&byId(id).cat===S.cat).length;
+ $("todayNum").textContent=S.today;
+ $("ringfg").style.strokeDashoffset=314*(1-Math.min(S.today,20)/20);
+ $("todayHint").textContent=S.today>=20?"今日目標達成，太強了！可以挑戰模擬考。":"再刷 "+(20-S.today)+" 題就達標，連續學習不中斷。";
+ $("stStreak").textContent=S.streak+" 天";$("stAcc").textContent=ov.p+"%";$("stWrong").textContent=wrongN;
+ $("cntSeq").textContent="共 "+catQ().length+" 題範例";$("cntSubj").textContent=CATS[S.cat].subjects.length+" 科";
+ $("cntWrong").textContent=wrongN?wrongN+" 題待克服":"目前沒有錯題";$("cntFav").textContent=favN?favN+" 題已收藏":"尚無收藏";
+ $("subjTitle").textContent=CATS[S.cat].name+"科目";
+ $("subjGrid").innerHTML=CATS[S.cat].subjects.map(sub=>{const p=accOf(sub),n=catQ().filter(q=>q.sub===sub).length;
+  return `<button class="subcard" onclick="startPractice('topic','${sub}')"><b>${sub}</b><div class="bar"><i class="${p<70?'low':''}" style="width:${p}%"></i></div><div class="submeta"><span>正確率 <span class="acc">${p}%</span></span><span>${n} 題範例 →</span></div></button>`}).join("");
+ $("topicSel").innerHTML=CATS[S.cat].subjects.map(s=>`<option>${s}</option>`).join("");
+ $("paperList").innerHTML=PAPERS[S.cat].map(p=>`<div class="paper"><div class="yr"><div>${p[0]}<br><small>年</small></div></div><div class="info"><b>${CATS[S.cat].name} ${p[0]} 年${p[1]} 歷屆試題</b><span>${p[2]}・來源：考選部公開資料（預覽以範例題示範）</span></div><button class="mini" onclick="startMock()">整卷模擬</button></div>`).join("");
+ renderWeak($("weakList"),$("nextBox"));renderTasks($("taskList"));
+ const pr=Math.max(5,Math.min(97,Math.round(ov.p*0.95)));
+ $("rankPin").style.left=pr+"%";$("rankPR").textContent="PR "+pr;
+ $("rankGap").textContent=ov.p>=75?"已達穩定區":"再 +" +(75-ov.p)+"%";
+ $("pCatTag").textContent=CATS[S.cat].icon+" "+CATS[S.cat].name;
+ $("meCatTag").textContent=CATS[S.cat].icon+" "+CATS[S.cat].name;
+}
+function weakSorted(){return CATS[S.cat].subjects.map(s=>({s,p:accOf(s),a:S.stats[s].a})).sort((x,y)=>x.p-y.p)}
+function renderWeak(el,nextEl){
+ el.innerHTML=weakSorted().map(w=>`<div class="weakrow"><div class="wr-head"><span style="color:var(--ink)">${w.s}</span><span>正確率 ${w.p}%・已練 ${w.a} 題</span></div><div class="bar"><i class="${w.p<70?'low':''}" style="width:${w.p}%"></i></div><button class="mini ghost" onclick="startPractice('topic','${w.s}')">練 10 題補強 →</button></div>`).join("");
+ const w=weakSorted()[0];
+ nextEl.innerHTML=`<b>下一步建議：</b>先補「${w.s}」（正確率 ${w.p}%，全科最低）。今天練該科 10 題＋錯題重練 1 回，距離穩定及格最划算。<div style="margin-top:10px"><button class="mini" onclick="startPractice('topic','${w.s}')">現在就練 ${w.s}</button></div>`;
+}
+function renderTasks(el){
+ el.innerHTML=TASKS.map((t,i)=>`<div class="task ${S.tasks.includes(i)?'done':''}"><button class="box" aria-label="打卡" onclick="toggleTask(${i})">${S.tasks.includes(i)?'✓':''}</button><span class="tt">${t[0]}</span><span class="xp">${t[1]}</span></div>`).join("");
+}
+function toggleTask(i){const k=S.tasks.indexOf(i);if(k>=0)S.tasks.splice(k,1);else{S.tasks.push(i);toast("打卡完成 "+TASKS[i][1])}save();renderTasks($("taskList"));renderTasks($("meTasks"))}
+$("faqList").innerHTML=FAQS.map(f=>`<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">${f[0]}<span>＋</span></button><div class="a">${f[1]}</div></div>`).join("");
+function doSearch(){
+ const kw=$("searchInput").value.trim();
+ if(!kw){$("searchResults").innerHTML="";return}
+ const hits=Q.filter(q=>(q.q+q.sub+q.topic+q.exp).includes(kw));
+ $("searchResults").innerHTML=hits.length?hits.map(q=>`<div class="result"><span class="tag ${q.cat==='radio'?'blue':''}">${CATS[q.cat].name}</span><span class="q">${esc(q.q)}<br><small style="color:var(--mut)">${q.sub}・${q.topic}</small></span><button class="mini" onclick="practiceOne('${q.id}')">練這題</button></div>`).join("")
+ :`<div class="empty"><span class="big">🔍</span>找不到「${esc(kw)}」相關範例題，換個關鍵字試試。</div>`;
+}
+
+/* ================= 刷題引擎 ================= */
+let P={queue:[],idx:0,mode:"seq",answered:false,correct:0};
+const MODE_LABEL={today:"今日 20 題",seq:"循序刷題",random:"自由隨機",topic:"主題練習",wrong:"錯題重練",fav:"我的收藏",one:"單題練習"};
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startPractice(mode,sub){
+ let pool=catQ();
+ if(mode==="topic"){const s=sub||$("topicSel").value;pool=pool.filter(q=>q.sub===s);$("topicSel").value=s}
+ if(mode==="wrong")pool=pool.filter(q=>S.wrong.includes(q.id));
+ if(mode==="fav")pool=pool.filter(q=>S.fav.includes(q.id));
+ if(!pool.length){toast(mode==="wrong"?"目前沒有錯題，先去刷幾題吧！":mode==="fav"?"尚無收藏，刷題時點 ☆ 收藏":"此範圍沒有題目");if(mode==="wrong"||mode==="fav")go("practice");renderPracticeEmpty(mode);return}
+ P={queue:(mode==="random"||mode==="today")?shuffle(pool):pool,idx:0,mode,answered:false,correct:0};
+ if(mode==="today")P.queue=P.queue.slice(0,20);
+ go("practice");renderQ();
+}
+function practiceOne(id){const q=byId(id);if(q.cat!==S.cat){S.cat=q.cat;save();renderAll()}P={queue:[q],idx:0,mode:"one",answered:false,correct:0};go("practice");renderQ()}
+function renderPracticeEmpty(mode){
+ document.querySelectorAll("#modeChips .chip").forEach(c=>c.classList.toggle("on",c.dataset.m===mode));
+ $("pModeLabel").textContent=MODE_LABEL[mode];$("pCount").textContent="";$("pBar").style.width="0%";
+ $("pArea").innerHTML=`<div class="qcard empty"><span class="big">${mode==="wrong"?"🎉":"⭐"}</span>${mode==="wrong"?"錯題本是空的，代表最近都答對！":"還沒有收藏題。刷題時點右上角 ☆ 就能收藏。"}<br><br><button class="btn btn-p" onclick="startPractice('seq')">開始循序刷題</button></div>`;
+}
+function renderQ(){
+ const q=P.queue[P.idx];
+ document.querySelectorAll("#modeChips .chip").forEach(c=>c.classList.toggle("on",c.dataset.m===P.mode));
+ $("pModeLabel").textContent=MODE_LABEL[P.mode]+(P.mode==="topic"?"・"+q.sub:"");
+ $("pCount").textContent="第 "+(P.idx+1)+" / "+P.queue.length+" 題";
+ $("pBar").style.width=(P.idx/P.queue.length*100)+"%";
+ P.answered=false;
+ const fav=S.fav.includes(q.id);
+ $("pArea").innerHTML=`<div class="qcard">
+  <div class="qmeta"><span class="tag">${q.sub}</span><span class="tag blue">${q.topic}</span><span class="tag amber">自製範例題・非歷屆試題</span><span class="sp"></span>
+  <button class="iconbtn ${fav?'on':''}" id="favBtn" title="收藏" onclick="toggleFav('${q.id}')">${fav?'⭐':'☆'}</button>
+  <button class="iconbtn" title="筆記" onclick="document.getElementById('qNote').classList.toggle('show')">📝</button></div>
+  <div class="qtext">${esc(q.q)}</div>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" onclick="answer(${i},this)"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+  <div class="exp" id="expBox"></div>
+  <div class="notebox" id="qNote"><textarea id="qNoteText" placeholder="為這題寫筆記（口訣、易錯點）…"></textarea>
+  <button class="mini" style="margin-top:10px" onclick="saveQNote('${q.id}')">儲存筆記</button></div>
+  <div class="qfoot"><button class="btn btn-g" onclick="prevQ()" ${P.idx===0?'disabled style="opacity:.4"':''}>← 上一題</button>
+  <button class="btn btn-p" id="nextBtn" onclick="nextQ()">${P.idx===P.queue.length-1?'完成本回 ✓':'下一題 →'}</button></div></div>`;
+}
+function answer(i,btn){
+ if(P.answered)return;P.answered=true;
+ const q=P.queue[P.idx],right=i===q.ans;
+ document.querySelectorAll(".opt").forEach((el,j)=>{el.disabled=true;if(j===q.ans)el.classList.add("right");else if(j===i)el.classList.add("wrong")});
+ const st=S.stats[q.sub];st.a++;if(right){st.c++;P.correct++}
+ S.today++;
+ if(right){S.wrong=S.wrong.filter(id=>id!==q.id)}else if(!S.wrong.includes(q.id))S.wrong.push(q.id);
+ save();renderAll();
+ const ex=$("expBox");ex.className="exp show "+(right?"ok":"bad");
+ ex.innerHTML=`<h4>${right?"✅ 答對了！":"❌ 答錯了，正確答案是 "+"ABCD"[q.ans]}</h4><p class="src"><b>AI 解題說明，僅供參考，請自行查證</b></p><p>${esc(q.exp)}</p><div class="point">🎯 考點一句話：${esc(q.point)}</div><p class="src">AI 解題說明，僅供參考，請自行查證・正確答案以國考公布答案為準・${right?"已從錯題本移出（如有）":"已自動收進錯題本"}</p>`;
+ $("pBar").style.width=((P.idx+1)/P.queue.length*100)+"%";
+}
+function nextQ(){
+ if(P.idx<P.queue.length-1){P.idx++;renderQ();window.scrollTo({top:0,behavior:"smooth"})}
+ else{$("pBar").style.width="100%";
+  $("pArea").innerHTML=`<div class="qcard scorehero"><div style="font-size:52px">🏁</div><h2 style="font-size:28px;font-weight:900">本回完成</h2><div class="score">${P.correct}<small style="font-size:30px;color:var(--mut)"> / ${P.queue.length}</small></div><p style="color:var(--mut);font-weight:800">答對率 ${Math.round(P.correct/P.queue.length*100)}%・今日已刷 ${S.today} 題・錯題本 ${S.wrong.length} 題</p><div class="qfoot" style="justify-content:center"><button class="btn btn-p" onclick="startPractice('${P.mode==='one'?'seq':P.mode}')">再來一回</button><button class="btn btn-s" onclick="go('wrong')">看錯題本</button><button class="btn btn-g" onclick="go('home')">回首頁</button></div></div>`;
+  renderAll()}
+}
+function prevQ(){if(P.idx>0){P.idx--;renderQ()}}
+function toggleFav(id){const k=S.fav.indexOf(id);if(k>=0){S.fav.splice(k,1);toast("已取消收藏")}else{S.fav.push(id);toast("⭐ 已收藏")}save();renderAll();
+ const b=$("favBtn");if(b){b.textContent=S.fav.includes(id)?"⭐":"☆";b.classList.toggle("on",S.fav.includes(id))}}
+function saveQNote(id){const t=$("qNoteText").value.trim();if(!t)return toast("先寫一點內容再儲存");
+ S.notes.unshift({text:t,qid:id,at:new Date().toLocaleString("zh-TW")});save();$("qNoteText").value="";toast("📝 筆記已儲存到「我的」")}
+
+/* ================= 模擬考 ================= */
+let mock={on:false,queue:[],idx:0,ans:{},left:600,timer:null};
+function renderMockHome(){
+ $("mockTimer").style.display="none";
+ $("mockArea").innerHTML=`<div class="qcard" style="text-align:center;padding:40px 24px">
+  <div style="font-size:56px">⏱️</div><h2 style="font-size:28px;font-weight:900;margin:8px 0">${CATS[S.cat].name}模擬考</h2>
+  <p style="color:var(--mut);font-weight:700;max-width:30em;margin:0 auto">10 題・限時 10 分鐘・整卷作答交卷後看成績單與逐題檢討。預覽版使用自製範例題，正式版為考選部歷屆整卷（各科 50–80 題）。</p>
+  <div class="statgrid" style="max-width:520px;margin:22px auto"><div class="stat"><b>10 題</b><span>題數</span></div><div class="stat"><b>10:00</b><span>限時</span></div><div class="stat"><b>60 分</b><span>及格線</span></div></div>
+  <button class="btn btn-p" onclick="startMock()">開始模擬考 →</button></div>`;
+}
+function startMock(){
+ mock={on:true,queue:shuffle(catQ()).slice(0,10),idx:0,ans:{},left:600,timer:null};
+ go("mock");$("mockTimer").style.display="";tickTimer();
+ mock.timer=setInterval(()=>{mock.left--;tickTimer();if(mock.left<=0)submitMock(true)},1000);
+ renderMockQ();
+}
+function tickTimer(){const m=String(Math.floor(mock.left/60)).padStart(2,"0"),s=String(mock.left%60).padStart(2,"0");
+ const t=$("mockTimer");t.textContent=m+":"+s;t.classList.toggle("low",mock.left<=60)}
+function renderMockQ(){
+ const q=mock.queue[mock.idx],done=Object.keys(mock.ans).length;
+ $("mockArea").innerHTML=`
+ <div style="display:flex;justify-content:space-between;font-weight:900;color:var(--mut);margin-bottom:8px"><span>第 ${mock.idx+1} / ${mock.queue.length} 題</span><span>已作答 ${done} 題</span></div>
+ <div class="progress"><i style="width:${done/mock.queue.length*100}%"></i></div>
+ <div class="qcard"><div class="qmeta"><span class="tag">${q.sub}</span><span class="tag amber">自製範例題・非歷屆試題</span></div>
+ <div class="qtext">${esc(q.q)}</div>
+ <div class="opts">${q.opts.map((o,i)=>`<button class="opt ${mock.ans[q.id]===i?'sel':''}" onclick="mockPick(${i})"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+ <div class="qfoot"><button class="btn btn-g" onclick="mockGo(-1)" ${mock.idx===0?'disabled style="opacity:.4"':''}>← 上一題</button>
+ ${mock.idx<mock.queue.length-1?`<button class="btn btn-p" onclick="mockGo(1)">下一題 →</button>`:`<button class="btn btn-dark" onclick="submitMock()">交卷看成績單 ✓</button>`}</div>
+ <div class="chips" style="margin-top:18px">${mock.queue.map((x,i)=>`<button class="chip ${i===mock.idx?'on':''}" style="min-width:52px;padding:10px 0" onclick="mock.idx=${i};renderMockQ()">${i+1}${mock.ans[x.id]!==undefined?' ✓':''}</button>`).join("")}</div>
+ ${mock.idx<mock.queue.length-1?`<button class="btn btn-dark" style="width:100%" onclick="submitMock()">提前交卷</button>`:""}</div>`;
+}
+function mockPick(i){mock.ans[mock.queue[mock.idx].id]=i;renderMockQ()}
+function mockGo(d){mock.idx=Math.max(0,Math.min(mock.queue.length-1,mock.idx+d));renderMockQ()}
+function submitMock(timeout){
+ if(!mock.on)return;mock.on=false;clearInterval(mock.timer);$("mockTimer").style.display="none";
+ let correct=0;const bySub={};
+ mock.queue.forEach(q=>{const ok=mock.ans[q.id]===q.ans;if(ok)correct++;
+  const st=S.stats[q.sub];st.a++;if(ok)st.c++;
+  bySub[q.sub]=bySub[q.sub]||{a:0,c:0};bySub[q.sub].a++;if(ok)bySub[q.sub].c++;
+  if(ok)S.wrong=S.wrong.filter(id=>id!==q.id);else if(!S.wrong.includes(q.id))S.wrong.push(q.id)});
+ S.today+=mock.queue.length;if(!S.tasks.includes(3))S.tasks.push(3);save();renderAll();
+ const score=Math.round(correct/mock.queue.length*100),pass=score>=60;
+ $("mockArea").innerHTML=`<div class="qcard scorehero">
+  <div style="font-size:52px">${pass?"🎉":"💪"}</div><h2 style="font-size:28px;font-weight:900">成績單${timeout?"（時間到自動交卷）":""}</h2>
+  <div class="score">${score}<small style="font-size:28px;color:var(--mut)"> 分</small></div>
+  <p style="font-weight:900;color:${pass?'var(--green)':'var(--amber)'}">${pass?"達到及格線，維持這個節奏！":"未達及格線 60 分，錯題已收進錯題本，補完再考一次。"}</p>
+  <div class="statgrid" style="max-width:560px;margin:20px auto"><div class="stat"><b>${correct}/${mock.queue.length}</b><span>答對題數</span></div><div class="stat"><b>${score}%</b><span>答對率</span></div><div class="stat"><b>${S.wrong.length} 題</b><span>錯題本</span></div></div>
+  <div style="text-align:left;max-width:640px;margin:0 auto">${Object.entries(bySub).map(([s,v])=>`<div class="weakrow"><div class="wr-head"><span style="color:var(--ink)">${s}</span><span>${v.c}/${v.a} 題</span></div><div class="bar"><i class="${v.c/v.a<0.6?'low':''}" style="width:${v.c/v.a*100}%"></i></div></div>`).join("")}</div>
+  <div class="qfoot" style="justify-content:center"><button class="btn btn-p" onclick="startMock()">再考一次</button><button class="btn btn-s" onclick="go('wrong')">檢討錯題</button><button class="btn btn-g" onclick="go('home')">回首頁</button></div></div>
+ <h2 style="font-size:24px;font-weight:900;margin:28px 0 14px">逐題檢討（含解析）</h2>`+
+ mock.queue.map((q,i)=>{const my=mock.ans[q.id],ok=my===q.ans;
+  return `<div class="listcard"><span class="tag">${q.sub}</span> <span class="tag ${ok?'':'amber'}">${ok?'✅ 答對':'❌ 答錯'}</span>
+  <div class="q">${i+1}. ${esc(q.q)}</div>
+  <p>你的答案：<b>${my===undefined?"未作答":"ABCD"[my]+"．"+esc(q.opts[my])}</b><br><span class="ans">正確答案：${"ABCD"[q.ans]}．${esc(q.opts[q.ans])}</span></p>
+  <p style="color:var(--mut);font-weight:600;margin-top:6px">${esc(q.exp)}</p>
+  <div class="row"><button class="mini ghost" onclick="practiceOne('${q.id}')">重練這題</button></div></div>`}).join("");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ================= 錯題 / 收藏 / 我的 ================= */
+function qListHTML(ids,emptyMsg){
+ const list=ids.map(byId).filter(q=>q&&q.cat===S.cat);
+ if(!list.length)return `<div class="qcard empty"><span class="big">🌿</span>${emptyMsg}</div>`;
+ return list.map(q=>`<div class="listcard"><span class="tag">${q.sub}</span> <span class="tag blue">${q.topic}</span>
+  <div class="q">${esc(q.q)}</div><p class="ans">正確答案：${"ABCD"[q.ans]}．${esc(q.opts[q.ans])}</p>
+  <p style="color:var(--mut);font-weight:600">${esc(q.point)}</p>
+  <div class="row"><button class="mini" onclick="practiceOne('${q.id}')">重練這題</button>
+  <button class="mini ghost" onclick="toggleFav('${q.id}');renderWrong()">${S.fav.includes(q.id)?'⭐ 已收藏':'☆ 收藏'}</button>
+  <button class="mini ghost" onclick="removeWrong('${q.id}')">移出錯題本</button></div></div>`).join("");
+}
+function removeWrong(id){S.wrong=S.wrong.filter(x=>x!==id);save();renderAll();renderWrong();toast("已移出錯題本")}
+function renderWrong(){
+ const n=S.wrong.filter(id=>byId(id)&&byId(id).cat===S.cat).length;
+ $("wrongCntTag").textContent=n+" 題待克服";
+ $("wrongList").innerHTML=qListHTML(S.wrong,"錯題本是空的，太厲害了！去刷題或模擬考保持手感。");
+ $("favList").innerHTML=qListHTML(S.fav,"尚無收藏題，刷題時點 ☆ 就能收藏重點題。");
+}
+function renderMe(){
+ const ov=overall();
+ $("meToday").textContent=S.today+" 題";$("meStreak").textContent=S.streak+" 天";
+ $("meAcc").textContent=ov.p+"%";$("meTotal").textContent=ov.a+" 題";
+ renderWeak($("meWeak"),$("meNext"));renderTasks($("meTasks"));
+ const pr=Math.max(5,Math.min(97,Math.round(ov.p*0.95)));
+ $("meRankPin").style.left=pr+"%";
+ $("meRankTxt").textContent="落點示意 PR "+pr+"（依目前正確率 "+ov.p+"% 估算，示範數據）。排名預設關閉，跟及格線比就好。";
+ renderNotes();
+}
+function renderNotes(){
+ $("noteList").innerHTML=S.notes.length?S.notes.map((n,i)=>{const q=n.qid?byId(n.qid):null;
+  return `<div class="noteitem"><p>${esc(n.text)}</p><div class="meta">${n.at}${q?"・關聯題目："+esc(q.q.slice(0,36))+"…":""} <button style="color:var(--red);font-weight:900;margin-left:10px;min-height:40px" onclick="delNote(${i})">刪除</button></div></div>`}).join("")
+ :`<div class="qcard empty"><span class="big">📝</span>還沒有筆記。把口訣和易錯點寫下來，考前速覽最有用。</div>`;
+}
+function addNote(){const t=$("newNote").value.trim();if(!t)return toast("先寫一點內容再新增");
+ S.notes.unshift({text:t,at:new Date().toLocaleString("zh-TW")});save();$("newNote").value="";renderNotes();toast("📝 筆記已新增")}
+function delNote(i){S.notes.splice(i,1);save();renderNotes()}
+function resetDemo(){localStorage.removeItem(KEY);location.reload()}
+function openUnlock(t){$("unlockTitle").textContent=t;$("unlockModal").classList.add("show")}
+function closeUnlock(){$("unlockModal").classList.remove("show")}
+
+renderAll();
+</script>
+<section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>購買前，先講清楚</h2><ul><li><b>價格：</b>頁面標示為方案價格，正式收款前會再明示總價、期間與包含功能，不會偷偷加價。</li><li><b>退費與取消：</b>目前為預覽、尚未收款、不會自動扣款；正式推出時，退費與取消方式會寫在付款頁，確認後再付。</li><li><b>個資：</b>只蒐集提供服務需要的資料，不販售名單；正式推出時提供刪除與匯出方式。</li><li><b>效果：</b>不保證業績、排名、及格或特定結果；先用免費版確認適合再付費。</li><li><b>客服與合約：</b>客服信箱 muuuselab@gmail.com；正式推出時提供服務期間與發票資訊；不綁長約的方案會在價格區標明。</li></ul></section><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>服務條款・隱私政策・退費政策（範本）</h2><p><b>服務條款：</b>本服務依頁面標示之方案與期間提供；使用者應提供正確資料並自行確認送出內容；不保證業績、排名、及格或特定結果；違反法令或濫用服務得暫停使用。</p><p><b>隱私政策：</b>僅蒐集提供服務必要之資料，不販售個人資料；使用者得請求查詢、更正、匯出與刪除；正式推出時公告保存期間，聯絡窗口 muuuselab@gmail.com。</p><p><b>退費政策：</b>正式收款前於付款頁明示退費條件、申請方式與處理天數；未開始使用之方案得申請退費，已使用期間依比例或方案約定處理。</p><p>※ 以上為範本，上線收款前須經律師審閱並依實際營運主體、付款方式與服務內容定稿。</p></section><footer data-muuse-lab-footer style="max-width:880px;margin:0 auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7;font-size:15px"><p>Muuse Lab ｜ <a href="../">產品目錄</a> ｜ 客服信箱：<a href="mailto:muuuselab@gmail.com">muuuselab@gmail.com</a></p></footer></body>
+</html>
