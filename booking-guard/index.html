@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>約守 BookingGuard｜預約防放鳥代管 — 定金、提醒、候補補位一次守好</title>
+<meta name="description" content="專為台灣預約制小店的防放鳥代管層：條件式定金、三段提醒、一鍵確認改期、候補自動補位。免費產生提醒訊息，付費版 NT$249/月起。">
+<style>
+:root{--bg:#f7f2e9;--card:#fffdf8;--ink:#16211d;--muted:#5d6b64;--teal:#0f766e;--teal-d:#0a524c;--mint:#dff0ea;--coral:#e4572e;--amber:#b45309;--line:#e3d9c8;--radius:20px;--shadow:0 18px 44px rgba(22,33,29,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.25}
+a{color:var(--teal-d)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(247,242,233,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,var(--teal),var(--teal-d));color:#fff;display:grid;place-items:center;font-size:18px}
+.logo small{display:block;font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:700}
+.nav-links{display:none;gap:22px;font-size:14px;font-weight:700}
+.nav-links a{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(228,87,46,.32)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-sm{min-height:42px;padding:9px 16px;font-size:14px}
+.hero{padding:44px 0 30px;overflow:hidden}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--mint);color:var(--teal-d);font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(32px,7.4vw,58px);font-weight:900;margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .lead{font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:620px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--muted);font-weight:700}
+.trust span::before{content:"✓ ";color:var(--teal);font-weight:900}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.phone{width:min(330px,88vw);margin:0 auto;background:#10201c;border-radius:40px;padding:12px;box-shadow:var(--shadow);transform:rotate(1.5deg)}
+.phone-screen{background:#e9f2ec;border-radius:30px;padding:18px 16px 22px;min-height:470px}
+.phone-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:14px;margin-bottom:14px}
+.bubble{background:#fff;border-radius:16px 16px 16px 4px;padding:13px 15px;font-size:14px;margin-bottom:11px;box-shadow:0 3px 10px rgba(0,0,0,.06);white-space:pre-wrap;word-break:break-word}
+.bubble b{color:var(--teal-d)}
+.bubble .tag{display:inline-block;background:var(--mint);color:var(--teal-d);font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.bubble.warn .tag{background:#fde8df;color:var(--coral)}
+.phone-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+.phone-actions span{text-align:center;background:var(--teal);color:#fff;font-weight:800;font-size:14px;padding:11px;border-radius:13px}
+.phone-actions span:last-child{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+section{padding:56px 0}
+.sec-head{max-width:680px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(26px,4.6vw,38px);font-weight:900;margin:12px 0 10px}
+.sec-head p{color:var(--muted)}
+.kicker{color:var(--coral);font-weight:900;font-size:13px;letter-spacing:.14em}
+.calc{background:linear-gradient(150deg,#123c37,#0a524c);color:#eafff8;border-radius:28px;padding:30px 24px}
+.calc h2{color:#fff}
+.calc .sec-head p{color:#bfe3d9}
+.calc-grid{display:grid;gap:26px}
+.slider-row{margin-bottom:20px}
+.slider-row label{display:flex;justify-content:space-between;font-weight:800;font-size:14.5px;margin-bottom:8px}
+.slider-row output{color:#ffd9a8}
+input[type=range]{width:100%;accent-color:#ffb020;height:32px}
+.loss-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:24px;text-align:center}
+.loss-card .big{font-size:clamp(38px,8vw,56px);font-weight:900;color:#ffd9a8;line-height:1.1}
+.loss-card p{color:#cfe9e0;font-size:14.5px}
+.layers{display:grid;gap:16px}
+.layer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+.layer .num{font-family:"Noto Serif TC",serif;font-size:44px;font-weight:900;color:var(--mint);-webkit-text-stroke:1.5px var(--teal);line-height:1}
+.layer h3{font-size:20px;margin:10px 0 8px}
+.layer p{color:var(--muted);font-size:15px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.tool-head{background:linear-gradient(120deg,var(--teal),var(--teal-d));color:#fff;padding:22px 24px}
+.tool-head h3{font-size:22px}
+.tool-head p{color:#cdeee4;font-size:14.5px}
+.tool-body{display:grid;gap:0}
+.form-pane{padding:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}
+.field input,.field select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font:inherit;background:#fffdf8;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2.5px solid var(--teal);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:46px;border:1.5px solid var(--line);background:#fff;border-radius:13px;font:inherit;font-weight:800;cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.err{display:none;background:#fdecea;color:#9c2b12;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700;margin-bottom:14px}
+.err.show{display:block}
+.out-pane{background:#eef5f1;padding:24px;border-top:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{min-height:42px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--teal);background:#fff;color:var(--teal-d);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--teal);color:#fff}
+.msg-card{background:#fff;border-radius:16px;padding:18px;white-space:pre-wrap;word-break:break-word;font-size:15px;min-height:190px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.out-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.privacy{font-size:13px;color:var(--muted);margin-top:12px}
+.features{display:grid;gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.feat .ico{width:46px;height:46px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.feat h3{font-size:17.5px;margin-bottom:6px}
+.feat p{color:var(--muted);font-size:14.5px}
+.lock{display:inline-block;margin-top:10px;background:#fff3d6;color:var(--amber);font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px}
+.free-tag{display:inline-block;margin-top:10px;background:var(--mint);color:var(--teal-d);font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #efe7d8;vertical-align:top}
+th{background:#123c37;color:#fff;font-size:14px}
+td:first-child{font-weight:800}
+.us{background:#eaf6f1;font-weight:700}
+.yes{color:var(--teal);font-weight:900}.no{color:#b0a58f}
+.src{font-size:13px;color:var(--muted);margin-top:12px}
+.toggle{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px;margin-bottom:24px}
+.toggle button{border:0;background:transparent;font:inherit;font-weight:800;padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px}
+.toggle button.on{background:var(--ink);color:#fff}
+.plans{display:grid;gap:16px}
+.plan{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:26px;position:relative}
+.plan.hot{border-color:var(--coral);box-shadow:0 16px 38px rgba(228,87,46,.16)}
+.plan .badge{position:absolute;top:-13px;right:20px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:900;padding:4px 13px;border-radius:999px}
+.plan h3{font-size:19px}
+.plan .who{color:var(--muted);font-size:14px;margin-bottom:14px}
+.price{font-size:40px;font-weight:900;line-height:1.1}
+.price small{font-size:15px;color:var(--muted);font-weight:700}
+.plan ul{list-style:none;margin:16px 0 20px;font-size:14.5px}
+.plan li{padding:5px 0 5px 26px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:900}
+.plan .btn{width:100%}
+.steps{display:grid;gap:0;counter-reset:step}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}
+.step::before{counter-increment:step;content:counter(step);width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:14.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer;min-height:28px}
+details p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.final{background:linear-gradient(150deg,#123c37,#0a524c);border-radius:28px;color:#eafff8;text-align:center;padding:48px 24px}
+.final h2{color:#fff;font-size:clamp(26px,5vw,40px);margin-bottom:12px}
+.final p{color:#bfe3d9;max-width:540px;margin:0 auto 26px}
+footer{padding:34px 0 110px;color:var(--muted);font-size:13.5px}
+.sticky-cta{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:grid;grid-template-columns:1fr 1.2fr;gap:10px}
+.sticky-cta .btn{box-shadow:var(--shadow)}
+.modal{position:fixed;inset:0;background:rgba(16,32,28,.62);display:none;place-items:end center;z-index:80;padding:0}
+.modal.show{display:grid}
+.modal-card{background:#fff;border-radius:26px 26px 0 0;padding:28px 24px 34px;width:100%;max-width:520px}
+.modal-card h3{font-size:22px;margin-bottom:8px}
+.modal-card p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.modal-card .field input{width:100%}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:800;font-size:14.5px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(min-width:760px){
+ .nav-links{display:flex}
+ .hero{padding:64px 0 44px}
+ .hero-grid{grid-template-columns:1.15fr .85fr}
+ .calc-grid{grid-template-columns:1.1fr .9fr;align-items:center}
+ .layers,.features{grid-template-columns:repeat(3,1fr)}
+ .features{grid-template-columns:repeat(4,1fr)}
+ .plans{grid-template-columns:repeat(4,1fr)}
+ .tool-body{grid-template-columns:1fr 1fr}
+ .out-pane{border-top:0;border-left:1px solid var(--line)}
+ .sticky-cta{display:none}
+ footer{padding-bottom:40px}
+ .modal{place-items:center;padding:20px}
+ .modal-card{border-radius:26px}
+}
+@media(min-width:760px) and (max-width:1020px){.features{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:42px}.hero-grid{grid-template-columns:1.05fr .95fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><span class="logo-mark">守</span><span>約守<small>BOOKINGGUARD</small></span></a>
+<nav class="nav-links"><a href="#tool">免費工具</a><a href="#features">功能</a><a href="#compare">競品比較</a><a href="#pricing">定價</a><a href="#faq">常見問題</a></nav>
+<button class="btn btn-primary btn-sm" data-unlock>免費開始</button>
+</div></header>
+
+<main id="top">
+<div class="wrap hero"><div class="hero-grid">
+<div>
+<span class="eyebrow">🛡️ 專為預約制小店的防放鳥代管層</span>
+<h1>客人放鳥一次，<br>你就白等<em>兩小時</em>。<br>讓系統先幫你守。</h1>
+<p class="lead">約守不逼你換掉現有預約方式。疊加在 LINE、紙本或既有系統之上，用條件式定金、三段提醒與候補補位，把「已讀不回、當天消失」變成「提前確認、空檔有人接」。</p>
+<div class="hero-cta">
+<a class="btn btn-primary" href="#tool">免費產生提醒訊息 →</a>
+<a class="btn btn-ghost" href="#pricing">看定價 NT$249 起</a>
+</div>
+<div class="trust"><span>免註冊先試用</span><span>不綁約</span><span>不抽成</span><span>資料不上傳</span></div>
+</div>
+<div class="phone" aria-label="提醒訊息示意"><div class="phone-screen">
+<div class="phone-head"><span>💬 沐光美甲工作室</span><span>09:41</span></div>
+<div class="bubble"><span class="tag">預約成立</span><br>小安您好，已為您保留 <b>週六 14:00 凝膠設計款</b>，約 150 分鐘。定金 NT$300 已收到，取消或改期請提前 24 小時告知。</div>
+<div class="bubble"><span class="tag">前一天提醒</span><br>明天 14:00 見！若臨時有事，點下方「我要改期」即可，我們會把時段讓給候補客人，不收額外費用。</div>
+<div class="bubble warn"><span class="tag">候補補位中</span><br>原客人改期，候補第 1 位已收到通知，15 分鐘內確認即遞補成功。</div>
+<div class="phone-actions"><span>✓ 我會到</span><span>我要改期</span></div>
+</div></div>
+</div></div>
+
+<section style="padding-top:10px"><div class="wrap"><div class="calc">
+<div class="sec-head"><span class="kicker" style="color:#ffb020">先算一筆帳</span><h2>放鳥，到底吃掉你多少收入？</h2><p>拉動滑桿，用你店裡的數字估算。空著的時段補不回來，這就是防放鳥值得投資的原因。</p></div>
+<div class="calc-grid">
+<div>
+<div class="slider-row"><label>每月預約筆數 <output id="oBooks">80 筆</output></label><input type="range" id="rBooks" min="10" max="400" step="10" value="80"></div>
+<div class="slider-row"><label>放鳥／當天取消率 <output id="oRate">8%</output></label><input type="range" id="rRate" min="1" max="30" value="8"></div>
+<div class="slider-row"><label>每筆平均客單價 <output id="oTicket">NT$1,200</output></label><input type="range" id="rTicket" min="300" max="5000" step="100" value="1200"></div>
+</div>
+<div class="loss-card"><p>估計每年被放鳥吃掉</p><div class="big" id="lossYear">NT$92,160</div><p id="lossNote">每月約 6.4 筆空檔。只要救回其中 1 筆，就超過約守守護版月費。</p></div>
+</div></div></div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><span class="kicker">三層守護</span><h2>只靠提醒，擋不住放鳥</h2><p>提醒讓人記得、定金讓人認真、候補讓空檔有人接——三層一起，時段才真的守得住。</p></div>
+<div class="layers">
+<article class="layer"><div class="num">01</div><h3>提前確認，不等當天</h3><p>預約成立、前一天、當天早上三段提醒，每段都附「我會到／我要改期」按鈕。讓改期比消失容易，客人自然提早說。</p></article>
+<article class="layer"><div class="num">02</div><h3>條件式定金，不傷熟客</h3><p>只對新客、假日黃金時段、長時程服務收定金；熟客與平日小項目免收。規則在預約當下寫清楚，事後不吵架。</p></article>
+<article class="layer"><div class="num">03</div><h3>空檔救援，候補遞補</h3><p>有人改期或取消，系統依候補順序自動通知，限時確認、逾時換下一位。黃金時段不再空著等運氣。</p></article>
+</div></div></section>
+
+<section id="tool" style="padding-top:6px"><div class="wrap">
+<div class="sec-head"><span class="kicker">免費互動工具</span><h2>現在就試：預約表單範例＋提醒訊息產生</h2><p>填入你的店名與下一筆預約，立即產出三段可直接貼到 LINE 的訊息。全部在本機運算，不需註冊、不上傳資料。</p></div>
+<div class="tool">
+<div class="tool-head"><h3>✍️ 提醒訊息產生器</h3><p>免費版功能 · 無次數限制 · 複製後貼到 LINE 官方帳號或個人聊天即可</p></div>
+<div class="tool-body">
+<form class="form-pane" id="bookForm" novalidate>
+<div class="err" id="formErr" role="alert"></div>
+<div class="two">
+<div class="field"><label for="fShop">店家名稱 *</label><input id="fShop" value="沐光美甲工作室" maxlength="30" autocomplete="off"></div>
+<div class="field"><label for="fGuest">客人稱呼 *</label><input id="fGuest" value="小安" maxlength="20" autocomplete="off"></div>
+</div>
+<div class="two">
+<div class="field"><label for="fService">服務項目</label>
+<select id="fService"><option>凝膠設計款（150 分鐘）</option><option>單色凝膠（90 分鐘）</option><option>美睫嫁接（120 分鐘）</option><option>剪髮＋護髮（90 分鐘）</option><option>全身按摩（60 分鐘）</option><option>自訂服務</option></select></div>
+<div class="field"><label for="fStaff">服務人員</label><input id="fStaff" value="Mia" maxlength="20" autocomplete="off"></div>
+</div>
+<div class="two">
+<div class="field"><label for="fDate">預約日期 *</label><input id="fDate" type="date"></div>
+<div class="field"><label for="fTime">預約時間 *</label><input id="fTime" type="time" value="14:00"></div>
+</div>
+<div class="two">
+<div class="field"><label for="fDeposit">定金金額（NT$，0＝不收）</label><input id="fDeposit" type="number" min="0" max="10000" step="50" value="300"></div>
+<div class="field"><label for="fPolicy">免費改期期限</label>
+<select id="fPolicy"><option value="24">提前 24 小時</option><option value="12">提前 12 小時</option><option value="48">提前 48 小時</option><option value="72">提前 72 小時</option></select></div>
+</div>
+<div class="field"><label>訊息語氣</label>
+<div class="seg" id="toneSeg"><button type="button" data-tone="warm" class="on">溫暖親切</button><button type="button" data-tone="pro">專業簡潔</button><button type="button" data-tone="firm">規則明確</button></div></div>
+<button class="btn btn-teal" type="submit" style="width:100%">產生三段提醒訊息</button>
+<p class="privacy">🔒 你輸入的內容只留在這台裝置的瀏覽器裡，關掉頁面就消失。</p>
+</form>
+<div class="out-pane">
+<div class="tabs" id="msgTabs">
+<button type="button" data-msg="0" class="on">① 預約成立</button>
+<button type="button" data-msg="1">② 前一天提醒</button>
+<button type="button" data-msg="2">③ 當天／候補</button>
+</div>
+<div class="msg-card" id="msgCard" aria-live="polite"></div>
+<div class="out-actions">
+<button class="btn btn-primary btn-sm" id="copyBtn" type="button">📋 複製這段訊息</button>
+<button class="btn btn-ghost btn-sm" id="copyAllBtn" type="button">複製全部三段</button>
+</div>
+<p class="privacy">付費版可把這三段設成 LINE 自動推播，客人按「我會到／改期」後自動更新名單與候補順序（解鎖示意）。</p>
+</div>
+</div></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<div class="sec-head"><span class="kicker">功能完整度</span><h2>專做防放鳥，所以每一項都做深</h2><p>全套預約系統把力氣分散在 POS、庫存、行銷；約守只守一件事——讓每個時段都有人到。</p></div>
+<div class="features">
+<article class="feat"><div class="ico">💬</div><h3>三段提醒文案</h3><p>成立、前一天、當天三段訊息，語氣三選一，含定金與改期規則。</p><span class="free-tag">免費可用</span></article>
+<article class="feat"><div class="ico">🧮</div><h3>放鳥損失試算</h3><p>用你的筆數、放鳥率與客單價，算出每年被吃掉的收入。</p><span class="free-tag">免費可用</span></article>
+<article class="feat"><div class="ico">📜</div><h3>取消政策產生器</h3><p>依期限與定金自動寫好規則，預約頁與訊息共用同一份說法。</p><span class="free-tag">免費可用</span></article>
+<article class="feat"><div class="ico">🔔</div><h3>LINE 自動推播</h3><p>三段提醒自動發送，客人一鍵確認或改期，不用你手動追。</p><span class="lock">🔒 付費解鎖示意</span></article>
+<article class="feat"><div class="ico">💳</div><h3>條件式定金</h3><p>新客、假日、長時程才收；逾時未付自動釋出時段給候補。</p><span class="lock">🔒 付費解鎖示意</span></article>
+<article class="feat"><div class="ico">🪑</div><h3>候補自動補位</h3><p>取消一釋出，依序通知候補，限時確認、逾時自動換下一位。</p><span class="lock">🔒 付費解鎖示意</span></article>
+<article class="feat"><div class="ico">🚦</div><h3>爽約風險分級</h3><p>紀錄遲到、改期、未到次數，高風險客人自動建議收定金。</p><span class="lock">🔒 付費解鎖示意</span></article>
+<article class="feat"><div class="ico">📈</div><h3>放鳥率月報</h3><p>每月看放鳥率、救回筆數與空檔收入，知道守護有沒有效。</p><span class="lock">🔒 付費解鎖示意</span></article>
+</div></div></section>
+
+<section id="compare" style="padding-top:6px"><div class="wrap">
+<div class="sec-head"><span class="kicker">誠實比較</span><h2>跟台灣三家預約系統比一比</h2><p>競品價格為 2027-01-01 查證官方定價頁；它們是全套店務系統，約守是專精防放鳥的代管層，定位不同、價格更低。</p></div>
+<div class="table-scroll"><table>
+<thead><tr><th>項目</th><th>約守（本頁）</th><th>Folio</th><th>美流 Meiru</th><th>夯客 HOTCAKE</th></tr></thead>
+<tbody>
+<tr><td>付費起點</td><td class="us">NT$249/月（年繳均 NT$199）</td><td>個人年繳均 NT$791/月；月繳 NT$1,290</td><td>專業版 NT$449/月（年繳均 NT$359）</td><td>NT$400/人/月，封頂 NT$4,000</td></tr>
+<tr><td>免費入口</td><td class="us">工具永久免費、免註冊</td><td>14 天試用</td><td>免費版永久（100 筆/月）</td><td>體驗版（80 會員/200 筆上限）</td></tr>
+<tr><td>定金防放鳥</td><td class="us"><span class="yes">核心功能</span>，條件式規則</td><td>加購模組，詢價</td><td><span class="yes">全方案含</span>，逾時釋出</td><td>體驗版僅轉帳；商務版多元支付</td></tr>
+<tr><td>前一天提醒</td><td class="us"><span class="yes">核心功能</span>，三段式</td><td>多種行前提醒</td><td>免費版不含，專業版起</td><td>商務版 LINE 整合後可用</td></tr>
+<tr><td>候補自動補位</td><td class="us"><span class="yes">核心功能</span></td><td>官網未強調</td><td>官網未強調</td><td>官網未強調</td></tr>
+<tr><td>定位</td><td class="us">防放鳥代管層，疊加既有方式</td><td>全套獲客預約系統</td><td>美業預約管理系統</td><td>美業會員預約系統</td></tr>
+</tbody></table></div>
+<p class="src">來源：<a href="https://folio.tw/pricing" target="_blank" rel="noopener">Folio 定價頁</a>、<a href="https://meiru.com.tw/pricing" target="_blank" rel="noopener">美流定價頁</a>、<a href="https://hotcake.app/pricing" target="_blank" rel="noopener">夯客方案頁</a>（2027-01-01 查證，價格以各官網最新公告為準）。「官網未強調」不代表該功能不存在。</p>
+</div></section>
+
+<section id="pricing" style="padding-top:6px"><div class="wrap">
+<div class="sec-head"><span class="kicker">定價</span><h2>救回一筆預約，就回本</h2><p>不綁約、不抽成、隨時取消。價格為示意方案，正式上線前會再公告。</p></div>
+<div class="toggle" id="billToggle"><button type="button" data-bill="month" class="on">月繳</button><button type="button" data-bill="year">年繳（約 8 折）</button></div>
+<div class="plans">
+<article class="plan"><h3>免費工具</h3><p class="who">先試試看的店家</p><div class="price">NT$0<small> / 永久</small></div>
+<ul><li>提醒訊息產生器</li><li>放鳥損失試算</li><li>取消政策文案</li><li>免註冊、不限次數</li></ul>
+<a class="btn btn-ghost" href="#tool">直接使用</a></article>
+<article class="plan hot"><span class="badge">最多人選</span><h3>守護版</h3><p class="who">1–2 人工作室</p><div class="price"><span data-price data-m="249" data-y="199">NT$249</span><small> / 月</small></div>
+<ul><li>LINE 三段自動提醒</li><li>一鍵確認／改期</li><li>條件式定金規則</li><li>候補自動補位</li><li>放鳥率月報</li></ul>
+<button class="btn btn-primary" data-unlock>解鎖守護版（示意）</button></article>
+<article class="plan"><h3>團隊版</h3><p class="who">3–6 位服務人員</p><div class="price"><span data-price data-m="499" data-y="399">NT$499</span><small> / 月</small></div>
+<ul><li>守護版全部功能</li><li>多人時段與權限</li><li>爽約風險分級</li><li>空檔救援廣播</li><li>優先客服</li></ul>
+<button class="btn btn-teal" data-unlock>解鎖團隊版（示意）</button></article>
+<article class="plan"><h3>多店版</h3><p class="who">最多 3 間分店</p><div class="price"><span data-price data-m="899" data-y="719">NT$899</span><small> / 月</small></div>
+<ul><li>團隊版全部功能</li><li>跨店候補調度</li><li>跨店放鳥率比較</li><li>專人上線協助</li></ul>
+<button class="btn btn-teal" data-unlock>解鎖多店版（示意）</button></article>
+</div>
+<p class="src" id="billNote">月繳價格；切換年繳可看每月平均價。年繳總額＝每月平均價 × 12。</p>
+</div></section>
+
+<section style="padding-top:6px"><div class="wrap">
+<div class="sec-head"><span class="kicker">上線流程</span><h2>不用換系統，今天就能開始守</h2></div>
+<div class="steps">
+<div class="step"><div><h3>先用免費工具寫好規則</h3><p>產生三段訊息與取消政策，貼到 LINE 圖文選單與預約回覆，客人預約當下就知道規則。</p></div></div>
+<div class="step"><div><h3>決定誰要收定金</h3><p>建議從新客與假日黃金時段開始，熟客免收；觀察兩週放鳥率再調整。</p></div></div>
+<div class="step"><div><h3>升級後交給自動化</h3><p>提醒、確認、改期、候補遞補自動跑，你只在客人真的有事時收到通知。</p></div></div>
+<div class="step"><div><h3>每月看一次月報</h3><p>放鳥率降了多少、救回幾筆空檔，用數字決定要不要繼續付費。</p></div></div>
+</div></div></section>
+
+<section id="faq" style="padding-top:6px"><div class="wrap">
+<div class="sec-head"><span class="kicker">常見問題</span><h2>老闆最常問的五件事</h2></div>
+<details><summary>我已經用別的預約系統了，還能用約守嗎？</summary><p>可以。約守定位是防放鳥代管層，疊加在 LINE、紙本或既有系統之上，專補定金規則、提醒節奏與候補補位，不要求你換掉原本的預約方式。</p></details>
+<details><summary>收定金會不會把客人嚇跑？</summary><p>所以我們採條件式：只對新客、假日黃金時段與長時程服務收定金，熟客免收；並在預約當下寫清楚改期期限與退還方式。規則透明時，多數客人反而更安心。</p></details>
+<details><summary>免費工具真的不用註冊嗎？</summary><p>真的。提醒訊息產生器與損失試算都在你的瀏覽器本機運算，不上傳、不蒐集，關掉頁面資料就消失。</p></details>
+<details><summary>付費版現在可以購買嗎？</summary><p>本頁為產品示意，尚未開放收款。點「解鎖」只會顯示示意說明，不會扣款、不會蒐集付款資料。正式上線會另行公告價格與付款方式。</p></details>
+<details><summary>價格為什麼比全套系統便宜？</summary><p>因為約守不做 POS、庫存與完整店務，只專精防放鳥一件事，開發與維護成本低，價格就能壓在 NT$249 起；需要全套系統的店家，仍可搭配既有工具使用。</p></details>
+</div></section>
+
+<section style="padding-top:6px"><div class="wrap"><div class="final">
+<h2>下一個黃金時段，<br>別再空著等。</h2>
+<p>先用免費工具把三段提醒寫好，今天就開始讓客人提前確認、讓候補接住空檔。</p>
+<a class="btn btn-primary" href="#tool">免費產生提醒訊息 →</a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<p><strong>約守 BookingGuard</strong>（示意品牌）· 本頁為產品概念落地頁，未發布、未開放收款；付費功能為解鎖示意。</p>
+<p>競品資料來源（2027-01-01 查證）：<a href="https://folio.tw/pricing" target="_blank" rel="noopener">folio.tw/pricing</a>、<a href="https://meiru.com.tw/pricing" target="_blank" rel="noopener">meiru.com.tw/pricing</a>、<a href="https://hotcake.app/pricing" target="_blank" rel="noopener">hotcake.app/pricing</a>。價格與功能以各官網最新公告為準。</p>
+</div></footer>
+
+<div class="sticky-cta"><a class="btn btn-ghost" href="#pricing">NT$249 起</a><a class="btn btn-primary" href="#tool">免費產生訊息</a></div>
+
+<div class="modal" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-card">
+<h3 id="modalTitle">🔒 付費解鎖（示意）</h3>
+<p>這是示意畫面：正式版將在此開通 LINE 自動推播、條件式定金與候補補位。目前未開放收款，也不會蒐集你的付款資料。想先體驗，請使用免費工具產生訊息手動發送。</p>
+<div class="field"><label for="notifyEmail">上線通知信箱（選填，示意不送出）</label><input id="notifyEmail" type="email" placeholder="you@example.com" autocomplete="off"></div>
+<button class="btn btn-primary" id="modalOk" style="width:100%">知道了，回去用免費工具</button>
+<button class="btn btn-ghost" id="modalClose" style="width:100%;margin-top:10px">關閉</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let toastTimer;
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+
+/* 損失試算 */
+const fmt=n=>'NT$'+Math.round(n).toLocaleString('zh-Hant');
+function calc(){
+ const b=+$('#rBooks').value,r=+$('#rRate').value,t=+$('#rTicket').value;
+ $('#oBooks').textContent=b+' 筆';$('#oRate').textContent=r+'%';$('#oTicket').textContent=fmt(t);
+ const lost=b*r/100, year=lost*t*12;
+ $('#lossYear').textContent=fmt(year);
+ $('#lossNote').textContent='每月約 '+lost.toFixed(1)+' 筆空檔、損失約 '+fmt(lost*t)+'。只要救回其中 1 筆（'+fmt(t)+'），就超過約守守護版月費 NT$249。';
+}
+['rBooks','rRate','rTicket'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
+
+/* 提醒訊息產生 */
+let tone='warm',messages=[],activeMsg=0;
+$('#toneSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.tone;$$('#toneSeg button').forEach(x=>x.classList.toggle('on',x===b));generate(false)});
+const d=new Date(Date.now()+864e5);$('#fDate').value=d.toISOString().slice(0,10);
+function dateLabel(v){const dt=new Date(v+'T00:00:00');if(isNaN(dt))return v;const wk=['日','一','二','三','四','五','六'][dt.getDay()];return (dt.getMonth()+1)+'/'+dt.getDate()+'（週'+wk+'）'}
+function generate(announce=true){
+ const shop=$('#fShop').value.trim(),guest=$('#fGuest').value.trim(),svc=$('#fService').value,staff=$('#fStaff').value.trim(),date=$('#fDate').value,time=$('#fTime').value,dep=Math.max(0,+$('#fDeposit').value||0),pol=$('#fPolicy').value;
+ const err=$('#formErr');
+ if(!shop||!guest||!date||!time){err.textContent='請填店家名稱、客人稱呼、日期與時間，才能產生訊息。';err.classList.add('show');if(announce)err.scrollIntoView({behavior:'smooth',block:'center'});return}
+ err.classList.remove('show');
+ const when=dateLabel(date)+' '+time, by=staff?'，由 '+staff+' 為您服務':'';
+ const depLine=dep>0?'定金 NT$'+dep.toLocaleString()+' 已為您保留時段；':'';
+ const polLine='如需取消或改期，請提前 '+pol+' 小時告知'+(dep>0?'，定金可全額轉至下次預約':'')+'。';
+ if(tone==='warm'){
+  messages=[
+   guest+'您好，我是'+shop+' 💛\n已為您預約 '+when+'「'+svc+'」'+by+'。\n'+depLine+polLine+'\n期待見到您，路上小心！',
+   guest+'您好，提醒您明天 '+when+' 在'+shop+' 有「'+svc+'」預約'+by+'。\n回覆「我會到」即可完成確認；若臨時有事，提前告訴我們就能幫您改期，時段也會讓給候補客人喔。',
+   guest+'早安，今天 '+time+' 見！請提前 5 分鐘抵達'+shop+'。\n若無法前來，請盡快回覆，我們會立即通知候補客人遞補，謝謝您的體諒 🙏'];
+ }else if(tone==='pro'){
+  messages=[
+   '【'+shop+'】'+guest+'您好，預約已成立：'+when+'「'+svc+'」'+by+'。'+depLine+polLine,
+   '【'+shop+'】提醒：您明日 '+when+' 有「'+svc+'」預約。請回覆「確認」或「改期」，以便我們安排時段。',
+   '【'+shop+'】今日 '+time+' 預約提醒，請準時抵達。如無法前來請立即回覆，俾利候補遞補。'];
+ }else{
+  messages=[
+   '【'+shop+' 預約須知】'+guest+'您好，已保留 '+when+'「'+svc+'」'+by+'。'+depLine+polLine+'逾時未告知視同放棄時段'+(dep>0?'，定金不予退還':'')+'，敬請配合。',
+   '【'+shop+'】'+guest+'您好，明日 '+when+' 預約請回覆「我會到」完成確認。未確認且未到場者，將列入下次預約需收定金名單。',
+   '【'+shop+'】今日 '+time+' 預約，遲到超過 15 分鐘將取消保留並通知候補遞補。如無法前來請立即回覆。'];
+ }
+ renderMsg();
+ if(announce)toast('已產生三段提醒訊息 ✓');
+}
+function renderMsg(){$('#msgCard').textContent=messages[activeMsg]||'';$$('#msgTabs button').forEach(b=>b.classList.toggle('on',+b.dataset.msg===activeMsg))}
+$('#msgTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;activeMsg=+b.dataset.msg;renderMsg()});
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();generate(true)});
+['fShop','fGuest','fService','fStaff','fDate','fTime','fDeposit','fPolicy'].forEach(id=>$('#'+id).addEventListener('input',()=>generate(false)));
+generate(false);
+async function copyText(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(ok)}}
+$('#copyBtn').addEventListener('click',()=>copyText(messages[activeMsg]||'','已複製，貼到 LINE 就能送出 ✓'));
+$('#copyAllBtn').addEventListener('click',()=>copyText(messages.map((m,i)=>'【第'+(i+1)+'段】\n'+m).join('\n\n'),'三段訊息已全部複製 ✓'));
+
+/* 定價切換 */
+$('#billToggle').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const y=b.dataset.bill==='year';
+ $$('#billToggle button').forEach(x=>x.classList.toggle('on',x===b));
+ $$('[data-price]').forEach(el=>el.textContent='NT$'+(y?el.dataset.y:el.dataset.m));
+ $('#billNote').textContent=y?'年繳每月平均價；年繳總額＝每月平均價 × 12（守護版 NT$2,388／年）。':'月繳價格；切換年繳可看每月平均價。年繳總額＝每月平均價 × 12。';
+});
+
+/* 解鎖示意 */
+const modal=$('#unlockModal');
+$$('[data-unlock]').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('show');$('#modalOk').focus()}));
+function closeModal(){modal.classList.remove('show')}
+$('#modalClose').addEventListener('click',closeModal);
+$('#modalOk').addEventListener('click',()=>{closeModal();document.querySelector('#tool').scrollIntoView({behavior:'smooth'});toast('免費工具在這裡，先產生你的第一段訊息')});
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+<section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>購買前，先講清楚</h2><ul><li><b>價格：</b>頁面標示為方案價格，正式收款前會再明示總價、期間與包含功能，不會偷偷加價。</li><li><b>退費與取消：</b>目前為預覽、尚未收款、不會自動扣款；正式推出時，退費與取消方式會寫在付款頁，確認後再付。</li><li><b>個資：</b>只蒐集提供服務需要的資料，不販售名單；正式推出時提供刪除與匯出方式。</li><li><b>效果：</b>不保證業績、排名、及格或特定結果；先用免費版確認適合再付費。</li><li><b>客服與合約：</b>客服信箱 muuuselab@gmail.com；正式推出時提供服務期間與發票資訊；不綁長約的方案會在價格區標明。</li></ul></section><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>服務條款・隱私政策・退費政策（範本）</h2><p><b>服務條款：</b>本服務依頁面標示之方案與期間提供；使用者應提供正確資料並自行確認送出內容；不保證業績、排名、及格或特定結果；違反法令或濫用服務得暫停使用。</p><p><b>隱私政策：</b>僅蒐集提供服務必要之資料，不販售個人資料；使用者得請求查詢、更正、匯出與刪除；正式推出時公告保存期間，聯絡窗口 muuuselab@gmail.com。</p><p><b>退費政策：</b>正式收款前於付款頁明示退費條件、申請方式與處理天數；未開始使用之方案得申請退費，已使用期間依比例或方案約定處理。</p><p>※ 以上為範本，上線收款前須經律師審閱並依實際營運主體、付款方式與服務內容定稿。</p></section><footer data-muuse-lab-footer style="max-width:880px;margin:0 auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7;font-size:15px"><p>Muuse Lab ｜ <a href="../">產品目錄</a> ｜ 客服信箱：<a href="mailto:muuuselab@gmail.com">muuuselab@gmail.com</a></p></footer></body>
+</html>
