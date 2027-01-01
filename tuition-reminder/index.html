@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>堂堂清｜才藝教室剩堂與催繳，一貼就好</title>
+<meta name="description" content="貼上學生名單，立刻算出剩堂、到期與催繳清單，附可直接貼到 LINE 的催繳文案。免費不限人數，資料只在你的手機裡算。">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"Noto Sans TC",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;background:#eef2f1;color:#17201e;line-height:1.65}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}header{position:sticky;top:0;background:rgba(238,242,241,.92);backdrop-filter:blur(8px);z-index:9;border-bottom:1px solid #d8e0dd}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0}.logo{padding-left:4px;font-weight:900;font-size:22px;color:#0f766e}.logo b{color:#c2410c}
+.btn{display:inline-block;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;min-height:48px}
+.btn.alt{background:#fff;color:#0f766e;border:2px solid #0f766e}.btn.orange{background:#c2410c}.btn:disabled{opacity:.55}
+.hero{padding:52px 0 30px;text-align:center}.eyebrow{color:#c2410c;font-weight:900;letter-spacing:.14em;font-size:13px}
+h1{font-size:clamp(32px,6.5vw,56px);line-height:1.18;margin:12px 0}h1 em{font-style:normal;color:#0f766e}
+.sub{font-size:clamp(16px,2.6vw,20px);color:#43534f;max-width:680px;margin:auto}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0}.stat{background:#fff;border:1px solid #d8e0dd;border-radius:18px;padding:14px 20px;min-width:140px}
+.stat b{font-size:26px;color:#0f766e;display:block}.stat span{font-size:13px;color:#5c6b67}
+.card{background:#fff;border:1px solid #d8e0dd;border-radius:24px;padding:24px;margin:22px 0;box-shadow:0 10px 30px rgba(15,118,110,.07)}
+h2{font-size:clamp(24px,4.5vw,36px);margin-bottom:8px}h3{font-size:19px;margin-bottom:6px}.muted{color:#5c6b67}
+.grid{display:grid;gap:14px}@media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}}
+.feat{background:#f7faf9;border:1px solid #d8e0dd;border-radius:18px;padding:18px}.feat .ic{font-size:26px}
+textarea{width:100%;min-height:150px;border:2px solid #cbd8d4;border-radius:16px;padding:14px;font:15px/1.7 ui-monospace,monospace;background:#fbfdfc}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}select,input[type=range]{accent-color:#0f766e}
+select{padding:11px;border-radius:12px;border:2px solid #cbd8d4;font-size:15px;background:#fff;min-height:48px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid #e3ebe8;text-align:left;vertical-align:top}
+th{color:#5c6b67;font-size:13px}.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.red{background:#fde8e4;color:#b42318}.amber{background:#fff4e0;color:#8a5a00}.green{background:#e0efec;color:#0f766e}.grey{background:#eceff0;color:#5c6b67}
+.msg{background:#f7faf9;border:1px dashed #9db8b1;border-radius:14px;padding:12px;white-space:pre-wrap;font-size:15px;margin-top:8px}
+.small{font-size:13px}.price{font-size:40px;font-weight:900;color:#0f766e}.plan{position:relative}.plan.hot{border:3px solid #0f766e}
+.hotbadge{position:absolute;top:-14px;right:18px;background:#c2410c;color:#fff;padding:3px 14px;border-radius:999px;font-weight:800;font-size:13px}
+ul{padding-left:20px}li{margin:5px 0}details{border-bottom:1px solid #e3ebe8;padding:14px 0}summary{font-weight:800;cursor:pointer;font-size:17px}
+footer{padding:34px 0 90px;text-align:center;color:#5c6b67;font-size:14px}
+.stickybar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d8e0dd;padding:10px 16px;display:flex;gap:10px;z-index:9}
+.stickybar .btn{flex:1;text-align:center}@media(min-width:760px){.stickybar{display:none}footer{padding-bottom:40px}}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.scroll table{min-width:660px}td:first-child,td:nth-child(2),td:nth-child(3),th{white-space:nowrap}.msg{min-width:260px}.lock{filter:blur(0)}.note{background:#fff4e0;border-radius:14px;padding:12px 16px}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo">堂堂<b>清</b></div><a class="btn" href="#tool">免費算剩堂</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">音樂・美術・舞蹈・圍棋・書法教室專用</div>
+<h1>誰剩幾堂、誰該繳費，<br><em>貼上名單就知道。</em></h1>
+<p class="sub">不用換系統、不用家長裝 App、不用再翻 Excel 一格一格數。堂堂清幫你算剩堂、排催繳順序，連開口催的 LINE 文案都寫好，你複製貼上就好。</p>
+<div class="stats"><div class="stat"><b>0 元</b><span>免費工具不限人數</span></div><div class="stat"><b>30 秒</b><span>貼上名單出清單</span></div><div class="stat"><b>NT$299</b><span>代操月費起，比全功能系統便宜</span></div></div>
+<a class="btn orange" href="#tool">現在免費試算 ↓</a> <a class="btn alt" href="#price">看代操方案</a>
+<p class="small muted" style="margin-top:12px">🔒 名單只在你的手機／電腦裡計算，不上傳、不儲存。</p></section>
+
+<section class="grid g3">
+<div class="feat"><div class="ic">😖</div><h3>月底才發現有人上完還沒繳</h3><p class="muted">堂數記在紙本和 Excel，誰剩 1 堂、誰已透支，總是上課當天才驚覺。</p></div>
+<div class="feat"><div class="ic">🫣</div><h3>催費最難的是開口</h3><p class="muted">怕傷感情、怕家長覺得被追債，拖著拖著就變成呆帳。</p></div>
+<div class="feat"><div class="ic">📱</div><h3>全功能系統又貴又重</h3><p class="muted">市面系統月費約 NT$600–4,000，或一次買斷數萬元，還要家長下載 App。小教室用不到那麼多。</p></div>
+</section>
+
+<section class="card" id="tool"><h2>免費工具：剩堂＋催繳清單</h2>
+<p class="muted">一行一位學生，欄位用逗號分開：<b>姓名，課程，總堂數，已上堂數，續費金額，到期日（可空）</b>。直接從 Excel 複製貼上也可以（Tab 分隔）。</p>
+<textarea id="input" aria-label="學生名單"></textarea>
+<div class="row"><button class="btn" id="calc">算出催繳清單</button><button class="btn alt" id="demo">填入範例名單</button>
+<label>剩幾堂開始提醒 <b id="thv">2</b> 堂 <input type="range" id="th" min="0" max="6" value="2"></label>
+<select id="tone"><option value="soft">文案語氣：溫和提醒</option><option value="firm">文案語氣：明確催繳</option><option value="thanks">文案語氣：感謝續費</option></select></div>
+<div id="summary" class="row"></div><div class="scroll" id="out"></div>
+<div class="row" id="actions" style="display:none"><button class="btn alt" id="copyAll">複製全部催繳文案</button><button class="btn alt" id="csv">下載 CSV 清單</button></div>
+<p class="small muted">狀態判斷：剩 0 堂＝已用完、剩 ≤ 提醒門檻＝該續費、到期日已過＝逾期。金額為你填的續費金額，僅供文案帶入。</p></section>
+
+<section><h2 style="text-align:center;margin:34px 0 6px">付費代操：你上課，催繳交給我們</h2>
+<p class="muted" style="text-align:center">每週固定幫你整理一次，你只要確認、貼上、收款。</p>
+<div class="grid g3" style="margin-top:20px">
+<div class="feat"><div class="ic">🧮</div><h3>每週剩堂週報</h3><p>依你給的出席紀錄更新剩堂，紅黃綠分級，誰先催一目了然。</p></div>
+<div class="feat"><div class="ic">💬</div><h3>三段式催繳文案</h3><p>到期前提醒、剩 1 堂通知、逾期跟進，語氣替你拿捏，不傷感情。</p></div>
+<div class="feat"><div class="ic">🔗</div><h3>家長查剩堂連結</h3><p>每位家長一個專屬連結，隨時看剩堂與到期日，減少「還剩幾堂？」的訊息。</p></div>
+<div class="feat"><div class="ic">🙋</div><h3>請假不扣堂規則</h3><p>提前請假不扣、當天請假扣半堂等規則先講清，系統照規則算，爭議變少。</p></div>
+<div class="feat"><div class="ic">📅</div><h3>到期與續費預警</h3><p>堂數卡到期前 14 天就提醒，避免家長覺得「怎麼突然不能上了」。</p></div>
+<div class="feat"><div class="ic">🧾</div><h3>月結對帳表</h3><p>每月應收、已收、未收一張表，匯款後五碼對帳欄位都幫你留好。</p></div>
+</div></section>
+
+<section class="card"><h2>和全功能系統比，差在哪？</h2><div class="scroll"><table>
+<tr><th></th><th>堂堂清代操</th><th>堂數包型系統</th><th>補教全功能系統</th></tr>
+<tr><td>月費</td><td><b>NT$299 起</b></td><td>約 NT$600–1,900（美元計價）</td><td>NT$800–4,000，或買斷 NT$48,000 起</td></tr>
+<tr><td>免費版</td><td>不限人數試算</td><td>多限 3 位學生</td><td>多為試用期</td></tr>
+<tr><td>家長要裝 App？</td><td>不用，LINE 貼上＋連結查詢</td><td>綁 LINE 官方帳號</td><td>多需專屬 App</td></tr>
+<tr><td>要換掉現有 Excel？</td><td>不用，貼上就開始</td><td>要建檔搬資料</td><td>要導入建置</td></tr>
+<tr><td>催繳文案</td><td>三段式代寫</td><td>系統自動通知</td><td>繳費單通知</td></tr>
+</table></div><p class="small muted">競品價格為 2026-12 至 2027-01 公開資料整理（課包、莘莘教育、校掌雲等），實際以各官網為準。我們不做排課、成績、接送——只把剩堂與催繳做到不用你操心。</p></section>
+
+<section id="price"><h2 style="text-align:center;margin:34px 0 18px">方案價格</h2><div class="grid g3">
+<div class="card plan" style="margin:0"><h3>免費工具</h3><div class="price">NT$0</div><ul><li>不限人數剩堂試算</li><li>催繳清單＋文案產生</li><li>CSV 下載</li><li>資料本機計算不上傳</li></ul><br><a class="btn alt" href="#tool">直接使用</a></div>
+<div class="card plan hot" style="margin:0"><div class="hotbadge">最受小教室歡迎</div><h3>代操・單間教室</h3><div class="price">NT$299<span class="small muted">/月</span></div><ul><li>每週剩堂週報＋催繳順序</li><li>三段式 LINE 文案代寫</li><li>家長查剩堂連結（80 位內）</li><li>到期預警＋月結對帳表</li><li>隨時取消，不綁約</li></ul><br><button class="btn" disabled>即將開放（示意）</button></div>
+<div class="card plan" style="margin:0"><h3>代操・多位老師</h3><div class="price">NT$499<span class="small muted">/月</span></div><ul><li>單間方案全部功能</li><li>學生 300 位內、多課程</li><li>老師別剩堂與應收彙總</li><li>請假扣堂規則客製</li></ul><br><button class="btn alt" disabled>即將開放（示意）</button></div>
+</div><p class="note" style="margin-top:16px">💡 一位學生續費通常 NT$3,000 起。只要代操幫你少漏催一位，整年費用就回來了。</p></section>
+
+<section class="card"><h2>常見問題</h2>
+<details><summary>我已經用 Excel 記堂數了，還需要嗎？</summary><p>需要的那一塊正是 Excel 不會做的：自動分級、排催繳順序、寫文案。你維持原本記法，每週貼一次名單就好。</p></details>
+<details><summary>學生資料會被上傳嗎？</summary><p>免費工具完全在你的裝置上計算，關掉頁面就沒了。付費代操只收姓名、課程、堂數與金額，不收身分證、地址等敏感資料。</p></details>
+<details><summary>家長會覺得被催得很兇嗎？</summary><p>文案以「剩堂提醒＋續費優惠」包裝，先感謝、再提醒、最後給匯款資訊。多數家長其實是忘了，不是故意不繳。</p></details>
+<details><summary>可以取代補習班管理系統嗎？</summary><p>不能，也不想。排課、點名、成績、接送請用全功能系統；我們專做小教室最痛的剩堂與催繳，價格因此只要零頭。</p></details>
+<details><summary>怎麼開始付費代操？</summary><p>目前為示意頁，尚未開放收款。正式上線後會提供線上訂閱與取消方式。</p></details></section>
+</main>
+<footer>堂堂清（示意品牌）・才藝教室剩堂與催繳代操<br>本頁為產品示意，未開放註冊與收款。競品價格來源見 competitors.md。</footer>
+<div class="stickybar"><a class="btn orange" href="#tool">免費算剩堂</a><a class="btn alt" href="#price">NT$299 代操</a></div>
+<script>
+const $=id=>document.getElementById(id);let rows=[];
+const demo=`小恩,鋼琴一對一,12,11,6000,2027-01-20
+小宇,美術團班,10,10,4500,2027-01-05
+小晴,舞蹈律動,16,9,7200,2027-03-01
+阿哲,圍棋入門,8,7,3600,
+小朵,書法,12,4,4800,2027-02-15
+小睿,鋼琴一對一,12,13,6000,2026-12-28`;
+$('demo').onclick=()=>{$('input').value=demo;calc()};
+$('th').oninput=e=>{$('thv').textContent=e.target.value;if(rows.length)render()};
+$('tone').onchange=()=>{if(rows.length)render()};
+function parse(){return $('input').value.split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+ const p=l.split(/[,\t，]/).map(s=>s.trim());const total=+p[2]||0,used=+p[3]||0;
+ return{name:p[0]||'未命名',course:p[1]||'',total,used,remain:total-used,fee:+p[4]||0,due:p[5]||''}}).filter(r=>r.total>0)}
+function status(r){const th=+$('th').value,today=new Date();today.setHours(0,0,0,0);
+ const overdue=r.due&&new Date(r.due)<today;
+ if(r.remain<0)return['已透支','red',0];if(r.remain===0)return['已用完・催續費','red',1];
+ if(overdue)return['已逾期','red',2];if(r.remain<=th)return['該續費了','amber',3];return['正常','green',4]}
+function msg(r){const t=$('tone').value,fee=r.fee?`續費金額 NT$${r.fee.toLocaleString()}，`:'';
+ if(t==='firm')return `您好，提醒您：${r.name}的${r.course}目前剩 ${Math.max(r.remain,0)} 堂${r.due?`，堂數卡到期日 ${r.due}`:''}。${fee}麻煩於下次上課前完成續費，以免影響上課安排，謝謝配合。`;
+ if(t==='thanks')return `謝謝您一直支持${r.name}學習${r.course}！目前剩 ${Math.max(r.remain,0)} 堂，現在續費可保留原時段。${fee}有任何問題歡迎直接回覆，謝謝您。`;
+ return `您好，跟您報告一下：${r.name}的${r.course}目前剩 ${Math.max(r.remain,0)} 堂${r.due?`（到期日 ${r.due}）`:''}，先提醒您安排續費，${fee}不急著今天，下次上課前完成就可以，謝謝您！`}
+function calc(){rows=parse();render()}
+function render(){if(!rows.length){$('out').innerHTML='<p class="note">還沒有可計算的資料：請確認每行有姓名、課程、總堂數、已上堂數。或按「填入範例名單」看看。</p>';return}
+ const sorted=[...rows].sort((a,b)=>status(a)[2]-status(b)[2]||a.remain-b.remain);
+ const need=sorted.filter(r=>status(r)[2]<=3),sum=need.reduce((s,r)=>s+r.fee,0);
+ $('summary').innerHTML=`<span class="tag grey">共 ${rows.length} 位</span><span class="tag red">需催繳 ${need.length} 位</span><span class="tag amber">待續費金額 NT$${sum.toLocaleString()}</span>`;
+ $('out').innerHTML='<table><tr><th>學生</th><th>課程</th><th>剩堂</th><th>狀態</th><th>催繳文案（點按複製）</th></tr>'+
+ sorted.map((r,i)=>{const[s,c]=status(r);return `<tr><td><b>${r.name}</b></td><td>${r.course}</td><td><b>${r.remain}</b> / ${r.total}</td><td><span class="tag ${c}">${s}</span>${r.due?`<div class="small muted">到期 ${r.due}</div>`:''}</td><td>${status(r)[2]<=3?`<div class="msg" data-i="${i}" title="點按複製">${msg(r)}</div>`:'<span class="muted small">暫不需催繳</span>'}</td></tr>`}).join('')+'</table>';
+ $('actions').style.display='flex';
+ document.querySelectorAll('.msg').forEach(el=>el.onclick=()=>{navigator.clipboard.writeText(el.textContent);el.style.borderColor='#0f766e';el.title='已複製！'});
+ window._sorted=sorted}
+$('calc').onclick=calc;
+$('copyAll').onclick=()=>{const t=window._sorted.filter(r=>status(r)[2]<=3).map(r=>`【${r.name}】\n${msg(r)}`).join('\n\n');navigator.clipboard.writeText(t);alert('已複製 '+window._sorted.filter(r=>status(r)[2]<=3).length+' 則催繳文案')};
+$('csv').onclick=()=>{const csv='姓名,課程,總堂,已上,剩堂,狀態,續費金額,到期日\n'+window._sorted.map(r=>[r.name,r.course,r.total,r.used,r.remain,status(r)[0],r.fee,r.due].join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='催繳清單.csv';a.click()};
+$('input').value=demo;calc();
+</script><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>購買前，先講清楚</h2><ul><li><b>價格：</b>頁面標示為方案價格，正式收款前會再明示總價、期間與包含功能，不會偷偷加價。</li><li><b>退費與取消：</b>目前為預覽、尚未收款、不會自動扣款；正式推出時，退費與取消方式會寫在付款頁，確認後再付。</li><li><b>個資：</b>只蒐集提供服務需要的資料，不販售名單；正式推出時提供刪除與匯出方式。</li><li><b>效果：</b>不保證業績、排名、及格或特定結果；先用免費版確認適合再付費。</li><li><b>客服與合約：</b>客服信箱 muuuselab@gmail.com；正式推出時提供服務期間與發票資訊；不綁長約的方案會在價格區標明。</li></ul></section><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>服務條款・隱私政策・退費政策（範本）</h2><p><b>服務條款：</b>本服務依頁面標示之方案與期間提供；使用者應提供正確資料並自行確認送出內容；不保證業績、排名、及格或特定結果；違反法令或濫用服務得暫停使用。</p><p><b>隱私政策：</b>僅蒐集提供服務必要之資料，不販售個人資料；使用者得請求查詢、更正、匯出與刪除；正式推出時公告保存期間，聯絡窗口 muuuselab@gmail.com。</p><p><b>退費政策：</b>正式收款前於付款頁明示退費條件、申請方式與處理天數；未開始使用之方案得申請退費，已使用期間依比例或方案約定處理。</p><p>※ 以上為範本，上線收款前須經律師審閱並依實際營運主體、付款方式與服務內容定稿。</p></section><footer data-muuse-lab-footer style="max-width:880px;margin:0 auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7;font-size:15px"><p>Muuse Lab ｜ <a href="../">產品目錄</a> ｜ 客服信箱：<a href="mailto:muuuselab@gmail.com">muuuselab@gmail.com</a></p></footer></body></html>
