@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LINE 官方帳號全代管｜不用學後台，每月 NT$4,999 起 — Muuse 妙思</title>
+<meta name="description" content="LINE 官方帳號全代管：企劃、文案、圖文選單、分眾推播、自動回覆、月報一次包。公開定價、月繳不綁年約、帳號永遠是你的。先免費試算訊息費。">
+<style>
+:root{--green:#06c755;--green-d:#04a648;--ink:#101613;--mut:#5c6b62;--bg:#f6f8f6;--card:#fff;--line:#e2eae4;--amber:#b45309;--amber-bg:#fff7e8;--radius:20px;--shadow:0 10px 30px rgba(16,60,35,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(246,248,246,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}
+.logo-badge{width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px}
+.nav-links{display:none;gap:26px;font-size:14px;color:var(--mut);font-weight:600}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:12px 22px;font-size:15px;transition:.15s}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(6,199,85,.3)}
+.btn-green:hover{background:var(--green-d)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn-sm{padding:9px 18px;font-size:14px}
+.hero{padding:52px 0 40px;background:radial-gradient(720px 420px at 85% -10%,#d9f6e4 0,transparent 60%),radial-gradient(560px 360px at -10% 20%,#e8f7ee 0,transparent 55%)}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e3f7ea;color:#067a38;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px}
+h1{font-size:clamp(32px,7.2vw,54px);line-height:1.18;font-weight:900;letter-spacing:-.01em;margin:18px 0 14px}
+h1 .hl{color:var(--green-d);white-space:nowrap}
+.lede{font-size:clamp(16px,2.4vw,19px);color:var(--mut);max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+.hero-cta .btn{flex:1 1 200px;padding:16px 22px;font-size:16px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--mut);font-weight:600}
+.trust span::before{content:"✓ ";color:var(--green-d);font-weight:900}
+.phone{width:min(330px,88vw);margin:0 auto;background:#0e1511;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(10,50,28,.28)}
+.screen{background:#8fb8a3;border-radius:32px;overflow:hidden;min-height:520px;display:flex;flex-direction:column}
+.screen-head{background:#f7f7f7;padding:14px 16px 10px;display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900}
+.screen-head b{font-size:15px;display:block;line-height:1.3}
+.screen-head small{color:#8a8a8a;font-size:12px}
+.chat{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(#9dbfab,#8fb8a3)}
+.bubble{background:#fff;border-radius:16px;border-top-left-radius:4px;padding:12px 14px;font-size:14px;max-width:88%;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.bubble .tag{display:inline-block;background:#e3f7ea;color:#067a38;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.bubble b{display:block;font-size:15px;margin-bottom:2px}
+.coupon{border:1.5px dashed #bfe6cc;border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;background:#f4fdf7}
+.coupon b{color:var(--green-d);font-size:18px}
+.coupon button{background:var(--green);color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;cursor:pointer;font:inherit}
+.richmenu{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #e5e5e5}
+.richmenu div{padding:13px 4px;text-align:center;font-size:12.5px;font-weight:700;border-right:1px solid #eee}
+.richmenu div:last-child{border-right:0}
+.richmenu .ic{display:block;font-size:19px;margin-bottom:2px}
+section{padding:56px 0}
+.sec-head{max-width:680px;margin-bottom:32px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{color:var(--green-d);font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.25;margin:8px 0 10px}
+.sec-head p{color:var(--mut);font-size:16px}
+.pains{display:grid;gap:14px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.pain .n{font-size:13px;font-weight:900;color:#c2410c;background:#fff1e6;border-radius:999px;padding:3px 11px}
+.pain h3{font-size:18px;margin:12px 0 6px}
+.pain p{color:var(--mut);font-size:15px}
+.feats{display:grid;gap:14px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.15s}
+.feat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.feat .ic{width:48px;height:48px;border-radius:14px;background:#e3f7ea;display:grid;place-items:center;font-size:23px;margin-bottom:14px}
+.feat h3{font-size:17.5px;margin-bottom:6px}
+.feat p{color:var(--mut);font-size:14.5px}
+.feat .who{display:inline-block;margin-top:12px;font-size:12px;font-weight:800;color:#067a38;background:#eefaf2;padding:3px 10px;border-radius:999px}
+.tool{background:var(--ink);color:#eef4ef;border-radius:28px;padding:28px 22px}
+.tool h2{color:#fff}
+.tool .sec-head p{color:#a9bcb0}
+.calc{display:grid;gap:22px}
+.panel{background:#182019;border:1px solid #26352a;border-radius:20px;padding:22px}
+.panel h3{font-size:16px;margin-bottom:16px}
+label.f{display:block;font-size:13.5px;font-weight:700;color:#c4d4c9;margin:16px 0 6px}
+label.f:first-of-type{margin-top:0}
+label.f output{float:right;color:#fff;font-size:16px;font-weight:900}
+input[type=range]{width:100%;accent-color:var(--green);height:32px;cursor:pointer}
+select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #33453a;background:#101613;color:#fff;font:inherit;font-weight:700}
+.result-big{font-size:15px;color:#c4d4c9}
+.result-big b{display:block;font-size:clamp(30px,6vw,42px);color:#fff;line-height:1.15;margin:4px 0}
+.save{color:#4ade80;font-weight:900}
+.rows{margin-top:16px;border-top:1px solid #26352a}
+.rows div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #26352a;font-size:14px;color:#c4d4c9}
+.rows b{color:#fff;white-space:nowrap}
+.note{font-size:12.5px;color:#8fa396;margin-top:14px;line-height:1.6}
+.seg-btns{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+.seg-btns button{border:1.5px solid #33453a;background:transparent;color:#dbe7de;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg-btns button.on{background:var(--green);border-color:var(--green);color:#fff}
+.preview{background:#fff;color:var(--ink);border-radius:16px;padding:16px;font-size:14.5px}
+.preview .tag{display:inline-block;background:#e3f7ea;color:#067a38;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;margin-bottom:7px}
+.preview b{display:block;font-size:16px;margin-bottom:3px}
+.preview-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13.5px;color:#c4d4c9}
+.preview-meta b{color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:14px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0f6f1;font-size:13.5px}
+td.us{background:#eefaf2;font-weight:700}
+th.us{background:var(--green);color:#fff}
+.tbl-scroll{overflow-x:auto;border-radius:var(--radius)}
+.src{font-size:12.5px;color:var(--mut);margin-top:12px}
+.plans{display:grid;gap:16px;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:28px 24px;display:flex;flex-direction:column;position:relative}
+.plan.hot{border-color:var(--green);box-shadow:0 18px 40px rgba(6,199,85,.16)}
+.plan .flag{position:absolute;top:-13px;left:24px;background:var(--green);color:#fff;font-size:12px;font-weight:900;padding:4px 13px;border-radius:999px}
+.plan h3{font-size:19px}
+.plan .for{color:var(--mut);font-size:14px;margin:4px 0 16px}
+.price{font-size:38px;font-weight:900;line-height:1}
+.price small{font-size:14px;color:var(--mut);font-weight:700}
+.plan .vs{font-size:13px;color:var(--amber);background:var(--amber-bg);border-radius:10px;padding:8px 12px;margin:14px 0;font-weight:700}
+.plan ul{list-style:none;margin:6px 0 22px;flex:1}
+.plan li{padding:7px 0 7px 26px;position:relative;font-size:14.5px;border-bottom:1px dashed #eef2ee}
+.plan li::before{content:"✓";position:absolute;left:2px;color:var(--green-d);font-weight:900}
+.plan li.no{color:#a7b3ab}
+.plan li.no::before{content:"—";color:#c3cec6}
+.plan .btn{width:100%;padding:15px}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 22px 74px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:38px;height:38px;border-radius:50%;background:#e3f7ea;color:#067a38;font-weight:900;display:grid;place-items:center;font-size:17px}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{color:var(--mut);font-size:14.5px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--green-d);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--mut);font-size:14.5px;margin-top:10px}
+.cta{background:linear-gradient(135deg,#06c755,#04913f);border-radius:28px;padding:44px 26px;text-align:center;color:#fff}
+.cta h2{color:#fff}
+.cta p{opacity:.92;max-width:520px;margin:0 auto 24px}
+.cta .btn{background:#fff;color:#067a38;padding:16px 34px;font-size:16px}
+footer{padding:36px 0 110px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:8px}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.sticky-cta .p{font-size:13px;line-height:1.35;font-weight:700;white-space:nowrap}
+.sticky-cta .p b{font-size:17px}
+.sticky-cta .btn{flex:1;padding:14px}
+dialog{border:0;border-radius:24px;padding:0;width:min(480px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,14,.55)}
+.modal{padding:30px 26px}
+.modal h3{font-size:21px;margin-bottom:8px}
+.modal p{color:var(--mut);font-size:14.5px;margin-bottom:14px}
+.modal .sum{background:#f0f6f1;border-radius:14px;padding:14px 16px;font-size:14px;margin-bottom:18px;white-space:pre-line}
+.modal .btn{width:100%;padding:15px;margin-bottom:10px}
+@media(min-width:720px){
+ .nav-links{display:flex}
+ .hero{padding:76px 0 64px}
+ .hero-grid{grid-template-columns:1.08fr .92fr}
+ .hero-cta .btn{flex:0 1 auto}
+ .pains,.feats{grid-template-columns:repeat(3,1fr)}
+ .calc{grid-template-columns:1fr 1fr}
+ .plans{grid-template-columns:repeat(3,1fr)}
+ .steps{grid-template-columns:1fr 1fr}
+ .tool{padding:44px 40px}
+ section{padding:76px 0}
+ .sticky-cta{display:none}
+ footer{padding-bottom:44px}
+}
+@media(min-width:720px) and (max-width:1024px){
+ .feats{grid-template-columns:repeat(2,1fr)}
+ .plans{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="logo" href="#top"><span class="logo-badge">M</span>Muuse 妙思</a>
+ <nav class="nav-links"><a href="#features">全代管內容</a><a href="#calculator">免費試算</a><a href="#compare">競品比較</a><a href="#pricing">方案價格</a><a href="#faq">常見問題</a></nav>
+ <button class="btn btn-green btn-sm" data-unlock="免費諮詢">免費諮詢</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+ <div>
+  <span class="eyebrow">LINE 官方帳號 · 全代管服務</span>
+  <h1>不用學後台，<br>LINE 客人<span class="hl">我們幫你顧</span></h1>
+  <p class="lede">企劃、文案、圖文選單、分眾推播、自動回覆、優惠券、月報——全部包辦。你每週只要花 3 分鐘按「核准」，剩下的交給我們。</p>
+  <div class="hero-cta">
+   <a class="btn btn-green" href="#calculator">免費試算訊息費 →</a>
+   <a class="btn btn-ghost" href="#pricing">看方案 NT$4,999 起</a>
+  </div>
+  <div class="trust"><span>公開定價不詢價</span><span>月繳不綁年約</span><span>帳號管理員永遠是你</span><span>隨時可停</span></div>
+ </div>
+ <div class="phone" aria-hidden="true"><div class="screen">
+  <div class="screen-head"><div class="avatar">店</div><div><b>你的店 · 官方帳號</b><small>好友 3,280 人</small></div></div>
+  <div class="chat">
+   <div class="bubble"><span class="tag">分眾推播 · 30 天未回購</span><b>好久不見，這週回來有驚喜</b>老朋友專屬：結帳出示本訊息，享 9 折優惠至週日。
+    <div class="coupon"><span>老朋友 9 折券</span><button type="button">領取</button></div></div>
+   <div class="bubble"><span class="tag">自動回覆 · 關鍵字「營業時間」</span>我們週一至週六 10:00–21:00 營業，點下方選單可直接預約 👇</div>
+  </div>
+  <div class="richmenu"><div><span class="ic">📅</span>預約</div><div><span class="ic">🎟️</span>優惠券</div><div><span class="ic">📍</span>門市資訊</div></div>
+ </div></div>
+</div></div>
+
+<section><div class="wrap">
+ <div class="sec-head"><span class="kicker">Why</span><h2>你不是不會經營，是沒時間</h2><p>工具型平台功能再強，也要有人每天操作；請代操公司，一個月動輒上萬還要綁約。我們把兩邊的缺口補起來。</p></div>
+ <div class="pains">
+  <div class="pain"><span class="n">痛點 1</span><h3>買了工具，沒人會用</h3><p>分眾、標籤、自動旅程聽起來很厲害，但店裡沒人有空學後台，最後只剩群發，訊息費還越燒越多。</p></div>
+  <div class="pain"><span class="n">痛點 2</span><h3>全體群發，客人封鎖你</h3><p>每則訊息發給所有人：不相關的人覺得吵就封鎖，你還要為每一則付費。2026 年 11 月起訊息費又調漲了。</p></div>
+  <div class="pain"><span class="n">痛點 3</span><h3>代操報價不透明</h3><p>詢價、綁季約、平台費混在月費裡。簽下去才發現帳號權限、每月幾則、停約怎麼算，全都沒寫清楚。</p></div>
+ </div>
+</div></section>
+
+<section id="features" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><span class="kicker">Full Service</span><h2>全代管，一次包辦六件事</h2><p>不是給你一個後台自己摸索，是我們直接把事情做完。每項都標明誰負責，你只需要核准。</p></div>
+ <div class="feats">
+  <div class="feat"><div class="ic">🎯</div><h3>分眾推播企劃</h3><p>依消費、互動、沉睡天數切分受眾，只發給對的人。訊息則數變少，封鎖率跟著降。</p><span class="who">我們企劃＋發送</span></div>
+  <div class="feat"><div class="ic">✍️</div><h3>文案與圖文設計</h3><p>每月推播文案、活動圖、優惠券設計全包，送出前先給你看，核准才發。</p><span class="who">我們撰寫＋設計</span></div>
+  <div class="feat"><div class="ic">🧭</div><h3>圖文選單每月更新</h3><p>預約、菜單、優惠、門市資訊一鍵直達；檔期到了自動換版，不用你進後台。</p><span class="who">我們製作＋上架</span></div>
+  <div class="feat"><div class="ic">🤖</div><h3>自動回覆與歡迎訊息</h3><p>營業時間、地址、預約、常見問題關鍵字自動回，半夜也有人接客；複雜問題轉真人提醒你。</p><span class="who">我們設定＋維護</span></div>
+  <div class="feat"><div class="ic">🎟️</div><h3>優惠券與集點活動</h3><p>生日券、回購券、集點卡、抽獎活動規劃與發放，核銷數據每月整理給你。</p><span class="who">我們規劃＋執行</span></div>
+  <div class="feat"><div class="ic">📊</div><h3>白話月報＋省費建議</h3><p>開封、點擊、封鎖、核銷一次看懂，附下月建議與訊息費優化：該升級還是降級，我們算給你。</p><span class="who">我們分析＋建議</span></div>
+ </div>
+</div></section>
+
+<section id="calculator" style="padding-top:0"><div class="wrap">
+ <div class="tool">
+  <div class="sec-head"><span class="kicker" style="color:#4ade80">Free Tool</span><h2>先算清楚：你的訊息費能省多少？</h2><p>免費互動試算，依 2026 年 11 月 1 日起 LINE 官方新制（未稅）。拉一拉，馬上知道全體群發 vs 分眾推播差多少。</p></div>
+  <div class="calc">
+   <div class="panel">
+    <h3>① 訊息費試算</h3>
+    <label class="f">好友人數 <output id="oFriends">3,000 人</output></label>
+    <input type="range" id="friends" min="200" max="30000" step="100" value="3000">
+    <label class="f">每月推播次數 <output id="oTimes">4 次</output></label>
+    <input type="range" id="times" min="1" max="12" step="1" value="4">
+    <label class="f">分眾後每次實際發送比例 <output id="oRatio">35%</output></label>
+    <input type="range" id="ratio" min="10" max="90" step="5" value="35">
+    <label class="f">你的產業</label>
+    <select id="industry">
+     <option value="food">餐飲／咖啡</option><option value="beauty">美業／沙龍</option>
+     <option value="shop">電商／零售</option><option value="group">團購／社群賣家</option>
+    </select>
+    <p class="note">計費規則：訊息則數＝收到人數 × 次數。一對一聊天、自動回應、歡迎訊息不計費。輕用量 NT$0／200 則、中用量 NT$1,000／3,000 則（不可加購）、高用量 NT$1,400／6,000 則，加購前 50,000 則 NT$0.2／則、之後 NT$0.15／則。試算自動選最便宜的合法方案；實際以 LINE 後台帳務為準。</p>
+   </div>
+   <div class="panel">
+    <h3>② 試算結果</h3>
+    <p class="result-big">分眾推播後，每月訊息費約<b id="rSeg">NT$1,000</b><span class="save" id="rSave"></span></p>
+    <div class="rows">
+     <div><span>全體群發（每月則數）</span><b id="rAllMsg">—</b></div>
+     <div><span>全體群發月費</span><b id="rAll">—</b></div>
+     <div><span>分眾推播（每月則數）</span><b id="rSegMsg">—</b></div>
+     <div><span>建議 LINE 方案</span><b id="rPlan">—</b></div>
+     <div><span>一年省下</span><b id="rYear" class="save">—</b></div>
+    </div>
+    <p class="note" id="rTip"></p>
+   </div>
+  </div>
+  <div style="height:22px"></div>
+  <div class="panel">
+   <h3>③ 分眾範例：點一個受眾，看我們會怎麼發</h3>
+   <div class="seg-btns" id="segBtns"></div>
+   <div class="preview" id="segPreview"></div>
+   <div class="preview-meta" id="segMeta"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="compare" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><span class="kicker">Comparison</span><h2>跟市場上三種選擇比一比</h2><p>工具型平台與人力代操各有強項；如果你缺的是「有人幫我做完」，差別在這裡。</p></div>
+ <div class="tbl-scroll"><table>
+  <tr><th style="min-width:130px">項目</th><th>工具型平台<br><small>漸強 MAAC／GoSky／Omnichat</small></th><th>人力代操<br><small>戰國策等行銷公司</small></th><th class="us">Muuse 全代管</th></tr>
+  <tr><td><b>誰操作</b></td><td>你自己學、自己發</td><td>他們的人</td><td class="us">我們全包，你只核准</td></tr>
+  <tr><td><b>價格透明</b></td><td>多為詢價／顧問報價</td><td>多為洽詢</td><td class="us">公開定價 NT$4,999 起</td></tr>
+  <tr><td><b>合約</b></td><td>年約為主</td><td>最短一季</td><td class="us">月繳，隨時可停</td></tr>
+  <tr><td><b>分眾推播</b></td><td>功能深，自己設定</td><td>較淺，多為群發</td><td class="us">我們設定＋發送＋優化</td></tr>
+  <tr><td><b>文案／設計</b></td><td>自己做</td><td>有</td><td class="us">有，含圖文選單月更</td></tr>
+  <tr><td><b>月報</b></td><td>後台自己看</td><td>一頁月報</td><td class="us">白話月報＋省費建議</td></tr>
+  <tr><td><b>帳號所有權</b></td><td>你的</td><td>看合約</td><td class="us">你的，管理員永遠是你</td></tr>
+ </table></div>
+ <p class="src">競品資訊為公開頁面查證（2027-01-01）：漸強 MAAC 專業方案舊公開價每月 NT$15,500 起、2026 新方案改月活躍聯絡人計費需顧問試算；GoSky Chatbot 進階方案 NT$3,199–3,899／月（LINE 為客製服務）；Omnichat 四方案未公開價格、僅年費；戰國策社群代操體驗價首月 NT$9,999（5 篇貼文）、最短一季；市場代操月費行情約 NT$8,000–40,000。實際以各廠商正式報價為準。完整查證見 competitors.md。</p>
+</div></section>
+
+<section id="pricing" style="padding-top:0"><div class="wrap">
+ <div class="sec-head center"><span class="kicker">Pricing</span><h2>公開定價，月繳不綁約</h2><p>代管費與 LINE 平台訊息費分開算、不混報。訊息費由你自己的帳號付給 LINE，我們幫你選最省的方案。</p></div>
+ <div class="plans">
+  <div class="plan">
+   <h3>小店全代管</h3><p class="for">好友 3,000 人內 · 剛起步的店</p>
+   <p class="price">NT$4,999<small>／月</small></p>
+   <p class="vs">市場代操行情 NT$8,000 起，我們不到六折</p>
+   <ul>
+    <li>每月 4 則分眾推播（企劃＋文案＋發送）</li>
+    <li>圖文選單建置＋每月更新 1 次</li>
+    <li>歡迎訊息＋10 組關鍵字自動回覆</li>
+    <li>每月 1 張優惠券設計與發放</li>
+    <li>白話月報＋訊息費省費建議</li>
+    <li class="no">集點／抽獎活動</li>
+    <li class="no">廣告導流協助</li>
+   </ul>
+   <button class="btn btn-ghost" data-unlock="小店全代管 NT$4,999／月">選小店方案</button>
+  </div>
+  <div class="plan hot">
+   <span class="flag">最多店家選這個</span>
+   <h3>成長全代管</h3><p class="for">好友 3,000–15,000 人 · 想穩定回購</p>
+   <p class="price">NT$8,999<small>／月</small></p>
+   <p class="vs">低於代操體驗價 NT$9,999，而且不是只有第一個月</p>
+   <ul>
+    <li>每月 8 則分眾推播（含沉睡喚回）</li>
+    <li>圖文選單每月更新 2 次＋檔期換版</li>
+    <li>自動回覆不限組數＋轉真人提醒</li>
+    <li>優惠券＋集點卡活動規劃執行</li>
+    <li>生日券／回購券自動化流程</li>
+    <li>月報＋下月企劃建議會議（線上 30 分）</li>
+    <li class="no">廣告預算（可協助設定，預算另計）</li>
+   </ul>
+   <button class="btn btn-green" data-unlock="成長全代管 NT$8,999／月">選成長方案</button>
+  </div>
+  <div class="plan">
+   <h3>旗艦全代管</h3><p class="for">好友 15,000 人以上 · 多門市／電商</p>
+   <p class="price">NT$14,999<small>／月</small></p>
+   <p class="vs">工具型專業方案 NT$15,500 起還要自己操作；我們含人力做完</p>
+   <ul>
+    <li>每月 12 則分眾推播＋自動化旅程</li>
+    <li>多門市／多品牌受眾分開經營</li>
+    <li>抽獎、發票登錄等互動活動</li>
+    <li>廣告受眾同步與導流協助</li>
+    <li>專屬窗口，訊息 1 個工作天內回覆</li>
+    <li>月報＋季度策略檢討</li>
+    <li>優先支援新功能導入</li>
+   </ul>
+   <button class="btn btn-ghost" data-unlock="旗艦全代管 NT$14,999／月">選旗艦方案</button>
+  </div>
+ </div>
+ <p class="src" style="text-align:center">以上為代管服務費（未稅）。LINE 官方帳號平台費另計：輕用量 NT$0、中用量 NT$1,000、高用量 NT$1,400 起（2026-11-01 新制，未稅），由店家帳號直接支付給 LINE。首次建置（帳號健檢、選單與自動回覆建置）包含在首月代管費內，不另收建置費。</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><span class="kicker">How it works</span><h2>開始代管，只要四步</h2></div>
+ <div class="steps">
+  <div class="step"><h3>免費健檢與試算</h3><p>看你的好友數、目前發送方式與訊息費，先算出能省多少、適合哪個方案。不適合我們會直接說。</p></div>
+  <div class="step"><h3>授權操作員（帳號還是你的）</h3><p>你保留管理員權限，我們只以操作員身分進後台。停約當天移除權限，帳號、好友、數據全部留給你。</p></div>
+  <div class="step"><h3>每月企劃，你按核准</h3><p>月初給你整月推播企劃與文案草稿，你回「OK」或改一句話，我們排程發送、盯成效。</p></div>
+  <div class="step"><h3>月底白話月報</h3><p>開封、點擊、核銷、封鎖、訊息費一次講清，附下月建議。看不懂的數字，我們負責講到懂。</p></div>
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><span class="kicker">FAQ</span><h2>常見問題</h2></div>
+ <div class="faq">
+  <details><summary>我還沒有 LINE 官方帳號，可以嗎？</summary><p>可以。我們協助申請與基本建置（檔案、歡迎訊息、圖文選單、自動回覆），帳號用你店家的身分申請、管理員是你，建置包含在首月代管費內。</p></details>
+  <details><summary>LINE 的訊息費還要另外付嗎？</summary><p>要，而且我們明著算：平台費由你的帳號直接付給 LINE（輕用量 NT$0、中用量 NT$1,000、高用量 NT$1,400 起，未稅），代管費是我們的人力與企劃。分眾推播的目的之一，就是幫你把平台費壓到最低，試算工具可以先算給你看。</p></details>
+  <details><summary>跟買 MAAC、GoSky 這類工具差在哪？</summary><p>那些是工具，功能深但要你自己操作，適合有專職行銷人員的品牌。我們是全代管：工具設定、企劃、文案、發送、月報都做完，你只核准。如果你已經有行銷團隊，買工具可能更適合，我們會老實告訴你。</p></details>
+  <details><summary>可以隨時停嗎？帳號會不會被拿走？</summary><p>月繳制，隨時可停、不用付違約金。帳號管理員永遠是你，我們只是操作員；停約當天移除我們的權限，好友名單與歷史數據都留在你的帳號裡。</p></details>
+  <details><summary>保證業績或加好友數嗎？</summary><p>不保證，這是我們跟很多代操的不同：我們保證的是每月交付的內容、發送品質與透明月報。成效受產業、檔期、產品力影響，我們用數據陪你逐月調整，而不是先喊一個做不到的數字。</p></details>
+  <details><summary>你們是 LINE 官方或認證夥伴嗎？</summary><p>不是。我們是獨立的代管服務團隊，使用 LINE 官方帳號原生功能與公開規則經營，不宣稱官方背書。你的帳號與 LINE 之間的合約關係不受影響。</p></details>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="cta">
+  <h2>先免費算一次，再決定要不要交給我們</h2>
+  <p>把好友數與每月推播次數拉一拉，看看分眾能省多少。算完覺得值得，再來談代管。</p>
+  <a class="btn" href="#calculator">開始免費試算</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span><b>Muuse 妙思</b> · LINE 官方帳號全代管（預覽頁，尚未開放收款）</span>
+ <span>LINE 為 LY Corporation 商標；本服務與 LINE 官方無隸屬關係。訊息費依 LINE 官方 2026-11-01 新制試算，實際以官方公告與後台帳務為準。競品價格為公開頁面查證（2027-01-01），以各廠商正式報價為準。</span>
+</div></footer>
+
+<div class="sticky-cta">
+ <div class="p">全代管<br><b>NT$4,999</b>／月起</div>
+ <a class="btn btn-green" href="#calculator">免費試算</a>
+</div>
+
+<dialog id="unlockDlg"><div class="modal">
+ <h3 id="dlgTitle">方案預約</h3>
+ <p>這是付費解鎖示意：正式上線後，這裡會接上預約與付款流程。目前不收款、不蒐集個資——先把你的試算結果整理好，複製起來，之後諮詢直接貼上就能談。</p>
+ <div class="sum" id="dlgSum"></div>
+ <button class="btn btn-green" id="copyBtn">複製我的試算摘要</button>
+ <button class="btn btn-ghost" id="closeBtn">先逛逛，之後再說</button>
+</div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'NT$'+Math.round(n).toLocaleString('zh-TW');
+const num=n=>Math.round(n).toLocaleString('zh-TW');
+// LINE 2026-11-01 新制（未稅）：輕 0/200、中 1000/3000（不可加購）、高 1400/6000，加購 0.2（前5萬）/0.15
+function lineCost(msgs){
+  if(msgs<=200)return{cost:0,plan:'輕用量（NT$0）'};
+  if(msgs<=3000)return{cost:1000,plan:'中用量（NT$1,000）'};
+  const extra=msgs-6000;
+  const add=extra<=0?0:Math.min(extra,50000)*0.2+Math.max(0,extra-50000)*0.15;
+  // 中用量裝不下才用高用量；3001-6000 則高用量 1400 為唯一合法選項
+  return{cost:1400+add,plan:'高用量（NT$1,400 起）'};
+}
+const SEGS={
+ food:[
+  {name:'30 天未回訪',ratio:.28,title:'好久不見，這週回來有驚喜',body:'老朋友專屬：出示本訊息內用享 9 折，週一至週四適用。',cta:'領 9 折券'},
+  {name:'午餐常客',ratio:.22,title:'今天午餐，幫你留位',body:'平日 11:30 前訂位，招牌套餐免費升級飲品。',cta:'立即訂位'},
+  {name:'新好友 7 天',ratio:.15,title:'歡迎加入，先請你喝一杯',body:'新朋友見面禮：任一飲品買一送一，7 天內有效。',cta:'領見面禮'}],
+ beauty:[
+  {name:'45 天未回訪',ratio:.30,title:'頭髮該整理囉，老客人 85 折',body:'距離上次來店已超過 45 天，本週預約享剪燙 85 折。',cta:'預約時段'},
+  {name:'做過染髮',ratio:.25,title:'補色時間到，護髮一起送',body:'染後 6 週是補色黃金期，本月補色加贈深層護髮。',cta:'查看方案'},
+  {name:'生日月',ratio:.08,title:'生日快樂，這份禮物給你',body:'生日月專屬：任一療程 8 折，可與朋友同行使用。',cta:'領生日禮'}],
+ shop:[
+  {name:'購物車未結帳',ratio:.12,title:'你挑的東西還在等你',body:'購物車裡的商品庫存有限，24 小時內結帳再折 NT$100。',cta:'完成結帳'},
+  {name:'60 天未回購',ratio:.35,title:'用完了嗎？回購專屬價',body:'你買過的熱銷款本週回購 9 折，老客人才看得到。',cta:'立即回購'},
+  {name:'VIP 高消費',ratio:.06,title:'VIP 先行：新品提前開賣',body:'新品明天公開，今天先開放 VIP 預購，數量有限。',cta:'搶先預購'}],
+ group:[
+  {name:'常買食品團',ratio:.40,title:'本週食品團開團囉',body:'你常買的品類這週有團，週三晚上 10 點收單。',cta:'看本週團購'},
+  {name:'未取貨提醒',ratio:.05,title:'你的包裹到了，記得來拿',body:'訂單已到貨，請於 3 天內取貨，逾期將釋出給候補。',cta:'查看取貨資訊'},
+  {name:'沉睡 90 天',ratio:.30,title:'好久沒跟團，這張券給你',body:'回來逛逛吧：下單滿 NT$500 折 NT$50，本週有效。',cta:'領回歸券'}]
+};
+let segIdx=0;
+function renderSegs(){
+  const ind=$('industry').value, friends=+$('friends').value;
+  const box=$('segBtns');box.innerHTML='';
+  SEGS[ind].forEach((s,i)=>{
+    const b=document.createElement('button');b.textContent=s.name;
+    if(i===segIdx)b.className='on';
+    b.onclick=()=>{segIdx=i;renderSegs();};
+    box.appendChild(b);
+  });
+  const s=SEGS[ind][segIdx];
+  const audience=Math.max(1,Math.round(friends*s.ratio));
+  const perMsg=audience<=6000?0:(Math.min(audience-6000,50000)*0.2+Math.max(0,audience-56000)*0.15);
+  $('segPreview').innerHTML='<span class="tag">分眾推播 · '+s.name+'</span><b>'+s.title+'</b>'+s.body+
+    '<div class="coupon"><span>'+s.cta+'</span><button type="button">點我</button></div>';
+  $('segMeta').innerHTML='<span>受眾約 <b>'+num(audience)+' 人</b>（好友的 '+Math.round(s.ratio*100)+'%）</span>'+
+    '<span>本則訊息量 <b>'+num(audience)+' 則</b></span>'+
+    '<span>vs 全體群發少發 <b>'+num(friends-audience)+' 則</b></span>';
+}
+function calc(){
+  const friends=+$('friends').value, times=+$('times').value, ratio=+$('ratio').value/100;
+  $('oFriends').textContent=num(friends)+' 人';
+  $('oTimes').textContent=times+' 次';
+  $('oRatio').textContent=Math.round(ratio*100)+'%';
+  const allMsgs=friends*times, segMsgs=Math.round(friends*ratio)*times;
+  const all=lineCost(allMsgs), seg=lineCost(segMsgs);
+  const save=all.cost-seg.cost;
+  $('rSeg').textContent=fmt(seg.cost)+'／月';
+  $('rSave').textContent=save>0?'比全體群發每月省 '+fmt(save):'目前用量下兩者相同，分眾主要幫你降封鎖率';
+  $('rAllMsg').textContent=num(allMsgs)+' 則';
+  $('rAll').textContent=fmt(all.cost)+'／月（'+all.plan+'）';
+  $('rSegMsg').textContent=num(segMsgs)+' 則';
+  $('rPlan').textContent=seg.plan;
+  $('rYear').textContent=save>0?fmt(save*12)+'／年':'—';
+  $('rTip').textContent=segMsgs<=3000&&allMsgs>3000
+    ?'關鍵在這裡：分眾後壓進中用量 3,000 則內，月費直接從高用量降下來，還不用擔心加購費。'
+    :segMsgs>6000?'用量較大，建議把每次受眾再切細，或把低意圖受眾改用自動回覆觸及，訊息費還能再降。'
+    :'你的用量不大，分眾的主要價值是減少打擾、降低封鎖，讓每一則都發給想看的人。';
+  renderSegs();
+}
+['friends','times','ratio'].forEach(id=>$(id).addEventListener('input',calc));
+$('industry').addEventListener('change',()=>{segIdx=0;calc();});
+calc();
+// 付費解鎖示意（不收款、不蒐集個資）
+const dlg=$('unlockDlg');
+document.querySelectorAll('[data-unlock]').forEach(b=>b.addEventListener('click',()=>{
+  $('dlgTitle').textContent=b.dataset.unlock;
+  $('dlgSum').textContent='【我的 LINE 代管試算】\n好友人數：'+$('oFriends').textContent+
+    '\n每月推播：'+$('oTimes').textContent+'（分眾比例 '+$('oRatio').textContent+'）'+
+    '\n分眾後訊息費約：'+$('rSeg').textContent+'（'+$('rPlan').textContent+'）'+
+    '\n全體群發月費：'+$('rAll').textContent+
+    '\n有興趣方案：'+b.dataset.unlock;
+  dlg.showModal();
+}));
+$('closeBtn').onclick=()=>dlg.close();
+$('copyBtn').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('dlgSum').textContent);$('copyBtn').textContent='已複製 ✓ 諮詢時貼上即可';}
+  catch(e){$('copyBtn').textContent='複製失敗，請長按上方文字手動複製';}
+  setTimeout(()=>$('copyBtn').textContent='複製我的試算摘要',2600);
+};
+</script>
+<section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>購買前，先講清楚</h2><ul><li><b>價格：</b>頁面標示為方案價格，正式收款前會再明示總價、期間與包含功能，不會偷偷加價。</li><li><b>退費與取消：</b>目前為預覽、尚未收款、不會自動扣款；正式推出時，退費與取消方式會寫在付款頁，確認後再付。</li><li><b>個資：</b>只蒐集提供服務需要的資料，不販售名單；正式推出時提供刪除與匯出方式。</li><li><b>效果：</b>不保證業績、排名、及格或特定結果；先用免費版確認適合再付費。</li><li><b>客服與合約：</b>客服信箱 muuuselab@gmail.com；正式推出時提供服務期間與發票資訊；不綁長約的方案會在價格區標明。</li></ul></section><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>服務條款・隱私政策・退費政策（範本）</h2><p><b>服務條款：</b>本服務依頁面標示之方案與期間提供；使用者應提供正確資料並自行確認送出內容；不保證業績、排名、及格或特定結果；違反法令或濫用服務得暫停使用。</p><p><b>隱私政策：</b>僅蒐集提供服務必要之資料，不販售個人資料；使用者得請求查詢、更正、匯出與刪除；正式推出時公告保存期間，聯絡窗口 muuuselab@gmail.com。</p><p><b>退費政策：</b>正式收款前於付款頁明示退費條件、申請方式與處理天數；未開始使用之方案得申請退費，已使用期間依比例或方案約定處理。</p><p>※ 以上為範本，上線收款前須經律師審閱並依實際營運主體、付款方式與服務內容定稿。</p></section><footer data-muuse-lab-footer style="max-width:880px;margin:0 auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7;font-size:15px"><p>Muuse Lab ｜ <a href="../">產品目錄</a> ｜ 客服信箱：<a href="mailto:muuuselab@gmail.com">muuuselab@gmail.com</a></p></footer></body>
+</html>
