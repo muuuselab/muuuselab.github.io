@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>掌紋報告｜拍一張手掌，先免費看三條主線</title>
+<meta name="description" content="上傳手掌照片，本機預覽不存原圖，免費描線看生命線、智慧線、感情線與平衡指數。完整報告單人 NT$149、雙人合盤 NT$249 起，一次買斷、無訂閱。娛樂與自我探索參考。">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--ink:#1c1710;--muted:#6f6152;--cream:#faf5ec;--paper:#fffdf8;--gold:#b07d2b;--gold2:#d9a94f;--deep:#14231e;--deep2:#1d352c;--accent:#c2410c;--line:#e7dbc6;--green:#15803d;--blue:#2563eb;--red:#dc2626;--purple:#7c3aed;--pink:#db2777}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+a{color:inherit}img,svg{max-width:100%}
+.nav{position:sticky;top:0;z-index:20;background:rgba(20,35,30,.94);backdrop-filter:blur(8px);color:#f5ead2}
+.nav-in{max-width:1120px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 18px}
+.logo{font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;letter-spacing:.06em;white-space:nowrap}
+.logo em{font-style:normal;color:var(--gold2)}
+.nav nav{display:flex;gap:16px;margin-left:auto;font-size:14px}
+.nav nav a{text-decoration:none;opacity:.88}.nav nav a:hover{opacity:1;color:var(--gold2)}
+.nav .cta{background:var(--gold2);color:#241a08;font-weight:900;padding:9px 16px;border-radius:999px;text-decoration:none;white-space:nowrap;font-size:14px}
+@media(max-width:760px){.nav nav{display:none}}
+.hero{background:radial-gradient(900px 480px at 85% -10%,#2c5244 0,transparent 60%),radial-gradient(700px 420px at -10% 110%,#3a2c14 0,transparent 55%),linear-gradient(160deg,var(--deep),#0e1a15);color:#f7efdd}
+.hero-in{max-width:1120px;margin:auto;padding:52px 18px 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{letter-spacing:.28em;font-size:12px;color:var(--gold2);font-weight:800}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,5.2vw,56px);line-height:1.18;margin:14px 0}
+h1 .hl{color:var(--gold2)}
+.lead{font-size:17px;color:#e6dcc4;margin:0 0 22px;max-width:34em}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{appearance:none;border:0;border-radius:999px;padding:14px 24px;font-size:16px;font-weight:900;cursor:pointer;min-height:50px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),#b9832f);color:#241a08;box-shadow:0 10px 26px rgba(217,169,79,.35)}
+.btn-line{background:transparent;color:#f7efdd;border:1.5px solid rgba(247,239,221,.45)}
+.btn-dark{background:var(--deep);color:#f7efdd}.btn-accent{background:var(--accent);color:#fff}
+.btn-ghost{background:#f1e8d7;color:#5b4a38}
+.hero-points{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.hero-points span{font-size:13px;border:1px solid rgba(247,239,221,.28);border-radius:999px;padding:6px 12px;color:#e6dcc4}
+.hero-card{background:linear-gradient(165deg,#fffdf6,#f6ecd7);color:var(--ink);border-radius:26px;padding:20px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.hero-card .hc-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:700}
+.score-big{font-family:"Noto Serif TC",serif;font-size:52px;font-weight:900;line-height:1}
+.score-big small{font-size:16px;color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:64px 1fr 34px;gap:10px;align-items:center;font-size:14px;font-weight:700;margin:9px 0}
+.bar{height:9px;background:#eee2cb;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.hc-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:36px}}
+.trust{background:var(--paper);border-bottom:1px solid var(--line)}
+.trust-in{max-width:1120px;margin:auto;padding:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+.trust b{display:block;font-size:16px}.trust span{font-size:13px;color:var(--muted)}
+@media(max-width:760px){.trust-in{grid-template-columns:1fr 1fr}}
+.section{max-width:1120px;margin:auto;padding:56px 18px 8px}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 30px}
+.sec-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(26px,3.6vw,38px);margin:8px 0}
+.sec-head p{color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px}
+.step-card .n{width:38px;height:38px;border-radius:50%;background:var(--deep);color:var(--gold2);display:grid;place-items:center;font-weight:900;font-size:17px}
+.step-card h3{margin:14px 0 6px;font-size:19px}.step-card p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.try-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:20px;align-items:start}
+@media(max-width:900px){.try-grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 12px 32px rgba(80,55,20,.07)}
+.card h3{margin:0 0 4px;font-size:20px}.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.privacy{background:var(--deep2);color:#eaf3ec;border-radius:16px;padding:14px 16px;font-size:14.5px;margin-bottom:16px}
+.privacy b{color:#9fe8bb}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f1e8d7;border-radius:999px;padding:5px;margin:12px 0}
+.seg button{border:0;background:transparent;padding:10px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;color:#6b5a44;min-height:44px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(80,55,20,.15)}
+input[type=file]{position:absolute;opacity:0;pointer-events:none}
+.full{width:100%}
+.stage{position:relative;width:100%;aspect-ratio:4/5;background:linear-gradient(160deg,#fff8ec,#f0dcba);border-radius:20px;overflow:hidden;border:1px solid #e5d3b5;touch-action:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.stage.has-photo img{display:block}.stage.has-photo .demo{display:none}
+.demo,.overlay{position:absolute;inset:0;width:100%;height:100%}
+.line{fill:none;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(255,255,255,.9))}
+.l-life{stroke:var(--green)}.l-head{stroke:var(--blue)}.l-heart{stroke:var(--red)}.l-fate{stroke:var(--purple)}.l-marriage{stroke:var(--pink)}
+.pt{fill:#fff;stroke-width:3;cursor:grab}.lbl{font-size:15px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:#faf3e7;border:1px solid #ead9bd}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.field{margin:14px 0}.field label{font-weight:800;font-size:14.5px;display:block;margin-bottom:6px}
+select,input[type=text]{width:100%;padding:12px;border:1px solid #d9c8ab;border-radius:12px;background:#fff;font-size:15px;color:var(--ink);min-height:48px}
+.focus-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.focus-row button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 4px;font-weight:800;font-size:14.5px;cursor:pointer;min-height:48px}
+.focus-row button.on{border-color:var(--gold);background:#fdf3df}
+.reading{border-left:5px solid #ddd;padding:12px 14px;background:#fffaf2;border-radius:0 16px 16px 0;margin:12px 0}
+.reading h4{margin:0 0 4px;font-size:16.5px}.reading p{margin:0;color:#514235;font-size:15px}
+.r-life{border-color:var(--green)}.r-head{border-color:var(--blue)}.r-heart{border-color:var(--red)}
+.result-head{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,var(--deep),var(--deep2));color:#f7efdd;border-radius:18px;padding:18px;margin-bottom:14px}
+.result-head .score-big{color:var(--gold2)}.result-head p{margin:2px 0;color:#d9cfb6;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.focus-row{grid-template-columns:1fr 1fr}}
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.chapters{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.chapters{grid-template-columns:1fr}}
+.ch{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
+.ch .tag{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--gold)}
+.ch h3{margin:8px 0 6px;font-size:18px}.ch p{margin:0;color:var(--muted);font-size:14.5px}
+.ch .free{color:var(--green);font-weight:900;font-size:13px}.ch .paid{color:var(--accent);font-weight:900;font-size:13px}
+.sample{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+@media(max-width:860px){.sample{grid-template-columns:1fr}}
+.blurbox{position:relative;border-radius:20px;overflow:hidden;background:#fffaf2;border:1px solid var(--line);padding:22px;min-height:280px}
+.blurbox .blur{filter:blur(6px);user-select:none;color:#6b5d4f}
+.lock{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(255,250,242,.35)}
+.lock b{font-size:20px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15px}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f6ecd7}td.me{font-weight:900;color:var(--deep2)}
+.tbl-wrap{overflow-x:auto;border-radius:18px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+@media(max-width:900px){.pricing{grid-template-columns:1fr}}
+.plan{background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--gold);box-shadow:0 20px 44px rgba(176,125,43,.22);position:relative}
+.plan .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:900;font-size:13px;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.plan h3{margin:0;font-size:19px}.plan .amt{font-family:"Noto Serif TC",serif;font-size:42px;font-weight:900;margin:10px 0 2px}
+.plan .amt small{font-size:15px;color:var(--muted);font-family:inherit}
+.plan .was{color:var(--muted);font-size:14px}.plan .was s{margin-right:6px}
+.plan ul{padding-left:20px;margin:14px 0 20px;color:#514235;font-size:15px;flex:1}
+.plan li{margin:6px 0}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:900;cursor:pointer;font-size:16.5px;min-height:28px}
+.faq p{color:#514235;margin:10px 0 2px;font-size:15px}
+.final{background:linear-gradient(160deg,var(--deep),#0e1a15);color:#f7efdd;border-radius:28px;padding:44px 24px;text-align:center;margin:56px auto 0;max-width:1120px}
+.final h2{font-family:"Noto Serif TC",serif;font-size:clamp(26px,4vw,38px);margin:0 0 10px}
+footer{max-width:1120px;margin:auto;padding:36px 18px 110px;color:var(--muted);font-size:13.5px;text-align:center}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:none;gap:10px;background:rgba(20,35,30,.95);border-radius:999px;padding:8px;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.sticky-cta a{flex:1;text-align:center;text-decoration:none;font-weight:900;border-radius:999px;padding:13px 8px;font-size:15px}
+.sticky-cta .a{background:var(--gold2);color:#241a08}.sticky-cta .b{color:#f7efdd;border:1px solid rgba(247,239,221,.4)}
+@media(max-width:760px){.sticky-cta{display:flex}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,80px);background:#2b2118;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;transition:.25s;max-width:calc(100vw - 32px);text-align:center;z-index:40;opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.note{font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+  <div class="logo">掌紋<em>報告</em></div>
+  <nav><a href="#try">免費試看</a><a href="#contents">報告內容</a><a href="#compare">與競品比較</a><a href="#pricing">價格</a><a href="#faq">常見問題</a></nav>
+  <a class="cta" href="#try">免費開始</a>
+</div></header>
+
+<section class="hero"><div class="hero-in">
+  <div>
+    <div class="eyebrow">PALM REPORT · 免登入 · 無訂閱</div>
+    <h1>拍一張手掌，<br>先免費看懂<span class="hl">三條主線</span></h1>
+    <p class="lead">不用填生日、不用註冊。照片只在你的手機上預覽、不存原圖——先免費描線看生命線、智慧線、感情線與平衡指數，覺得說中了，再用一杯咖啡的價格解鎖完整報告。</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#try">免費描線試看</a>
+      <a class="btn btn-line" href="#pricing">看價格 NT$149 起</a>
+    </div>
+    <div class="hero-points"><span>🔒 本機預覽 · 不存原圖</span><span>一次買斷 · 無自動續訂</span><span>單人 NT$149 · 合盤 NT$249</span><span>娛樂與自我探索</span></div>
+  </div>
+  <div class="hero-card" aria-label="示範報告摘要">
+    <div class="hc-top"><span>示範報告摘要（示意數據）</span><span>慣用手</span></div>
+    <div style="display:flex;align-items:flex-end;gap:14px;margin:10px 0 4px"><div class="score-big">82<small> / 100</small></div><div style="font-weight:900;padding-bottom:8px">整體平衡指數<br><span style="color:var(--muted);font-weight:600;font-size:13.5px">精力、思考、情感三線均衡</span></div></div>
+    <div class="bar-row"><span>🌿 生命線</span><div class="bar"><i style="width:84%;background:var(--green)"></i></div><span>84</span></div>
+    <div class="bar-row"><span>🧠 智慧線</span><div class="bar"><i style="width:88%;background:var(--blue)"></i></div><span>88</span></div>
+    <div class="bar-row"><span>❤️ 感情線</span><div class="bar"><i style="width:76%;background:var(--red)"></i></div><span>76</span></div>
+    <div class="bar-row"><span>🔒 事業線</span><div class="bar"><i style="width:70%;background:var(--purple);filter:blur(2px)"></i></div><span>?</span></div>
+    <p class="hc-note">分數為娛樂呈現的相對指標，不是科學測量。事業線、婚姻線與完整章節在付費報告中解鎖。</p>
+  </div>
+</div></section>
+
+<div class="trust"><div class="trust-in">
+  <div><b>免登入、免生日</b><span>只看手相，流程最短</span></div>
+  <div><b>照片不存原圖</b><span>免費版全程本機預覽</span></div>
+  <div><b>一次買斷</b><span>無訂閱、無試用扣費陷阱</span></div>
+  <div><b>先免費後付費</b><span>三主線看完再決定</span></div>
+</div></div>
+
+<section class="section">
+  <div class="sec-head"><div class="eyebrow">HOW IT WORKS</div><h2>三步驟，兩分鐘看懂你的手</h2><p>拍照指引、描線微調、選最接近的線型——解讀即時跟著變。</p></div>
+  <div class="steps">
+    <div class="step-card"><div class="n">1</div><h3>拍下掌心</h3><p>慣用手掌心朝鏡頭、光線均勻、五指自然張開。沒有照片也能先用示範圖體驗完整流程。</p></div>
+    <div class="step-card"><div class="n">2</div><h3>描線對照</h3><p>三條主線疊在你的照片上，拖動白點微調到貼合掌紋。我們誠實標示：這是示意描線，不是假裝 AI 精準辨識。</p></div>
+    <div class="step-card"><div class="n">3</div><h3>看免費解讀</h3><p>選最接近的線型，立刻得到三線解讀、平衡指數與分享卡。想看事業、婚姻與合盤，再解鎖完整報告。</p></div>
+  </div>
+</section>
+
+<section class="section" id="try">
+  <div class="sec-head"><div class="eyebrow">FREE PREVIEW</div><h2>免費試看：你的三條主線</h2><p>以下全部在你的裝置上運作，不上傳、不儲存、不需帳號。</p></div>
+  <div class="try-grid">
+    <div class="card">
+      <h3>① 上傳與描線</h3>
+      <p class="hint">建議自然光、掌心平整、五指入鏡留邊。拖動線上的白點微調位置。</p>
+      <div class="privacy">🔒 <b>照片只在這台裝置顯示</b>，不上傳伺服器、預設不儲存原圖，關掉頁面即消失。</div>
+      <div class="seg" role="group" aria-label="左右手">
+        <button type="button" id="handL">左手（先天底子）</button>
+        <button type="button" id="handR" class="on">右手（當下狀態）</button>
+      </div>
+      <label class="btn btn-accent full" for="photo">📷 選擇手掌照片</label>
+      <input id="photo" type="file" accept="image/*">
+      <div style="height:10px"></div>
+      <button class="btn btn-ghost full" id="demoBtn" type="button">先用示範手掌圖體驗</button>
+      <p class="note" id="photoStatus">目前顯示：示範手掌圖 · 右手</p>
+      <div class="stage" id="stage" aria-label="手掌描線區">
+        <svg class="demo" viewBox="0 0 400 500" aria-hidden="true">
+          <defs><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c9a0"/><stop offset="1" stop-color="#e8a878"/></linearGradient></defs>
+          <path fill="url(#skin)" stroke="#c97f4e" stroke-width="3" d="M118 470 L112 300 Q108 255 88 225 Q66 192 82 172 Q98 154 122 182 L132 120 Q134 82 156 82 Q178 82 180 122 L184 78 Q186 42 208 42 Q230 42 232 80 L236 112 Q240 76 262 78 Q284 80 282 118 L278 170 Q306 138 326 156 Q344 172 322 214 Q300 256 292 300 L300 470 Z"/>
+          <ellipse cx="200" cy="330" rx="72" ry="92" fill="#f2b98c" opacity=".55"/>
+        </svg>
+        <img id="preview" alt="你上傳的手掌照片預覽">
+        <svg class="overlay" id="overlay" viewBox="0 0 400 500" aria-label="生命線、智慧線、感情線描線">
+          <path id="path-life" class="line l-life"/><path id="path-head" class="line l-head"/><path id="path-heart" class="line l-heart"/>
+          <text id="lbl-life" class="lbl" fill="#15803d">生命線</text>
+          <text id="lbl-head" class="lbl" fill="#2563eb">智慧線</text>
+          <text id="lbl-heart" class="lbl" fill="#dc2626">感情線</text>
+          <g id="points"></g>
+        </svg>
+      </div>
+      <div class="legend">
+        <span class="chip"><i class="dot" style="background:var(--green)"></i>生命線</span>
+        <span class="chip"><i class="dot" style="background:var(--blue)"></i>智慧線</span>
+        <span class="chip"><i class="dot" style="background:var(--red)"></i>感情線</span>
+        <span class="chip">🔒 事業線・婚姻線（完整版）</span>
+      </div>
+      <button class="btn btn-ghost full" id="resetBtn" type="button">重設描線位置</button>
+    </div>
+
+    <div class="card">
+      <h3>② 選線型，看你的免費解讀</h3>
+      <p class="hint">對照照片選最接近的樣子；也可以先選你最想看的方向，解讀會加強那一塊。</p>
+      <div class="field"><label>這次最想看什麼？</label>
+        <div class="focus-row" id="focusRow">
+          <button type="button" data-focus="all" class="on">整體</button>
+          <button type="button" data-focus="love">❤️ 感情</button>
+          <button type="button" data-focus="career">💼 事業</button>
+          <button type="button" data-focus="money">💰 財運</button>
+        </div>
+      </div>
+      <div class="field"><label for="sel-life">🌿 生命線（繞拇指的弧線）</label>
+        <select id="sel-life"><option value="long">長而深，弧度大</option><option value="short">較短或較淺</option><option value="broken">中間有斷續／分岔</option></select></div>
+      <div class="field"><label for="sel-head">🧠 智慧線（掌心橫線）</label>
+        <select id="sel-head"><option value="long">長，延伸到掌緣附近</option><option value="straight">直而清楚</option><option value="slope">明顯向下傾斜</option></select></div>
+      <div class="field"><label for="sel-heart">❤️ 感情線（手指下方橫線）</label>
+        <select id="sel-heart"><option value="curve">上彎，末端朝食指</option><option value="straight">平直，末端在中指下</option><option value="fork">末端分岔</option></select></div>
+      <div class="field"><label for="nick">暱稱（選填，只顯示在你的分享卡）</label>
+        <input type="text" id="nick" maxlength="12" placeholder="例如：小葵"></div>
+      <div id="result" aria-live="polite"></div>
+      <div class="row2">
+        <button class="btn btn-dark" id="shareBtn" type="button">下載分享卡</button>
+        <button class="btn btn-ghost" id="copyBtn" type="button">複製解讀文字</button>
+      </div>
+      <div style="height:10px"></div>
+      <a class="btn btn-gold full" href="#pricing">解鎖完整報告 NT$149 ↓</a>
+      <p class="note">免費版到此為止，不綁卡、不扣款。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contents">
+  <div class="sec-head"><div class="eyebrow">FULL REPORT</div><h2>完整報告看什麼</h2><p>免費版給三主線；完整版補上事業、婚姻、丘位與人生階段，一次買斷、永久回看（上線規格確認中）。</p></div>
+  <div class="chapters">
+    <div class="ch"><div class="tag">CHAPTER 01</div><h3>三條主線深度解讀</h3><p>生命、智慧、感情線的長度、弧度、斷續與分岔，逐項白話說明與生活提醒。</p><p class="free">免費版含簡短版</p></div>
+    <div class="ch"><div class="tag">CHAPTER 02</div><h3>事業線與工作型態</h3><p>命運線走向與轉折、適合組織內發展還是自主接案、貴人與學習方向。</p><p class="paid">完整版解鎖</p></div>
+    <div class="ch"><div class="tag">CHAPTER 03</div><h3>婚姻線與感情節奏</h3><p>小指下婚姻線、感情表達方式、親密關係中的溝通建議（不預言婚期）。</p><p class="paid">完整版解鎖</p></div>
+    <div class="ch"><div class="tag">CHAPTER 04</div><h3>手型與五大丘位</h3><p>五行手型、木星／土星／太陽／水星／金星丘，看天賦、財商與企圖心。</p><p class="paid">完整版解鎖</p></div>
+    <div class="ch"><div class="tag">CHAPTER 05</div><h3>人生階段重點</h3><p>以傳統流年部位整理各階段的關注主題，作為自我盤點的參考座標。</p><p class="paid">完整版解鎖</p></div>
+    <div class="ch"><div class="tag">CHAPTER 06</div><h3>雙人合盤（合盤版）</h3><p>兩人三線對照：溝通節奏、情感表達、精力分配的契合與磨合點。</p><p class="paid">合盤 NT$249 起</p></div>
+  </div>
+  <div style="height:20px"></div>
+  <div class="sample">
+    <div class="blurbox">
+      <div class="blur"><h3>事業線：中段轉折是你的分水嶺</h3><p>你的命運線在掌心中段出現明顯分岔，傳統解讀為工作型態在某個階段轉換：前段靠專業累積，後段靠人脈與選擇。太陽線若同時清晰，代表努力容易被看見……婚姻線末端微上揚，感情中重視承諾感，適合把期待說清楚而不是猜測。財運方面，水星丘飽滿但細紋多，機會不缺、守成更重要，建議把收入分帳管理……</p></div>
+      <div class="lock"><div><b>🔒 完整報告預覽</b><br><span style="color:var(--muted)">上方為示意文字，非你的個人報告<br>解鎖後依你的線型生成完整章節</span></div></div>
+    </div>
+    <div class="card">
+      <h3>為什麼先免費、再付費？</h3>
+      <p class="hint" style="font-size:15px">手相是娛樂與自我探索，我們不希望你先付錢才發現不喜歡。免費三線就是完整體驗的一部分：描線、解讀、分數、分享卡都先給你，覺得有共鳴再解鎖。</p>
+      <ul style="padding-left:20px;color:#514235;margin:8px 0">
+        <li>不宣稱科學測量、不預言疾病與壽命</li>
+        <li>看不清楚就照實說，不用猜的補上</li>
+        <li>不用恐嚇式文案推銷開運商品</li>
+        <li>價格一次講清，無自動續訂</li>
+      </ul>
+      <a class="btn btn-gold full" href="#pricing">看三種方案</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="compare">
+  <div class="sec-head"><div class="eyebrow">COMPARE</div><h2>和常見競品比，差在哪</h2><p>2027-01-01 查證公開頁面（詳見競品報告）。我們不是全場最低價，但流程最短、隱私最清楚。</p></div>
+  <div class="tbl-wrap"><table>
+    <tr><th></th><th>掌紋報告（本頁）</th><th>台灣整包命書型</th><th>國際買斷型</th><th>訂閱 App 型</th></tr>
+    <tr><td>價格</td><td class="me">單人 NT$149／合盤 NT$249 起</td><td>NT$399–990／份</td><td>US$1.99–4.99／份</td><td>US$7.99/週起自動續訂</td></tr>
+    <tr><td>要填生日／登入</td><td class="me">都不用</td><td>生日必填＋登入</td><td>多數不用</td><td>需帳號綁卡試用</td></tr>
+    <tr><td>照片處理</td><td class="me">免費版本機預覽、不存原圖</td><td>上傳判讀、保存於帳號</td><td>保存期限不一</td><td>存於伺服器</td></tr>
+    <tr><td>合盤</td><td class="me">單次買斷 NT$249</td><td>多綁整包／會員</td><td>少見主打</td><td>綁訂閱</td></tr>
+    <tr><td>續訂陷阱</td><td class="me">無，一次買斷</td><td>會員月扣（可取消）</td><td>無</td><td>試用後自動扣款</td></tr>
+  </table></div>
+  <p class="note">競品價格為查證當下公開顯示，可能變動；國際站換算未計匯率與手續費。</p>
+</section>
+
+<section class="section" id="pricing">
+  <div class="sec-head"><div class="eyebrow">PRICING</div><h2>一次買斷，沒有訂閱陷阱</h2><p>比台灣常見整包命書（NT$399–990）便宜一半以上。以下為上線前示意，尚未開放付款。</p></div>
+  <div class="pricing">
+    <div class="plan">
+      <h3>免費試看</h3><div class="amt">NT$0</div><div class="was">免登入 · 免綁卡</div>
+      <ul><li>三條主線描線對照</li><li>三線簡短解讀＋平衡指數</li><li>分享卡下載</li><li>照片本機預覽、不存原圖</li></ul>
+      <a class="btn btn-ghost full" href="#try">開始免費試看</a>
+    </div>
+    <div class="plan hot"><div class="badge">最受歡迎</div>
+      <h3>單人完整報告</h3><div class="amt">NT$149 <small>/ 一次買斷</small></div><div class="was"><s>整包命書常見 NT$399</s>省 NT$250</div>
+      <ul><li>免費版全部內容</li><li>事業線＋婚姻線深度解讀</li><li>手型與五大丘位</li><li>人生階段重點章節</li><li>可保存的圖文報告頁</li><li>無自動續訂</li></ul>
+      <button class="btn btn-gold full pay" type="button" data-plan="單人完整報告 NT$149">解鎖單人報告</button>
+    </div>
+    <div class="plan">
+      <h3>雙人合盤</h3><div class="amt">NT$249 <small>/ 兩人對照</small></div><div class="was">升級含雙人完整報告 NT$399</div>
+      <ul><li>兩人三主線對照</li><li>溝通・情感・精力契合分析</li><li>磨合點與相處建議</li><li>合盤分享卡</li><li>NT$399 版含兩份完整報告</li></ul>
+      <button class="btn btn-dark full pay" type="button" data-plan="雙人合盤 NT$249 起">解鎖雙人合盤</button>
+    </div>
+  </div>
+  <p class="note">示意按鈕：點了不會付款、不會收集資料。正式上線的支付方式（信用卡／LINE Pay 等）、退款政策與數位內容告知，待法遵與金流確認後公布。</p>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="sec-head"><div class="eyebrow">FAQ</div><h2>常見問題</h2></div>
+  <details open><summary>真的免費嗎？會不會偷偷扣款？</summary><p>免費試看不需登入、不綁卡，物理上無法扣款。完整報告是一次買斷，沒有訂閱與自動續訂；目前尚未開放付款，頁面按鈕僅為示意。</p></details>
+  <details><summary>我的手掌照片會被上傳或保存嗎？</summary><p>免費版不會：照片只用瀏覽器本機預覽顯示，關掉頁面即消失。未來完整版若需要上傳判讀，會在付款前明確告知處理方式與刪除期限，不會沿用「不存原圖」文案蒙混。</p></details>
+  <details><summary>要看左手還是右手？</summary><p>傳統說法左手看先天底子、右手看後天與當下狀態；現代多以慣用手為主。免費版可切換左右手標籤，兩隻都看最完整。</p></details>
+  <details><summary>生命線短是不是不好？</summary><p>不是。傳統解讀中生命線看的是精力與生活型態，不是壽命長短。我們的報告不預言疾病、壽命或意外，健康相關只給作息保養方向。</p></details>
+  <details><summary>這是 AI 自動辨識嗎？準不準？</summary><p>免費版是示意描線＋你選的線型生成解讀，我們誠實標示、不假裝精準辨識。手相本身是傳統象徵解讀、無科學實證，請當娛樂與自我探索參考，不要據此做醫療、財務或人生重大決定。</p></details>
+  <details><summary>合盤需要對方同意嗎？</summary><p>需要。請只上傳你本人、或已取得對方同意的手掌照片；合盤解讀的是相處節奏，不是替對方下定論。</p></details>
+  <details><summary>付費後可以退款嗎？</summary><p>正式退款政策上線前公布（數位內容依消保法有特別告知規定）。在政策與金流確認前，我們不開放收款。</p></details>
+</section>
+
+<div class="section" style="padding-top:8px"><div class="final">
+  <h2>先看免費的，再決定值不值得</h2>
+  <p style="color:#d9cfb6;margin:0 auto 22px;max-width:36em">兩分鐘描出你的三條主線。覺得說中了，NT$149 解鎖完整報告；沒感覺，關掉頁面什麼都不用付。</p>
+  <a class="btn btn-gold" href="#try">免費描線試看</a>
+</div></div>
+
+<footer>
+  <p>⚠️ 本服務為娛樂與自我探索參考，手相解讀無科學實證，不構成醫療、心理、財務、法律或人生決策建議；不預言疾病、壽命與重大事件。情緒低落時請尋求專業協助（台灣安心專線 1925）。</p>
+  <p>免費版照片僅在本機瀏覽器顯示，不上傳、不儲存。價格與方案為上線前示意，尚未開放付款。</p>
+  <p>掌紋報告 · 繁體中文 · 手機優先設計</p>
+</footer>
+
+<div class="sticky-cta"><a class="a" href="#try">免費試看</a><a class="b" href="#pricing">NT$149 解鎖</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),preview=$('#preview'),statusEl=$('#photoStatus'),toast=$('#toast');
+let toastTimer,hand='右手',focus='all';
+function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2800)}
+function setStatus(){statusEl.textContent=(stage.classList.contains('has-photo')?'目前顯示：你的照片（僅本機預覽，未上傳）':'目前顯示：示範手掌圖')+' · '+hand}
+$('#photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(preview.dataset.url)URL.revokeObjectURL(preview.dataset.url);
+  const url=URL.createObjectURL(f);preview.dataset.url=url;preview.src=url;
+  stage.classList.add('has-photo');setStatus();showToast('照片已載入，只在這台裝置顯示')});
+$('#demoBtn').addEventListener('click',()=>{stage.classList.remove('has-photo');preview.removeAttribute('src');setStatus()});
+$('#handL').addEventListener('click',()=>{hand='左手';$('#handL').classList.add('on');$('#handR').classList.remove('on');setStatus();render()});
+$('#handR').addEventListener('click',()=>{hand='右手';$('#handR').classList.add('on');$('#handL').classList.remove('on');setStatus();render()});
+$('#focusRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#focusRow button').forEach(x=>x.classList.toggle('on',x===b));focus=b.dataset.focus;render()});
+
+const COLORS={life:'#15803d',head:'#2563eb',heart:'#dc2626'};
+const DEFAULTS={life:[[150,225],[122,335],[215,445]],head:[[150,250],[225,275],[305,300]],heart:[[300,205],[225,185],[155,175]]};
+let lines=JSON.parse(JSON.stringify(DEFAULTS));
+const pointsG=$('#points');
+function draw(){for(const k of Object.keys(lines)){const[a,b,c]=lines[k];
+  $('#path-'+k).setAttribute('d',`M ${a[0]} ${a[1]} Q ${b[0]} ${b[1]} ${c[0]} ${c[1]}`);
+  const lbl=$('#lbl-'+k);lbl.setAttribute('x',Math.min(320,Math.max(8,b[0]+12)));lbl.setAttribute('y',Math.max(20,b[1]-12));}
+  pointsG.innerHTML='';
+  for(const k of Object.keys(lines))lines[k].forEach((p,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',14);c.setAttribute('class','pt');
+    c.setAttribute('stroke',COLORS[k]);c.dataset.line=k;c.dataset.idx=i;pointsG.appendChild(c);});}
+let drag=null;
+function toSVG(e){const r=stage.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*400),Math.round((e.clientY-r.top)/r.height*500)]}
+$('#overlay').addEventListener('pointerdown',e=>{if(e.target.dataset&&e.target.dataset.line){drag=e.target.dataset;e.target.setPointerCapture(e.pointerId)}});
+$('#overlay').addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=toSVG(e);
+  lines[drag.line][drag.idx]=[Math.max(5,Math.min(395,x)),Math.max(5,Math.min(495,y))];draw()});
+addEventListener('pointerup',()=>drag=null);
+$('#resetBtn').addEventListener('click',()=>{lines=JSON.parse(JSON.stringify(DEFAULTS));draw();showToast('描線已重設')});
+draw();
+
+const TEXT={
+ life:{title:'🌿 生命線',score:{long:86,short:74,broken:79},
+  long:'弧度大、線條深，傳統解讀為精力充沛、恢復力好，喜歡把生活過得有節奏。提醒：忙起來容易忽略休息，固定作息對你特別加分。',
+  short:'線條較短或淺，傳統解讀偏向「重質不重量」：不愛硬撐，懂得保留體力。規律運動與睡眠，會讓你的狀態更穩定。',
+  broken:'中間有斷續或分岔，常被解讀為生活型態有明顯轉折。轉換期先穩住基本盤，再談擴張。'},
+ head:{title:'🧠 智慧線',score:{long:88,straight:82,slope:85},
+  long:'智慧線長，傳統解讀為思考縝密、想得遠，適合規劃與分析型工作。想太多時，給自己一個決策期限。',
+  straight:'線條直而清楚，常被解讀為邏輯務實、就事論事，執行力不錯。偶爾留一點彈性，關係會更順。',
+  slope:'明顯下傾，傳統解讀為想像力與感受力強，偏好創意型思考。把靈感寫下來排優先序，才不會散掉。'},
+ heart:{title:'❤️ 感情線',score:{curve:84,straight:78,fork:81},
+  curve:'上彎朝食指，常被解讀為重感情、願意主動表達與付出。付出前先確認對方需要什麼，效果更好。',
+  straight:'平直收在中指下，傳統解讀為感情表達較理性、慢熱但穩定。適時說出口，別只用行動猜。',
+  fork:'末端分岔，常被解讀為感受細膩、同時在乎理性與感性。做感情決定時，分清「想要」和「適合」。'}};
+const FOCUS_TIP={all:'整體來看，三線就是你的精力、思考與情感三個面向；完整報告會再對照事業線與丘位，看它們是否互相支持。',
+ love:'你選了感情方向：感情線是免費版重點，完整報告的婚姻線章節會補上承諾感與溝通節奏。',
+ career:'你選了事業方向：智慧線決定思考型態，完整報告的事業線章節會看工作型態與轉折。',
+ money:'你選了財運方向：免費版先看精力與決策習慣，完整報告會看水星丘與太陽線的財商線索。'};
+function scores(){return{life:TEXT.life.score[$('#sel-life').value],head:TEXT.head.score[$('#sel-head').value],heart:TEXT.heart.score[$('#sel-heart').value]}}
+function render(){const s=scores(),avg=Math.round((s.life+s.head+s.heart)/3);
+  const nick=$('#nick').value.trim();
+  $('#result').innerHTML=`
+   <div class="result-head"><div class="score-big">${avg}<small> / 100</small></div>
+   <div><b>${nick?nick+' 的':''}${hand}平衡指數</b><p>${FOCUS_TIP[focus]}</p></div></div>
+   ${['life','head','heart'].map(k=>`<div class="reading r-${k}"><h4>${TEXT[k].title} · ${s[k]} 分</h4><p>${TEXT[k][$('#sel-'+k).value]}</p></div>`).join('')}`;
+}
+['life','head','heart'].forEach(k=>$('#sel-'+k).addEventListener('change',render));
+$('#nick').addEventListener('input',render);render();
+
+$('#copyBtn').addEventListener('click',async()=>{const s=scores(),avg=Math.round((s.life+s.head+s.heart)/3);
+  const t=`我的掌紋報告（免費版）平衡指數 ${avg}/100\n🌿 生命線 ${s.life}：${TEXT.life[$('#sel-life').value]}\n🧠 智慧線 ${s.head}：${TEXT.head[$('#sel-head').value]}\n❤️ 感情線 ${s.heart}：${TEXT.heart[$('#sel-heart').value]}\n（娛樂與自我探索參考）`;
+  try{await navigator.clipboard.writeText(t);showToast('解讀文字已複製')}catch(e){showToast('複製失敗，請手動選取文字')}});
+$('#shareBtn').addEventListener('click',()=>{const s=scores(),avg=Math.round((s.life+s.head+s.heart)/3);
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  x.fillStyle='#14231e';x.fillRect(0,0,1080,1350);
+  x.fillStyle='#d9a94f';x.font='700 44px sans-serif';x.fillText('掌紋報告 · 免費版',80,130);
+  x.fillStyle='#f7efdd';x.font='900 190px serif';x.fillText(String(avg),80,360);
+  x.font='600 44px sans-serif';x.fillText('整體平衡指數 / 100',80,440);
+  const rows=[['🌿 生命線',s.life,'#22c55e'],['🧠 智慧線',s.head,'#60a5fa'],['❤️ 感情線',s.heart,'#f87171']];
+  rows.forEach((r,i)=>{const y=580+i*170;x.fillStyle='#f7efdd';x.font='700 48px sans-serif';x.fillText(r[0]+'  '+r[1],80,y);
+    x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.roundRect(80,y+30,920,26,13);x.fill();
+    x.fillStyle=r[2];x.beginPath();x.roundRect(80,y+30,920*r[1]/100,26,13);x.fill();});
+  x.fillStyle='#cbbfa3';x.font='400 36px sans-serif';
+  const nick=$('#nick').value.trim();x.fillText((nick?nick+' · ':'')+hand+' · 娛樂與自我探索參考',80,1240);
+  const a=document.createElement('a');a.download='palm-report-card.png';a.href=c.toDataURL('image/png');a.click();
+  showToast('分享卡已下載')});
+document.querySelectorAll('.pay').forEach(b=>b.addEventListener('click',()=>showToast(`「${b.dataset.plan}」尚未開放付款，本頁為示意`)));
+</script>
+<section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>購買前，先講清楚</h2><ul><li><b>價格：</b>頁面標示為方案價格，正式收款前會再明示總價、期間與包含功能，不會偷偷加價。</li><li><b>退費與取消：</b>目前為預覽、尚未收款、不會自動扣款；正式推出時，退費與取消方式會寫在付款頁，確認後再付。</li><li><b>個資：</b>只蒐集提供服務需要的資料，不販售名單；正式推出時提供刪除與匯出方式。</li><li><b>效果：</b>不保證業績、排名、及格或特定結果；先用免費版確認適合再付費。</li><li><b>客服與合約：</b>客服信箱 muuuselab@gmail.com；正式推出時提供服務期間與發票資訊；不綁長約的方案會在價格區標明。</li></ul></section><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>服務條款・隱私政策・退費政策（範本）</h2><p><b>服務條款：</b>本服務依頁面標示之方案與期間提供；使用者應提供正確資料並自行確認送出內容；不保證業績、排名、及格或特定結果；違反法令或濫用服務得暫停使用。</p><p><b>隱私政策：</b>僅蒐集提供服務必要之資料，不販售個人資料；使用者得請求查詢、更正、匯出與刪除；正式推出時公告保存期間，聯絡窗口 muuuselab@gmail.com。</p><p><b>退費政策：</b>正式收款前於付款頁明示退費條件、申請方式與處理天數；未開始使用之方案得申請退費，已使用期間依比例或方案約定處理。</p><p>※ 以上為範本，上線收款前須經律師審閱並依實際營運主體、付款方式與服務內容定稿。</p></section><footer data-muuse-lab-footer style="max-width:880px;margin:0 auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7;font-size:15px"><p>Muuse Lab ｜ <a href="../">產品目錄</a> ｜ 客服信箱：<a href="mailto:muuuselab@gmail.com">muuuselab@gmail.com</a></p></footer></body>
+</html>
