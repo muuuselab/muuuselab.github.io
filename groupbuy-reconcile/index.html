@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>團帳快手｜貼上留言，30 秒對完團購帳</title>
+<meta name="description" content="團購對帳代管：貼上訂單留言與匯款清單，自動算出每人應付、已付、未付與差額，產生採購總表與催款訊息。免費試用，團主版 NT$299/月起，不抽成。">
+<style>
+:root{
+  --bg:#FFF8EE; --card:#fff; --ink:#1C2B26; --muted:#5F7268; --line:#EADFCB;
+  --teal:#0F766E; --teal-d:#0B5A54; --teal-soft:#E0EFEC; --coral:#E85D3F; --amber:#B45309;
+  --amber-soft:#FFF1DC; --red:#B42318; --green:#15803D; --green-soft:#E4F4E7;
+  --radius:20px; --shadow:0 18px 44px rgba(60,44,18,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;color:var(--teal);background:var(--teal-soft);padding:5px 14px;border-radius:999px}
+h1{font-size:clamp(2rem,6.2vw,3.6rem);line-height:1.18;font-weight:900;letter-spacing:.01em}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);line-height:1.3;font-weight:900}
+h3{font-size:1.08rem;font-weight:800}
+.lead{color:var(--muted);font-size:clamp(1rem,2.6vw,1.16rem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 26px;border-radius:999px;font-weight:800;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(232,93,63,.35)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(15,118,110,.3)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+section{padding:64px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 36px}
+.sec-head p{color:var(--muted);margin-top:10px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.18rem}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#14B8A6);color:#fff;display:grid;place-items:center;font-size:1.05rem;box-shadow:0 6px 14px rgba(15,118,110,.35)}
+.nav-links{display:none;gap:26px;font-weight:600;color:var(--muted)}
+.nav .btn{min-height:44px;padding:8px 20px}
+@media(min-width:820px){.nav-links{display:flex}}
+
+/* hero */
+.hero{padding:52px 0 60px;background:radial-gradient(720px 420px at 88% -8%,#FFE3C2 0,transparent 60%),radial-gradient(640px 420px at -10% 18%,#D9EFE7 0,transparent 55%)}
+.hero-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.hero h1 .hl{color:var(--teal);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:#FFD9A8;z-index:-1;border-radius:4px}
+.hero .lead{margin:18px 0 26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:var(--muted);font-size:.92rem;font-weight:600}
+.hero-points span::before{content:"✓ ";color:var(--teal);font-weight:900}
+.price-chip{display:inline-flex;align-items:baseline;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 16px;margin-top:20px;box-shadow:0 6px 16px rgba(60,44,18,.07);white-space:nowrap;font-size:.92rem;max-width:100%}
+.price-chip b{font-size:1.35rem;color:var(--coral)}
+.price-chip s{color:var(--muted)}
+
+/* phone mock */
+.phone{max-width:380px;margin:0 auto;background:#10201B;border-radius:40px;padding:12px;box-shadow:var(--shadow)}
+.phone-screen{background:#FFFCF5;border-radius:30px;overflow:hidden}
+.phone-top{background:linear-gradient(135deg,var(--teal),#14B8A6);color:#fff;padding:20px 20px 16px}
+.phone-top small{opacity:.85;font-weight:600}
+.phone-top .big{font-size:1.7rem;font-weight:900;line-height:1.25}
+.phone-body{padding:16px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:1.12rem}
+.stat small{color:var(--muted);font-size:.74rem;font-weight:700}
+.mini-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:9px;font-size:.92rem}
+.tag{font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px}
+.tag-ok{background:var(--green-soft);color:var(--green)}
+.tag-wait{background:var(--amber-soft);color:var(--amber)}
+.tag-bad{background:#FDECEA;color:var(--red)}
+
+/* pain / features */
+.grid{display:grid;gap:16px}
+@media(min-width:700px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid-2{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 8px 22px rgba(60,44,18,.06)}
+.card .icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;margin-bottom:14px;background:var(--teal-soft)}
+.card p{color:var(--muted);font-size:.95rem;margin-top:6px}
+.pain-num{font-size:2rem;font-weight:900;color:var(--coral);line-height:1.1}
+
+/* steps */
+.steps{display:grid;gap:16px;counter-reset:step}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:-16px;left:22px;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;font-weight:900;display:grid;place-items:center;box-shadow:0 8px 16px rgba(232,93,63,.35)}
+.step p{color:var(--muted);font-size:.95rem;margin-top:6px}
+
+/* demo */
+.demo{background:linear-gradient(180deg,#123B34,#0C2B26);color:#EAF4F0;border-radius:32px;padding:30px 20px}
+@media(min-width:820px){.demo{padding:44px}}
+.demo h2{color:#fff}
+.demo .lead{color:#B9D4CC}
+.demo-grid{display:grid;gap:18px;margin-top:26px}
+@media(min-width:920px){.demo-grid{grid-template-columns:1fr 1fr}}
+.panel{background:#FFFCF5;color:var(--ink);border-radius:20px;padding:20px}
+.panel label{display:block;font-weight:800;font-size:.92rem;margin:14px 0 6px}
+.panel label:first-child{margin-top:0}
+.panel textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:.92rem;line-height:1.6;resize:vertical;background:#fff}
+.panel textarea:focus{outline:2px solid var(--teal);border-color:transparent}
+.price-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.price-inputs div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px}
+.price-inputs span{display:block;font-size:.78rem;font-weight:800;color:var(--muted)}
+.price-inputs input{width:100%;border:0;font:inherit;font-weight:900;font-size:1.05rem;background:transparent}
+.price-inputs input:focus{outline:none}
+.demo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.demo-actions .btn{min-height:48px;flex:1}
+.result-empty{color:var(--muted);text-align:center;padding:34px 10px;font-weight:600}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);letter-spacing:.06em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.purchase{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.purchase span{background:var(--teal-soft);color:var(--teal-d);font-weight:800;font-size:.85rem;padding:5px 12px;border-radius:999px}
+.remind{background:var(--amber-soft);border:1px dashed #E5B96F;border-radius:14px;padding:14px;font-size:.9rem;white-space:pre-wrap;word-break:break-word}
+.locked{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.locked-inner{filter:blur(5px);padding:16px;background:#fff;font-size:.9rem;color:var(--muted);user-select:none}
+.locked-cover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,252,245,.45);text-align:center;padding:14px}
+.locked-cover b{display:block;font-size:1rem}
+.locked-cover .btn{min-height:44px;margin-top:8px}
+
+/* compare */
+.table-scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 22px rgba(60,44,18,.06)}
+.table-scroll table{min-width:640px}
+.table-scroll th,.table-scroll td{padding:14px 16px}
+.table-scroll td:first-child{font-weight:800}
+.me{background:var(--teal-soft);font-weight:800;color:var(--teal-d)}
+.note{color:var(--muted);font-size:.85rem;margin-top:12px}
+
+/* pricing */
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.toggle button{border:0;background:transparent;font:inherit;font-weight:800;padding:9px 20px;border-radius:999px;cursor:pointer;color:var(--muted);min-height:44px}
+.toggle button.on{background:var(--teal);color:#fff}
+.plans{display:grid;gap:16px;margin-top:28px;align-items:stretch}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--coral);box-shadow:0 20px 40px rgba(232,93,63,.18);position:relative}
+.hot-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-size:.8rem;font-weight:900;padding:4px 16px;border-radius:999px;white-space:nowrap}
+.plan .p-price{font-size:2.3rem;font-weight:900;line-height:1.15;margin:8px 0 2px}
+.plan .p-price small{font-size:.95rem;color:var(--muted);font-weight:700}
+.plan ul{list-style:none;margin:18px 0 24px;flex:1}
+.plan li{padding:6px 0 6px 28px;position:relative;color:#3D4F47;font-size:.95rem}
+.plan li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:900}
+.plan li.off{color:#B4BDB7}
+.plan li.off::before{content:"—";color:#C9D2CC}
+.plan .btn{width:100%}
+
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer;min-height:28px}
+details p{color:var(--muted);margin-top:8px;font-size:.95rem}
+
+.final{background:linear-gradient(135deg,var(--teal),#14B8A6);color:#fff;border-radius:32px;text-align:center;padding:52px 24px}
+.final p{color:#D3ECE6;margin:12px auto 26px;max-width:560px}
+footer{padding:36px 0 110px;color:var(--muted);font-size:.86rem}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;gap:10px}
+.sticky-cta .btn{flex:1;box-shadow:var(--shadow)}
+@media(min-width:820px){.sticky-cta{display:none}footer{padding-bottom:40px}}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(18,32,27,.55);padding:20px}
+.modal.open{display:grid}
+.modal-box{background:#fff;border-radius:24px;max-width:420px;width:100%;padding:30px;text-align:center;box-shadow:var(--shadow)}
+.modal-box p{color:var(--muted);margin:10px 0 22px;font-size:.95rem}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark">團</span>團帳快手</a>
+    <nav class="nav-links">
+      <a href="#demo">免費對帳</a><a href="#features">功能</a><a href="#compare">與競品比較</a><a href="#pricing">價格</a><a href="#faq">常見問題</a>
+    </nav>
+    <a class="btn btn-primary" href="#demo">免費試用</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">團購對帳代管 · 免綁群組 · 免安裝</span>
+      <h1 style="margin-top:16px">貼上留言，<br><span class="hl">30 秒對完</span>整團的帳</h1>
+      <p class="lead">不用再一則一則抄 +1、一筆一筆對匯款。把訂單留言和匯款清單貼進來，誰應付多少、誰還沒付、誰少付多付，一次算清楚，還幫你寫好催款訊息。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#demo">立即免費對帳 →</a>
+        <a class="btn btn-ghost" href="#pricing">看價格方案</a>
+      </div>
+      <div class="price-chip">團主版 <b>NT$299</b>/月起 <s>競品入門 NT$790 起</s></div>
+      <div class="hero-points">
+        <span>不抽成</span><span>不代收貨款</span><span>手機就能用</span><span>資料不上傳示範版</span>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="phone-screen">
+        <div class="phone-top"><small>本週團購 · 對帳完成</small><div class="big">已收 NT$18,460</div><small>應收 NT$21,920 · 還差 5 人未付</small></div>
+        <div class="phone-body">
+          <div class="stat-row">
+            <div class="stat"><b>42</b><small>團員</small></div>
+            <div class="stat"><b style="color:var(--green)">37</b><small>已付清</small></div>
+            <div class="stat"><b style="color:var(--amber)">5</b><small>待催款</small></div>
+          </div>
+          <div class="mini-row"><span>小美 · 蘋果禮盒 ×2</span><span class="tag tag-ok">已付清</span></div>
+          <div class="mini-row"><span>阿哲 · 餅乾 ×3</span><span class="tag tag-wait">未付款</span></div>
+          <div class="mini-row"><span>怡君 · 禮盒＋餅乾</span><span class="tag tag-bad">少付 60</span></div>
+          <div class="mini-row"><span>志豪 · 蜂蜜 ×1</span><span class="tag tag-ok">已付清</span></div>
+          <div class="btn btn-teal" style="width:100%;min-height:48px">一鍵複製催款訊息</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">團主的真實日常</span><h2 style="margin-top:14px">開團不難，難的是收尾對帳</h2></div>
+    <div class="grid grid-3">
+      <div class="card"><div class="pain-num">2 小時</div><h3>抄留言抄到眼花</h3><p>LINE 群、記事本、FB 社團留言散落各處，規格、數量、取消、改單全混在一起，抄錯一筆就要重來。</p></div>
+      <div class="card"><div class="pain-num">末五碼</div><h3>匯款對不起來</h3><p>「我匯了喔」但金額對不上、末五碼沒給、多匯少匯，還有人匯了兩次——逐筆核對最耗神。</p></div>
+      <div class="card"><div class="pain-num">不好意思</div><h3>催款最傷感情</h3><p>誰還沒付要自己記、訊息要自己想。催太兇怕跑團員，不催又要自己墊錢進貨。</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">三步驟</span><h2 style="margin-top:14px">不用換系統，不用教團員新習慣</h2><p>團員照舊留言 +1、照舊轉帳。你只多一個貼上的動作。</p></div>
+    <div class="steps">
+      <div class="step"><h3>貼上訂單留言</h3><p>把群組或社團的留言整段複製貼上，系統自動辨識姓名、商品、數量與取消。</p></div>
+      <div class="step"><h3>貼上匯款清單</h3><p>姓名、金額、末五碼貼進來，自動比對應付金額，標出未付、少付、多付與重複付款。</p></div>
+      <div class="step"><h3>拿總表與催款訊息</h3><p>採購總表照數量下單，未付名單一鍵產生禮貌催款訊息，複製貼回群組就好。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" style="padding-top:0">
+  <div class="wrap">
+    <div class="demo">
+      <span class="eyebrow">免費互動示範</span>
+      <h2 style="margin-top:14px">現在就試：貼上留言，馬上對帳</h2>
+      <p class="lead" style="margin-top:10px">下方已填好一團範例，直接按「開始對帳」。也可以換成你自己的留言與匯款清單——示範版全程在你的裝置上計算，不上傳任何資料。</p>
+      <div class="demo-grid">
+        <div class="panel">
+          <label>① 商品與售價（可修改）</label>
+          <div class="price-inputs">
+            <div><span>蘋果禮盒 NT$</span><input id="priceA" type="number" value="450" min="0"></div>
+            <div><span>手工餅乾 NT$</span><input id="priceB" type="number" value="280" min="0"></div>
+            <div><span>龍眼蜂蜜 NT$</span><input id="priceC" type="number" value="520" min="0"></div>
+          </div>
+          <label for="orders">② 訂單留言（一人一行）</label>
+          <textarea id="orders" rows="8">小美 蘋果禮盒+2 手工餅乾+1
+阿哲 手工餅乾+3
+怡君 蘋果禮盒+1 手工餅乾+1
+志豪 龍眼蜂蜜+1
+小芬 蘋果禮盒+1 龍眼蜂蜜+2
+大偉 手工餅乾+2 取消
+小美 龍眼蜂蜜+1
+阿哲 蘋果禮盒+1</textarea>
+          <label for="payments">③ 匯款清單（姓名 金額 末五碼）</label>
+          <textarea id="payments" rows="6">小美 1700 12345
+怡君 670 88231
+志豪 520 55610
+小芬 1490 90312
+小芬 1490 90312</textarea>
+          <div class="demo-actions">
+            <button class="btn btn-primary" id="runBtn" type="button">開始對帳</button>
+            <button class="btn btn-ghost" id="resetBtn" type="button">還原範例</button>
+          </div>
+        </div>
+        <div class="panel" id="resultPanel">
+          <label>對帳結果</label>
+          <div id="result"><div class="result-empty">按左邊「開始對帳」，<br>這裡會出現每人的應付、已付與狀態。</div></div>
+          <div class="locked">
+            <div class="locked-inner">Excel 匯出 · 取貨清單列印 · 多團併單 · 歷史紀錄查詢 · 批量催款排程 · 利潤試算報表……</div>
+            <div class="locked-cover"><div><b>🔒 付費版解鎖</b><span style="font-size:.88rem;color:var(--muted)">匯出、多團、歷史與批量催款</span><br><button class="btn btn-teal" type="button" data-unlock>查看團主版 NT$299/月</button></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">功能</span><h2 style="margin-top:14px">專攻對帳這一件事，做到完整</h2><p>大型整單系統什麼都做、什麼都要學。我們只把「收尾對帳」做深、做快、做便宜。</p></div>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon">🧾</div><h3>留言自動解析</h3><p>+1、+2、規格、取消、改單、同一人多次留言自動合併，不用逐則抄進試算表。</p></div>
+      <div class="card"><div class="icon">🏦</div><h3>匯款智慧比對</h3><p>金額＋末五碼雙重比對，未付、少付、多付、重複匯款一次標出來，不再逐筆核對。</p></div>
+      <div class="card"><div class="icon">💬</div><h3>催款訊息代寫</h3><p>依未付名單自動產生禮貌不傷感情的催款訊息，複製貼上即可，不用自己想措辭。</p></div>
+      <div class="card"><div class="icon">📦</div><h3>採購與取貨總表</h3><p>各商品總數量照表下單；到貨後產生取貨清單，誰領了、誰還沒領一目瞭然。</p></div>
+      <div class="card"><div class="icon">🔀</div><h3>多團併單結算</h3><p>同時開三團也不怕：同一團員跨團金額自動合併，一次匯款、一次對清。</p></div>
+      <div class="card"><div class="icon">📈</div><h3>利潤與跑單紀錄</h3><p>每團成本、收入、利潤自動試算；棄單與遲付紀錄留檔，下次開團心裡有數。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">誠實比較</span><h2 style="margin-top:14px">和大型整單系統比，我們便宜在哪</h2><p>競品價格為 2027-01-01 查閱各官網公開方案。大型系統功能全面，但入門付費就要 NT$790 起；如果你最痛的是對帳，不必為整套系統買單。</p></div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>比較項目</th><th class="me">團帳快手</th><th>樂樂BUY</th><th>飛比+1</th><th>OrderPally</th></tr></thead>
+        <tbody>
+          <tr><td>入門付費</td><td class="me">NT$299/月</td><td>NT$790/月（年繳、未稅）</td><td>NT$799/月（年繳、含稅）</td><td>NT$1,500/月（含稅）</td></tr>
+          <tr><td>免費版</td><td class="me">單團完整對帳</td><td>1 群、200 商品、有廣告</td><td>每月 20 單上限</td><td>無（15 天試用）</td></tr>
+          <tr><td>上手方式</td><td class="me">貼上留言即可，免綁定</td><td>綁定社團／LINE 群</td><td>綁定社群／群組</td><td>建賣場＋渠道設定</td></tr>
+          <tr><td>轉帳對帳</td><td class="me">末五碼＋差額專攻</td><td>金流串接自動對帳</td><td>金流串接＋催款通知</td><td>金物流整合</td></tr>
+          <tr><td>自動抓留言</td><td>貼上解析（不依賴平台權限）</td><td>支援</td><td>支援</td><td>支援</td></tr>
+          <tr><td>抽成</td><td class="me">不抽成</td><td>固定月費</td><td>固定月費</td><td>固定月費</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">說明：若你需要 FB／LINE 留言全自動抓取、賣場與直播整合，大型整單系統仍是完整選擇；團帳快手專注於貼上即對帳的輕量場景，價格因此能壓到一半以下。競品方案與價格可能調整，請以各官網最新公告為準。</p>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">價格</span><h2 style="margin-top:14px">一團省下的時間，就回本了</h2>
+      <p>不抽成、不綁約陷阱，隨時可取消。年繳再省約 17%。</p>
+      <div style="margin-top:20px"><span class="toggle" role="tablist">
+        <button type="button" id="billMonthly" class="on">月繳</button>
+        <button type="button" id="billYearly">年繳（省 17%）</button>
+      </span></div>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>免費版</h3><div class="p-price">NT$0<small> / 永久</small></div>
+        <p style="color:var(--muted);font-size:.92rem">先把這一團對完再說</p>
+        <ul>
+          <li>單團完整對帳（50 位團員內）</li>
+          <li>留言解析＋匯款比對</li>
+          <li>採購總表、未付名單</li>
+          <li>催款訊息產生</li>
+          <li class="off">Excel 匯出與歷史紀錄</li>
+          <li class="off">多團併單</li>
+        </ul>
+        <a class="btn btn-ghost" href="#demo">免費開始對帳</a>
+      </div>
+      <div class="plan hot">
+        <span class="hot-badge">最多團主選這個</span>
+        <h3>團主版</h3><div class="p-price">NT$<span data-price data-monthly="299" data-yearly="249">299</span><small> / 月</small></div>
+        <p style="color:var(--muted);font-size:.92rem" data-bill-note>月繳，隨時取消</p>
+        <ul>
+          <li>團員人數不限、團數不限</li>
+          <li>多團併單一次結算</li>
+          <li>Excel 匯出、取貨清單列印</li>
+          <li>歷史紀錄查詢與複製開團</li>
+          <li>批量催款訊息</li>
+          <li>去廣告</li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-unlock>升級團主版</button>
+      </div>
+      <div class="plan">
+        <h3>專業版</h3><div class="p-price">NT$<span data-price data-monthly="499" data-yearly="399">499</span><small> / 月</small></div>
+        <p style="color:var(--muted);font-size:.92rem" data-bill-note>月繳，隨時取消</p>
+        <ul>
+          <li>團主版全部功能</li>
+          <li>小幫手共同管理（2 位）</li>
+          <li>利潤試算與跑單紀錄</li>
+          <li>顧客分級價</li>
+          <li>優先客服支援</li>
+        </ul>
+        <button class="btn btn-teal" type="button" data-unlock>升級專業版</button>
+      </div>
+    </div>
+    <p class="note" style="text-align:center">示範頁面：付費功能為示意，尚未開放收款。正式上線價格以公告為準。</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">使用情境</span><h2 style="margin-top:14px">這樣的團，最適合</h2></div>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon">🥬</div><h3>社區生鮮團</h3><p>每週開團、品項多、金額零碎。貼上留言算好每戶金額，匯款對完直接照總表叫貨。</p></div>
+      <div class="card"><div class="icon">🧁</div><h3>手作甜點團</h3><p>口味規格一大串、還有人改單。解析自動合併同一人多則留言，少付 60 元也抓得出來。</p></div>
+      <div class="card"><div class="icon">🏢</div><h3>辦公室揪團</h3><p>下午茶、年節禮盒跨部門揪團。未付名單與催款訊息一次產生，不用逐一私訊同事。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:780px">
+    <div class="sec-head"><span class="eyebrow">常見問題</span><h2 style="margin-top:14px">你可能會問</h2></div>
+    <details><summary>團員需要下載 App 或註冊嗎？</summary><p>不用。團員照舊在 LINE 群或 FB 社團留言 +1、照舊轉帳給你。只有你需要把留言貼進來對帳。</p></details>
+    <details><summary>和樂樂BUY、飛比+1 這類整單系統差在哪？</summary><p>它們是全功能系統：自動抓留言、賣場、金物流整合，入門付費約 NT$790–1,500/月。團帳快手只做對帳這一段，用貼上解析取代綁定抓取，因此能做到 NT$299/月、免設定、免學習整套後台。</p></details>
+    <details><summary>我的團員資料會被上傳嗎？</summary><p>本示範頁的對帳全程在你的裝置上計算，不上傳。正式版上線時會明定資料保存方式與刪除機制，未經同意不作其他用途。</p></details>
+    <details><summary>錢是匯到你們那裡嗎？</summary><p>不是。我們不代收貨款、不抽成，團員的錢直接進你自己的帳戶，我們只幫你把帳對清楚。</p></details>
+    <details><summary>免費版真的能用嗎？會不會對到一半要付費？</summary><p>免費版可完成單團 50 位團員內的完整對帳、採購總表與催款訊息。付費解鎖的是匯出、多團併單、歷史紀錄等進階功能，不會在對帳中途卡住你。</p></details>
+    <details><summary>現在可以付費升級嗎？</summary><p>本頁為產品示範，付費功能尚未開放收款。先用免費對帳試試看，正式上線時會公告價格與付款方式。</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>這一團的帳，今天就對完</h2>
+      <p>貼上留言，30 秒知道誰付了、誰還沒付。免費開始，不用綁卡。</p>
+      <a class="btn btn-primary" href="#demo" style="background:#fff;color:var(--teal-d);box-shadow:none">免費對帳試試看 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink)">團帳快手</b> · 團購對帳代管（產品示範頁，未開放收款）</p>
+    <p style="margin-top:6px">競品價格查閱日 2027-01-01，來源為各品牌官網公開方案頁，實際價格以各官網公告為準。本頁示範資料皆為虛構範例。</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-ghost" href="#pricing">NT$299/月起</a>
+  <a class="btn btn-primary" href="#demo">免費對帳</a>
+</div>
+
+<div class="modal" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div style="font-size:2rem">🔓</div>
+    <h3 id="modalTitle" style="margin-top:8px">付費解鎖（示意）</h3>
+    <p>團主版 NT$299/月（年繳 NT$249/月）將解鎖 Excel 匯出、多團併單、歷史紀錄與批量催款。本示範頁尚未開放收款，先用免費對帳體驗核心功能。</p>
+    <button class="btn btn-teal" id="modalClose" type="button" style="width:100%">知道了，先免費試用</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const PRODUCTS=[
+ {key:'A',name:'蘋果禮盒',aliases:['蘋果禮盒','蘋果','禮盒'],priceId:'priceA'},
+ {key:'B',name:'手工餅乾',aliases:['手工餅乾','餅乾'],priceId:'priceB'},
+ {key:'C',name:'龍眼蜂蜜',aliases:['龍眼蜂蜜','蜂蜜'],priceId:'priceC'}
+];
+const fmt=n=>'NT$'+n.toLocaleString('zh-TW');
+let toastTimer;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
+
+function parseOrders(text){
+  const people=new Map(); const totals={A:0,B:0,C:0};
+  text.split(/\n/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
+    const name=line.split(/[\s:：,，]+/)[0];
+    if(!name)return;
+    if(!people.has(name))people.set(name,{name,items:{A:0,B:0,C:0},cancelled:false});
+    const p=people.get(name);
+    if(/取消|不要了|退訂/.test(line)){p.cancelled=true;return;}
+    PRODUCTS.forEach(prod=>{
+      const alt=prod.aliases.slice().sort((a,b)=>b.length-a.length).join('|');
+      const re=new RegExp('(?:'+alt+')\\s*(?:\\+|x|X|×|＊|\\*)\\s*(\\d+)','g');
+      let m; while((m=re.exec(line))!==null){p.items[prod.key]+=parseInt(m[1],10);}
+    });
+  });
+  // remove cancelled-only people with no items, keep note
+  people.forEach(p=>{PRODUCTS.forEach(prod=>{totals[prod.key]+=p.items[prod.key];});});
+  return {people:[...people.values()],totals};
+}
+function parsePayments(text){
+  const map=new Map();
+  text.split(/\n/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
+    const parts=line.split(/[\s,，]+/); const name=parts[0];
+    const nums=parts.slice(1).map(s=>s.replace(/[^0-9]/g,'')).filter(Boolean);
+    if(!name||!nums.length)return;
+    const amount=parseInt(nums[0],10);
+    if(!map.has(name))map.set(name,{total:0,count:0,last5:[]});
+    const rec=map.get(name); rec.total+=amount; rec.count+=1;
+    if(nums[1])rec.last5.push(nums[1]);
+  });
+  return map;
+}
+function reconcile(){
+  const prices={}; PRODUCTS.forEach(p=>prices[p.key]=Math.max(0,parseInt($(p.priceId).value,10)||0));
+  const {people,totals}=parseOrders($('orders').value);
+  const payments=parsePayments($('payments').value);
+  const rows=people.filter(p=>PRODUCTS.some(pr=>p.items[pr.key]>0)).map(p=>{
+    const due=PRODUCTS.reduce((s,pr)=>s+p.items[pr.key]*prices[pr.key],0);
+    const pay=payments.get(p.name); const paid=pay?pay.total:0;
+    const diff=paid-due;
+    let status,cls;
+    if(paid===0){status='未付款';cls='tag-wait';}
+    else if(diff===0){status='已付清';cls='tag-ok';}
+    else if(diff<0){status='少付 '+fmt(-diff);cls='tag-bad';}
+    else{status='多付 '+fmt(diff);cls='tag-bad';}
+    const itemsText=PRODUCTS.filter(pr=>p.items[pr.key]>0).map(pr=>pr.name+' ×'+p.items[pr.key]).join('、');
+    return {name:p.name,itemsText,due,paid,diff,status,cls,dup:pay&&pay.count>1};
+  });
+  if(!rows.length){$('result').innerHTML='<div class="result-empty">沒有解析到訂單，請確認格式：姓名 商品+數量（一人一行）。</div>';return;}
+  const totalDue=rows.reduce((s,r)=>s+r.due,0);
+  const totalPaid=rows.reduce((s,r)=>s+r.paid,0);
+  const unpaid=rows.filter(r=>r.diff<0);
+  const purchase=PRODUCTS.filter(pr=>totals[pr.key]>0).map(pr=>'<span>'+pr.name+' 共 '+totals[pr.key]+' 份</span>').join('');
+  let html='<div class="result-stats">'
+    +'<div class="stat"><b>'+fmt(totalDue)+'</b><small>應收總額</small></div>'
+    +'<div class="stat"><b style="color:var(--green)">'+fmt(totalPaid)+'</b><small>已收總額</small></div>'
+    +'<div class="stat"><b style="color:var(--amber)">'+unpaid.length+' 人</b><small>待催款</small></div></div>';
+  html+='<div style="overflow-x:auto"><table><thead><tr><th>團員</th><th>訂購內容</th><th class="num">應付</th><th class="num">已付</th><th>狀態</th></tr></thead><tbody>';
+  rows.forEach(r=>{
+    html+='<tr><td><b>'+r.name+'</b>'+(r.dup?'<br><small style="color:var(--red);font-weight:700">⚠ 重複匯款</small>':'')+'</td><td>'+r.itemsText+'</td><td class="num">'+fmt(r.due)+'</td><td class="num">'+fmt(r.paid)+'</td><td><span class="tag '+r.cls+'">'+r.status+'</span></td></tr>';
+  });
+  html+='</tbody></table></div>';
+  html+='<label style="margin-top:16px">採購總表</label><div class="purchase">'+purchase+'</div>';
+  if(unpaid.length){
+    const lines=unpaid.map(r=>'・'+r.name+'：還差 '+fmt(-r.diff)).join('\n');
+    const msg='【團購付款提醒】謝謝大家跟團！以下團員的款項還沒對到，麻煩確認後匯款並回覆末五碼，謝謝配合 🙏\n'+lines;
+    html+='<label>催款訊息（可直接複製）</label><div class="remind" id="remindText">'+msg+'</div>'
+      +'<div class="demo-actions"><button class="btn btn-teal" type="button" id="copyBtn">複製催款訊息</button></div>';
+  }else{
+    html+='<div class="remind" style="background:var(--green-soft);border-color:#9FD3AC">🎉 全部付清，這一團的帳對完了！</div>';
+  }
+  $('result').innerHTML=html;
+  const copyBtn=$('copyBtn');
+  if(copyBtn)copyBtn.addEventListener('click',async()=>{
+    const text=$('remindText').textContent;
+    try{await navigator.clipboard.writeText(text);toast('催款訊息已複製，貼回群組即可');}
+    catch(e){toast('複製失敗，請長按訊息手動複製');}
+  });
+  toast('對帳完成：'+rows.length+' 位團員，'+unpaid.length+' 人待催款');
+}
+$('runBtn').addEventListener('click',reconcile);
+const defaults={orders:$('orders').value,payments:$('payments').value};
+$('resetBtn').addEventListener('click',()=>{$('orders').value=defaults.orders;$('payments').value=defaults.payments;$('priceA').value=450;$('priceB').value=280;$('priceC').value=520;reconcile();});
+
+// pricing toggle
+function setBilling(yearly){
+  $('billMonthly').classList.toggle('on',!yearly);
+  $('billYearly').classList.toggle('on',yearly);
+  document.querySelectorAll('[data-price]').forEach(el=>{el.textContent=yearly?el.dataset.yearly:el.dataset.monthly;});
+  document.querySelectorAll('[data-bill-note]').forEach(el=>{el.textContent=yearly?'年繳換算每月，一次付清':'月繳，隨時取消';});
+}
+$('billMonthly').addEventListener('click',()=>setBilling(false));
+$('billYearly').addEventListener('click',()=>setBilling(true));
+
+// unlock modal (示意，不收款)
+const modal=$('unlockModal');
+document.querySelectorAll('[data-unlock]').forEach(b=>b.addEventListener('click',()=>modal.classList.add('open')));
+$('modalClose').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
+
+// auto-run demo so visitors see result immediately
+reconcile();
+</script>
+<section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>購買前，先講清楚</h2><ul><li><b>價格：</b>頁面標示為方案價格，正式收款前會再明示總價、期間與包含功能，不會偷偷加價。</li><li><b>退費與取消：</b>目前為預覽、尚未收款、不會自動扣款；正式推出時，退費與取消方式會寫在付款頁，確認後再付。</li><li><b>個資：</b>只蒐集提供服務需要的資料，不販售名單；正式推出時提供刪除與匯出方式。</li><li><b>效果：</b>不保證業績、排名、及格或特定結果；先用免費版確認適合再付費。</li><li><b>客服與合約：</b>客服信箱 muuuselab@gmail.com；正式推出時提供服務期間與發票資訊；不綁長約的方案會在價格區標明。</li></ul></section><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>服務條款・隱私政策・退費政策（範本）</h2><p><b>服務條款：</b>本服務依頁面標示之方案與期間提供；使用者應提供正確資料並自行確認送出內容；不保證業績、排名、及格或特定結果；違反法令或濫用服務得暫停使用。</p><p><b>隱私政策：</b>僅蒐集提供服務必要之資料，不販售個人資料；使用者得請求查詢、更正、匯出與刪除；正式推出時公告保存期間，聯絡窗口 muuuselab@gmail.com。</p><p><b>退費政策：</b>正式收款前於付款頁明示退費條件、申請方式與處理天數；未開始使用之方案得申請退費，已使用期間依比例或方案約定處理。</p><p>※ 以上為範本，上線收款前須經律師審閱並依實際營運主體、付款方式與服務內容定稿。</p></section><footer data-muuse-lab-footer style="max-width:880px;margin:0 auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7;font-size:15px"><p>Muuse Lab ｜ <a href="../">產品目錄</a> ｜ 客服信箱：<a href="mailto:muuuselab@gmail.com">muuuselab@gmail.com</a></p></footer></body>
+</html>
