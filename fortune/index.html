@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星語小屋｜塔羅＋八字報告 — 先免費抽，再決定要不要解鎖</title>
+<meta name="description" content="感情與事業卡關時，先免費抽三張塔羅、看八字命盤摘要；喜歡再以 NT$149 起單次解鎖完整報告。不訂閱、不自動續訂，生辰資料本機運算不傳送。內容僅供娛樂與自我反思。">
+<style>
+:root{
+  --bg:#FBF6EF; --bg2:#F5EBDD; --card:#FFFFFF; --ink:#2E2235; --ink2:#5C4A63; --muted:#8B7A92;
+  --plum:#4A2C4D; --plum2:#6B4066; --rose:#B65C7A; --rose-soft:#F7E3EA; --gold:#C9A24B; --gold-soft:#F3E7C8;
+  --line:#EADBCB; --ok:#3E7C59; --radius:22px;
+  --shadow:0 18px 44px rgba(74,44,77,.13); --shadow-sm:0 8px 24px rgba(74,44,77,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px;width:100%}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+.eyebrow{font-size:12px;letter-spacing:.34em;color:var(--rose);font-weight:700;text-transform:uppercase}
+.sec{padding:72px 0}
+.sec-head{max-width:680px;margin:0 auto 40px;text-align:center}
+.sec-head h2{font-size:clamp(26px,4.4vw,38px);line-height:1.35;margin:12px 0 12px;letter-spacing:.02em}
+.sec-head p{color:var(--ink2);font-size:15.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;
+  font-weight:700;border-radius:999px;min-height:52px;padding:14px 30px;font-size:16px;letter-spacing:.04em;
+  transition:transform .15s,box-shadow .15s;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--plum2),var(--plum));color:#FFF7EA;box-shadow:0 12px 28px rgba(74,44,77,.32)}
+.btn-primary:hover{box-shadow:0 16px 34px rgba(74,44,77,.4)}
+.btn-gold{background:linear-gradient(135deg,#E3C078,var(--gold));color:#3D2C05;box-shadow:0 12px 28px rgba(201,162,75,.38)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--plum)}
+.btn-ghost:hover{border-color:var(--gold)}
+.btn-sm{min-height:46px;padding:11px 22px;font-size:14.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ink2);font-weight:600}
+.pill b{color:var(--rose)}
+/* nav */
+nav{position:sticky;top:0;z-index:60;background:rgba(251,246,239,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(234,219,203,.8)}
+.nav-in{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Noto Serif TC",serif;font-weight:800;font-size:20px;letter-spacing:.14em;color:var(--plum)}
+.logo-mark{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;color:#FFF3D6;font-size:17px;
+  background:radial-gradient(circle at 35% 30%,#8A5A8F,var(--plum) 70%);box-shadow:inset 0 0 0 2px rgba(227,192,120,.65)}
+.nav-links{display:none;gap:28px;margin-left:auto;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.nav-links a:hover{color:var(--rose)}
+.nav-cta{margin-left:auto}
+@media(min-width:860px){.nav-links{display:flex}.nav-cta{margin-left:28px}}
+/* hero */
+.hero{position:relative;padding:52px 0 64px;overflow:hidden;
+  background:radial-gradient(720px 460px at 88% -8%,rgba(182,92,122,.20),transparent 62%),
+             radial-gradient(620px 420px at -12% 22%,rgba(201,162,75,.22),transparent 60%),
+             linear-gradient(180deg,var(--bg),var(--bg2))}
+.hero-grid{display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr}.hero{padding:84px 0 92px}}
+.hero h1{font-size:clamp(34px,6.2vw,56px);line-height:1.28;letter-spacing:.01em;margin:18px 0 18px}
+.hero h1 .hl{color:var(--rose);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;border-radius:99px;
+  background:rgba(227,192,120,.5);z-index:-1}
+.hero-sub{font-size:16.5px;color:var(--ink2);max-width:540px}
+.hero-sub b{color:var(--plum)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 20px}
+.hero-cta .btn{flex:1 1 200px}
+@media(min-width:560px){.hero-cta .btn{flex:0 1 auto}}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px}
+.hero-note{margin-top:16px;font-size:12.5px;color:var(--muted)}
+/* report mock */
+.mock{position:relative;max-width:460px;width:100%;margin:0 auto}
+.mock-card{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:26px 24px;position:relative;z-index:2}
+.mock::before{content:"";position:absolute;inset:18px -14px -18px 22px;border-radius:28px;z-index:1;
+  background:linear-gradient(150deg,var(--rose-soft),var(--gold-soft));transform:rotate(2.2deg)}
+.mock-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.mock-top .t{font-family:"Noto Serif TC",serif;font-weight:800;letter-spacing:.1em;color:var(--plum)}
+.mock-badge{font-size:11px;font-weight:800;letter-spacing:.14em;color:#7A5A12;background:var(--gold-soft);
+  border:1px solid #E7D194;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.mini-card{aspect-ratio:3/4.6;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  background:linear-gradient(165deg,#5B3860,var(--plum) 72%);color:#F6E7C8;border:1.5px solid rgba(227,192,120,.75);
+  box-shadow:inset 0 0 0 4px rgba(46,34,53,.35),inset 0 0 0 5.5px rgba(227,192,120,.45)}
+.mini-card .sym{font-size:27px;line-height:1}
+.mini-card .nm{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.22em;text-indent:.22em}
+.mini-card .pos{font-size:10.5px;color:#D9C4DE;letter-spacing:.3em;text-indent:.3em}
+.mini-card.open{background:linear-gradient(175deg,#FFFDF6,#F8EDD4);color:var(--plum)}
+.mini-card.open .pos{color:#A97C22}
+.chapter{display:flex;align-items:center;gap:11px;padding:11px 2px;border-top:1px dashed var(--line);font-size:14px}
+.chapter .ic{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:14px;background:var(--rose-soft)}
+.chapter .st{margin-left:auto;font-size:12px;font-weight:800;white-space:nowrap}
+.st-free{color:var(--ok)} .st-lock{color:#A97C22}
+.mock-foot{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:13px 15px;
+  display:flex;align-items:center;gap:12px}
+.mock-foot .pr{font-family:Georgia,serif;font-size:24px;color:var(--plum);line-height:1.1}
+.mock-foot .pr small{font-size:12px;color:var(--muted);font-family:inherit}
+.mock-foot p{font-size:12.5px;color:var(--ink2);line-height:1.55}
+/* strip */
+.strip{background:var(--plum);color:#F3E9F5}
+.strip-in{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;padding:22px 0}
+@media(min-width:860px){.strip-in{grid-template-columns:repeat(4,1fr)}}
+.strip-item{display:flex;gap:11px;align-items:flex-start;padding:8px 0}
+.strip-item .ic{font-size:19px;line-height:1.4}
+.strip-item b{display:block;font-size:14.5px;letter-spacing:.04em}
+.strip-item span{font-size:12.5px;color:#CDB6D2;line-height:1.55;display:block}
+/* pain */
+.pain-grid{display:grid;gap:16px}
+@media(min-width:860px){.pain-grid{grid-template-columns:repeat(3,1fr)}}
+.pain{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow-sm)}
+.pain .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.pain:nth-child(1) .ic{background:var(--rose-soft)} .pain:nth-child(2) .ic{background:var(--gold-soft)} .pain:nth-child(3) .ic{background:#E4EFE7}
+.pain h3{font-size:19px;margin-bottom:8px}
+.pain p{font-size:14.5px;color:var(--ink2)}
+.pain .q{margin-top:14px;font-size:13.5px;color:var(--rose);font-weight:700}
+/* steps */
+.steps-sec{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.steps{display:grid;gap:16px;counter-reset:step}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;position:relative;box-shadow:var(--shadow-sm)}
+.step .no{font-family:Georgia,serif;font-style:italic;font-size:40px;color:var(--gold);line-height:1}
+.step h3{font-size:18.5px;margin:12px 0 8px}
+.step p{font-size:14.5px;color:var(--ink2)}
+.step .tag{position:absolute;top:24px;right:22px;font-size:11.5px;font-weight:800;letter-spacing:.1em;
+  color:var(--ok);background:#E4EFE7;border-radius:999px;padding:4px 11px}
+.step .tag.pay{color:#7A5A12;background:var(--gold-soft)}
+/* experience */
+.exp-shell{background:#fff;border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);overflow:hidden}
+.exp-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2)}
+.exp-tab{appearance:none;border:0;background:transparent;font:inherit;cursor:pointer;padding:19px 10px;
+  font-weight:800;font-size:15.5px;color:var(--muted);letter-spacing:.06em;border-bottom:3px solid transparent}
+.exp-tab.on{background:#fff;color:var(--plum);border-bottom-color:var(--gold)}
+.exp-body{padding:30px 22px 34px}
+@media(min-width:720px){.exp-body{padding:40px 44px 44px}}
+.exp-desc{text-align:center;color:var(--ink2);font-size:14.5px;max-width:560px;margin:0 auto 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:26px}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:13.5px;
+  font-weight:600;padding:9px 17px;border-radius:999px;cursor:pointer;min-height:42px}
+.chip.on{background:var(--plum);border-color:var(--plum);color:#FFF7EA}
+.spread{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:0 auto}
+@media(min-width:720px){.spread{gap:20px}}
+.slot{text-align:center;min-width:0}
+.slot .pos{font-size:12.5px;color:#A97C22;font-weight:800;letter-spacing:.4em;text-indent:.4em;margin-bottom:10px}
+.card3d{perspective:900px;aspect-ratio:3/5;cursor:pointer}
+.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+.card3d.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;overflow:hidden}
+.face.back{background:radial-gradient(circle at 50% 40%,rgba(227,192,120,.35),transparent 48%),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px),
+  linear-gradient(160deg,#5B3860,var(--plum) 72%);
+  border:1.5px solid rgba(227,192,120,.8);color:#F6E7C8;
+  box-shadow:inset 0 0 0 5px rgba(46,34,53,.4),inset 0 0 0 6.5px rgba(227,192,120,.5),0 14px 28px rgba(74,44,77,.25)}
+.face.back .star{font-size:34px;text-shadow:0 0 16px rgba(227,192,120,.9)}
+.face.back .hint{margin-top:10px;font-size:11px;letter-spacing:.26em;text-indent:.26em;color:#D9C4DE}
+.card3d.waiting .face.back{animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:inset 0 0 0 5px rgba(46,34,53,.4),inset 0 0 0 6.5px rgba(227,192,120,.95),0 14px 32px rgba(201,162,75,.4)}}
+.face.front{transform:rotateY(180deg);background:linear-gradient(175deg,#FFFDF6,#F8EDD4);border:1.5px solid var(--gold);
+  color:var(--ink);box-shadow:0 14px 28px rgba(74,44,77,.18)}
+.face.front .num{font-family:Georgia,serif;font-size:12px;letter-spacing:.2em;color:#A97C22}
+.face.front .sym{font-size:clamp(34px,8vw,52px);line-height:1.25;margin:4px 0}
+.face.front.rev .sym{transform:rotate(180deg)}
+.face.front .cname{font-family:"Noto Serif TC",serif;font-weight:800;font-size:clamp(15px,3.6vw,19px);letter-spacing:.16em;text-indent:.16em}
+.face.front .csub{font-size:9.5px;color:#9A8A5F;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.rev-tag{font-size:10.5px;color:#fff;background:var(--rose);border-radius:999px;padding:2px 10px;margin-top:6px;font-weight:700}
+.exp-actions{display:grid;gap:10px;max-width:420px;margin:28px auto 0}
+.readings{margin:26px auto 0;display:grid;gap:12px;max-width:760px}
+.reading{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;
+  padding:17px 19px;animation:rise .5s ease both;text-align:left}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.reading .r-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.r-pos{font-size:11.5px;color:#A97C22;letter-spacing:.26em;font-weight:800}
+.r-name{font-family:"Noto Serif TC",serif;font-size:18px;font-weight:800}
+.r-dir{font-size:12px;color:var(--rose);font-weight:700}
+.kw{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font-size:11.5px;background:var(--gold-soft);color:#7A5A12;border-radius:999px;padding:2px 11px;font-weight:600}
+.reading p{margin-top:9px;font-size:14.5px;color:var(--ink2)}
+.summary-box{margin:14px auto 0;max-width:760px;background:linear-gradient(150deg,var(--plum2),var(--plum));
+  color:#F7EEF8;border-radius:18px;padding:22px;text-align:left;animation:rise .5s ease both}
+.summary-box h3{color:#E3C078;font-size:16.5px;letter-spacing:.1em;margin-bottom:8px}
+.summary-box p{font-size:14.5px}
+.summary-box .btn{margin-top:16px;width:100%}
+@media(min-width:560px){.summary-box .btn{width:auto}}
+/* bazi */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:0 auto}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.08em;margin-bottom:7px}
+.field input,.field select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);
+  border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;min-height:54px;appearance:none;-webkit-appearance:none}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.field.full{grid-column:1/-1}
+.privacy{max-width:560px;margin:16px auto 0;font-size:13px;color:var(--ink2);background:#EFF6F1;
+  border:1px solid #CFE3D6;border-radius:14px;padding:12px 15px;display:flex;gap:9px;text-align:left}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:28px auto 0}
+.pillar{background:linear-gradient(175deg,#FFFDF6,#F8EDD4);border:1px solid var(--line);border-radius:16px;
+  text-align:center;padding:16px 2px 13px}
+.pillar.day{outline:2px solid var(--gold);outline-offset:-2px}
+.p-lab{font-size:11px;color:#A97C22;letter-spacing:.32em;text-indent:.32em;font-weight:800}
+.p-gz{font-family:"Noto Serif TC",serif;font-size:clamp(21px,5.4vw,29px);font-weight:800;margin:6px 0 3px}
+.p-el{font-size:11.5px;color:var(--muted)}
+.bazi-summary{max-width:640px;margin:20px auto 0;font-size:15px;color:var(--ink2);text-align:left}
+.bazi-summary b{color:var(--plum)}
+.elem-bars{max-width:520px;margin:18px auto 0;display:grid;gap:8px}
+.elem-row{display:grid;grid-template-columns:24px 1fr 28px;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
+.elem-track{height:9px;background:var(--bg2);border-radius:999px;overflow:hidden}
+.elem-fill{height:100%;border-radius:999px;transition:width .7s ease}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#top"><span class="logo-mark">☾</span>星語小屋</a>
+  <div class="nav-links">
+    <a href="#experience">免費體驗</a><a href="#report">報告內容</a><a href="#pricing">價格方案</a><a href="#faq">常見問題</a>
+  </div>
+  <a class="btn btn-primary btn-sm nav-cta" href="#experience">免費抽牌</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <span class="pill">✦ 塔羅 × 八字 · <b>先免費體驗</b>，再決定解鎖</span>
+    <h1>感情與事業卡關時，<br>先看清<span class="hl">自己</span>，<br>再決定下一步。</h1>
+    <p class="hero-sub">不用預約老師、不用先付上千元。免費抽三張塔羅、看你的八字命盤摘要；
+      覺得有幫助，再以 <b>NT$149 起</b>單次解鎖完整報告——白話解讀、感情與事業雙專章，
+      附未來 90 天行動清單。<b>不訂閱、不自動續訂。</b></p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#experience">✦ 免費抽三張牌</a>
+      <a class="btn btn-ghost" href="#pricing">看價格方案</a>
+    </div>
+    <div class="hero-points">
+      <span class="pill">免註冊</span><span class="pill">生辰本機運算 · 不傳送</span>
+      <span class="pill">明碼標價</span><span class="pill">不恐嚇 · 不保證結果</span>
+    </div>
+    <p class="hero-note">※ 本服務為娛樂與自我反思工具，不保證復合、發財或任何特定結果；重大決定請諮詢專業人士。</p>
+  </div>
+  <div class="mock" aria-hidden="true"><div class="mock-card">
+    <div class="mock-top"><span class="t">你的完整報告</span><span class="mock-badge">章節預覽</span></div>
+    <div class="mock-cards">
+      <div class="mini-card open"><span class="pos">過去</span><span class="sym">☾</span><span class="nm">月亮</span></div>
+      <div class="mini-card"><span class="pos">現在</span><span class="sym">✦</span><span class="nm">星星</span></div>
+      <div class="mini-card"><span class="pos">未來</span><span class="sym">☀</span><span class="nm">太陽</span></div>
+    </div>
+    <div class="chapter"><span class="ic">🃏</span>三張牌陣逐張解讀<span class="st st-free">免費</span></div>
+    <div class="chapter"><span class="ic">🧭</span>八字四柱與五行摘要<span class="st st-free">免費</span></div>
+    <div class="chapter"><span class="ic">💗</span>感情專章：你的關係模式<span class="st st-lock">🔒 解鎖</span></div>
+    <div class="chapter"><span class="ic">💼</span>事業專章：適合的工作節奏<span class="st st-lock">🔒 解鎖</span></div>
+    <div class="chapter"><span class="ic">🗓️</span>未來 90 天行動清單<span class="st st-lock">🔒 解鎖</span></div>
+    <div class="mock-foot">
+      <div class="pr"><small>NT$</small>349</div>
+      <p>完整報告單次付清<br>比多數命理站單篇更便宜</p>
+    </div>
+  </div></div>
+</div></header>
+
+<div class="strip"><div class="wrap strip-in">
+  <div class="strip-item"><span class="ic">🎁</span><div><b>免費先體驗</b><span>抽牌與命盤摘要免註冊直接用</span></div></div>
+  <div class="strip-item"><span class="ic">🔒</span><div><b>生辰不外傳</b><span>本機運算，不傳送、不儲存</span></div></div>
+  <div class="strip-item"><span class="ic">🏷️</span><div><b>NT$149 起</b><span>單次解鎖，無訂閱無續扣</span></div></div>
+  <div class="strip-item"><span class="ic">🌿</span><div><b>不恐嚇話術</b><span>不說劫數、不賣改運商品</span></div></div>
+</div></div>
+<style>
+/* report preview */
+.report-grid{display:grid;gap:16px}
+@media(min-width:860px){.report-grid{grid-template-columns:repeat(3,1fr)}}
+.report-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow-sm)}
+.report-card .ic{font-size:30px;margin-bottom:14px}
+.report-card h3{font-size:18.5px;margin-bottom:8px}
+.report-card p{font-size:14.5px;color:var(--ink2)}
+.report-card ul{list-style:none;margin-top:14px;display:grid;gap:8px;font-size:13.5px;color:var(--ink2)}
+.report-card li{display:flex;gap:8px}.report-card li::before{content:"✦";color:var(--gold);flex:none}
+.locked-sample{margin-top:22px;background:#fff;border:1.5px dashed #DCC39A;border-radius:var(--radius);padding:26px 24px;position:relative;overflow:hidden}
+.locked-sample h3{font-size:17px;margin-bottom:10px;color:var(--plum)}
+.blur-text{filter:blur(4px);user-select:none;pointer-events:none;color:var(--ink2);font-size:14.5px}
+.locked-cta{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.locked-cta p{font-size:13px;color:var(--muted)}
+/* compare */
+.compare-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm)}
+table.compare{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+.compare th,.compare td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.compare thead th{background:var(--bg2);font-family:"Noto Serif TC",serif;font-size:15px;color:var(--plum)}
+.compare td:first-child{font-weight:700;color:var(--plum);white-space:nowrap}
+.compare .us{background:#FDF6E3;font-weight:600}
+.compare tr:last-child td{border-bottom:0}
+.compare-note{margin-top:12px;font-size:12.5px;color:var(--muted);text-align:center}
+/* pricing */
+.pricing-sec{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.plans{display:grid;gap:18px;align-items:stretch}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:32px 26px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
+.plan.hot{border-color:var(--gold);box-shadow:var(--shadow);position:relative;background:linear-gradient(180deg,#FFFDF6,#fff 42%)}
+.plan .hot-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#E3C078,var(--gold));
+  color:#3D2C05;font-size:12px;font-weight:800;letter-spacing:.16em;padding:5px 18px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:19px;letter-spacing:.06em}
+.plan .for{font-size:13.5px;color:var(--muted);margin-top:4px}
+.plan .price{font-family:Georgia,serif;font-size:44px;color:var(--plum);margin:18px 0 2px;line-height:1}
+.plan .price small{font-size:14px;color:var(--muted);font-family:inherit}
+.plan .once{font-size:12.5px;color:var(--ok);font-weight:700;margin-bottom:18px}
+.plan ul{list-style:none;display:grid;gap:10px;font-size:14px;color:var(--ink2);margin-bottom:26px}
+.plan li{display:flex;gap:9px}.plan li::before{content:"✓";color:var(--ok);font-weight:800;flex:none}
+.plan li.no{color:#B9A8BE}.plan li.no::before{content:"—";color:#CDBFD2}
+.plan .btn{margin-top:auto;width:100%}
+.pricing-note{text-align:center;margin-top:24px;font-size:13px;color:var(--muted)}
+/* trust */
+.trust-grid{display:grid;gap:16px}
+@media(min-width:860px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
+.trust{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.trust .ic{width:50px;height:50px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:23px;background:var(--rose-soft)}
+.trust h3{font-size:16.5px;margin-bottom:5px}
+.trust p{font-size:14px;color:var(--ink2)}
+.disclaimer{margin-top:22px;background:#FFF8E8;border:1px solid #EBD9AC;border-radius:var(--radius);padding:22px 24px;font-size:13.5px;color:#6B5518}
+.disclaimer b{color:#7A5A12}
+/* faq */
+.faq-list{max-width:780px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 22px;box-shadow:var(--shadow-sm)}
+summary{cursor:pointer;font-weight:700;font-size:15.5px;padding:19px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--gold);font-weight:800;flex:none}
+details[open] summary::after{content:"－"}
+details p{padding:0 0 20px;font-size:14.5px;color:var(--ink2)}
+/* final cta / footer */
+.final{background:radial-gradient(640px 380px at 85% 0%,rgba(182,92,122,.45),transparent 60%),
+  linear-gradient(150deg,var(--plum2),var(--plum));color:#F7EEF8;text-align:center;border-radius:34px;
+  padding:56px 26px;margin-bottom:76px}
+.final h2{font-size:clamp(26px,4.6vw,38px);line-height:1.4;margin-bottom:14px}
+.final p{color:#DCC8E0;max-width:520px;margin:0 auto 28px;font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:38px 0 110px;text-align:center;font-size:12.5px;color:var(--muted);line-height:2}
+@media(min-width:860px){footer{padding-bottom:44px}}
+footer .f-logo{font-family:"Noto Serif TC",serif;font-size:17px;letter-spacing:.24em;color:var(--plum);font-weight:800}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(251,246,239,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;gap:10px}
+.sticky-cta .btn{flex:1}
+@media(min-width:860px){.sticky-cta{display:none}}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(46,34,53,.62);display:flex;align-items:center;justify-content:center;padding:22px;z-index:80}
+.modal-box{background:#fff;border-radius:26px;padding:34px 28px;max-width:400px;width:100%;text-align:center;box-shadow:var(--shadow);animation:rise .35s ease both}
+.modal-box .m-star{font-size:32px;color:var(--gold)}
+.modal-box h3{font-size:20px;margin:10px 0 10px}
+.modal-box p{font-size:14.5px;color:var(--ink2);margin-bottom:22px}
+.modal-box .btn{width:100%}
+</style>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">你是不是也這樣</div>
+    <h2>深夜反覆想的，通常是這三件事</h2>
+    <p>我們不替你做決定，而是陪你把混亂的思緒整理成看得懂的線索。</p></div>
+  <div class="pain-grid">
+    <div class="pain"><div class="ic">💗</div><h3>感情</h3>
+      <p>曖昧沒有進展、冷戰不知道誰先低頭、放不下前任又怕重蹈覆轍。</p>
+      <p class="q">「他到底在想什麼？我該主動嗎？」</p></div>
+    <div class="pain"><div class="ic">💼</div><h3>事業</h3>
+      <p>工作倦怠、想轉職又怕選錯、升遷與薪資卡住看不到方向。</p>
+      <p class="q">「現在是離開的時機，還是再撐一下？」</p></div>
+    <div class="pain"><div class="ic">🌙</div><h3>抉擇</h3>
+      <p>搬家、進修、創業、結婚——每個選項都好，也都讓人睡不著。</p>
+      <p class="q">「如果選錯了，怎麼辦？」</p></div>
+  </div>
+</div></section>
+
+<section class="sec steps-sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">How it works</div>
+    <h2>三步驟，先免費、後解鎖</h2>
+    <p>不像傳統算命要先包紅包才知道值不值得——先體驗，喜歡再買。</p></div>
+  <div class="steps">
+    <div class="step"><span class="tag">免費</span><div class="no">01</div><h3>抽牌＋排命盤</h3>
+      <p>選一個你最在意的方向，抽三張塔羅；輸入出生年月日時，立刻看到八字四柱與五行摘要。免註冊、不用留姓名。</p></div>
+    <div class="step"><span class="tag">免費</span><div class="no">02</div><h3>看章節預覽</h3>
+      <p>完整報告的目錄與範例段落先公開給你看。內容合不合你、值不值得，你自己判斷，不用被話術推著走。</p></div>
+    <div class="step"><span class="tag pay">NT$149 起</span><div class="no">03</div><h3>單次解鎖報告</h3>
+      <p>一次付清、永久保存、隨時回看。沒有月費、沒有自動續訂，也不會有人打電話推銷改運商品。</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="experience" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Free experience</div>
+    <h2>現在就免費體驗</h2>
+    <p>靜下心，想著你心裡的問題。以下體驗完全免費，不需註冊。</p></div>
+  <div class="exp-shell">
+    <div class="exp-tabs" role="tablist">
+      <button class="exp-tab on" id="tabTarot" role="tab">🃏 塔羅抽牌</button>
+      <button class="exp-tab" id="tabBazi" role="tab">🧭 八字命盤</button>
+    </div>
+    <div class="exp-body" id="panelTarot">
+      <p class="exp-desc">選擇想詢問的方向，抽出三張大阿爾克那牌，逐一點開翻牌，看過去、現在與未來的訊息。</p>
+      <div class="chips" id="topicChips">
+        <button class="chip on" data-topic="感情關係">💗 感情關係</button>
+        <button class="chip" data-topic="工作事業">💼 工作事業</button>
+        <button class="chip" data-topic="整體運勢">✦ 整體運勢</button>
+        <button class="chip" data-topic="財務規劃">💰 財務規劃</button>
+        <button class="chip" data-topic="自我成長">🌿 自我成長</button>
+      </div>
+      <div class="spread" id="spread">
+        <div class="slot"><div class="pos">過去</div><div class="card3d" data-i="0" role="button" aria-label="翻開過去牌"><div class="card-inner"></div></div></div>
+        <div class="slot"><div class="pos">現在</div><div class="card3d" data-i="1" role="button" aria-label="翻開現在牌"><div class="card-inner"></div></div></div>
+        <div class="slot"><div class="pos">未來</div><div class="card3d" data-i="2" role="button" aria-label="翻開未來牌"><div class="card-inner"></div></div></div>
+      </div>
+      <div class="exp-actions">
+        <button class="btn btn-gold" id="drawBtn">✦ 洗牌並抽出三張牌</button>
+        <button class="btn btn-ghost" id="flipAllBtn" hidden>一次翻開全部</button>
+      </div>
+      <div class="readings" id="readings" aria-live="polite"></div>
+      <div class="summary-box" id="tarotSummary" hidden>
+        <h3>✦ 本次牌陣小結</h3><p id="tarotSummaryText"></p>
+        <a class="btn btn-gold btn-sm" href="#pricing">想看感情＋事業深度解讀 → NT$149 起</a>
+      </div>
+    </div>
+    <div class="exp-body" id="panelBazi" hidden>
+      <p class="exp-desc">輸入出生年月日時，免費查看四柱命盤與五行摘要；完整格局、喜用神與大運流年在付費報告中。</p>
+      <form id="baziForm" novalidate>
+        <div class="form-grid">
+          <div class="field full"><label for="birthDate">出生日期（國曆）</label>
+            <input type="date" id="birthDate" required min="1920-01-01" max="2030-12-31"></div>
+          <div class="field"><label for="birthHour">出生時辰</label>
+            <select id="birthHour">
+              <option value="0">子時（23–01）</option><option value="1">丑時（01–03）</option>
+              <option value="2">寅時（03–05）</option><option value="3">卯時（05–07）</option>
+              <option value="4" selected>辰時（07–09）</option><option value="5">巳時（09–11）</option>
+              <option value="6">午時（11–13）</option><option value="7">未時（13–15）</option>
+              <option value="8">申時（15–17）</option><option value="9">酉時（17–19）</option>
+              <option value="10">戌時（19–21）</option><option value="11">亥時（21–23）</option>
+              <option value="-1">不確定時辰</option>
+            </select></div>
+          <div class="field"><label for="gender">性別（排大運參考）</label>
+            <select id="gender"><option value="f" selected>女性</option><option value="m">男性</option></select></div>
+        </div>
+        <p class="privacy"><span>🔒</span><span>生辰資料僅在你的裝置上以本機程式運算，<b>不會傳送到任何伺服器</b>，也不會被儲存。重新整理頁面即消失。</span></p>
+        <div class="exp-actions"><button class="btn btn-gold" type="submit">免費查看命盤摘要</button></div>
+      </form>
+      <div id="baziResult" hidden aria-live="polite">
+        <div class="pillars" id="pillars"></div>
+        <p class="bazi-summary" id="baziSummary"></p>
+        <div class="elem-bars" id="elemBars"></div>
+        <div class="summary-box">
+          <h3>🔒 完整報告還包含</h3>
+          <p>十神格局與喜用神、大運流年十年走勢、感情與事業專章、未來 90 天行動清單——單次解鎖，永久保存。</p>
+          <a class="btn btn-gold btn-sm" href="#pricing">看解鎖方案 → NT$149 起</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="report" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Full report</div>
+    <h2>一份報告，塔羅＋八字一次看完</h2>
+    <p>多數命理站一次只賣一個系統、一篇只講一個主題。我們把即時牌陣與命盤打包，用白話寫給你看。</p></div>
+  <div class="report-grid">
+    <div class="report-card"><div class="ic">💗</div><h3>感情專章</h3>
+      <p>從夫妻宮、桃花與牌陣，看你的關係模式——不是「他會不會回來」，而是你如何愛人、如何被愛。</p>
+      <ul><li>你的情感需求與地雷</li><li>目前關係的卡點分析</li><li>溝通開口的時機與方式</li></ul></div>
+    <div class="report-card"><div class="ic">💼</div><h3>事業專章</h3>
+      <p>從官星、財星與五行平衡，看你適合的工作節奏與環境，轉職與進修的思考框架。</p>
+      <ul><li>適合的工作型態與產業傾向</li><li>未來三年事業節奏</li><li>貴人與合作的相處提醒</li></ul></div>
+    <div class="report-card"><div class="ic">🗓️</div><h3>90 天行動清單</h3>
+      <p>報告不該看完就忘。我們把解讀整理成逐月可執行的小行動，陪你把焦慮變成步驟。</p>
+      <ul><li>逐月重點與宜保守事項</li><li>感情／事業各三件小事</li><li>可下載保存、隨時回看</li></ul></div>
+  </div>
+  <div class="locked-sample">
+    <h3>🔒 報告範例段落（解鎖後完整顯示）</h3>
+    <p class="blur-text">你的日主與夫妻宮顯示，在關係中你重視的是被理解而不是被討好；過去這段時間的牌陣也呼應了這一點。未來三個月，適合把話說清楚的時機落在……事業方面，你的命盤在今年下半年出現……需要注意的是……</p>
+    <div class="locked-cta">
+      <a class="btn btn-primary btn-sm" href="#pricing">解鎖我的完整報告</a>
+      <p>範例為示意文字，非任何真實使用者內容。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Why us</div>
+    <h2>為什麼比傳統算命更適合你</h2>
+    <p>以台灣市場常見模式對照（價格為 2027-01-01 查證之公開標價，詳見競品對照文件）。</p></div>
+  <div class="compare-wrap"><table class="compare">
+    <thead><tr><th>比較項目</th><th class="us">星語小屋</th><th>大型命理平台</th><th>AI 命書站</th><th>真人一對一</th></tr></thead>
+    <tbody>
+      <tr><td>入門價格</td><td class="us">NT$149 起</td><td>單篇 NT$380 起</td><td>單本 NT$990 起</td><td>NT$245 起／20 分鐘</td></tr>
+      <tr><td>免費體驗</td><td class="us">抽牌＋命盤摘要，免註冊</td><td>免費排盤</td><td>免費排盤／抽牌</td><td>通常無</td></tr>
+      <tr><td>內容完整度</td><td class="us">塔羅＋八字＋雙專章＋行動清單</td><td>單系統單篇累加購買</td><td>單本命書</td><td>依時長，超時加費</td></tr>
+      <tr><td>計費方式</td><td class="us">單次付清，不續訂</td><td>單篇＋年費會員</td><td>單次付清</td><td>預約計時</td></tr>
+      <tr><td>生辰資料</td><td class="us">本機運算，不傳送</td><td>需註冊上傳</td><td>需上傳生成</td><td>需提供給老師</td></tr>
+      <tr><td>使用時機</td><td class="us">半夜睡不著也能看</td><td>隨時</td><td>等待生成寄送</td><td>需配合預約時間</td></tr>
+    </tbody></table></div>
+  <p class="compare-note">手機可左右滑動表格看完整對照。對照為市場模式概覽，非指特定業者之全部方案；各站價格與內容以其當期公告為準。</p>
+</div></section>
+
+<section class="sec pricing-sec" id="pricing"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Pricing</div>
+    <h2>明碼標價，單次付清</h2>
+    <p>沒有月費、沒有自動續訂、沒有「加購改運」。選一份適合你現在狀態的就好。</p></div>
+  <div class="plans">
+    <div class="plan">
+      <h3>輕量解鎖</h3><p class="for">先解決眼前這一題</p>
+      <div class="price"><small>NT$</small>149</div><p class="once">單次付清 · 永久保存</p>
+      <ul>
+        <li>塔羅三張牌深度解讀</li>
+        <li>針對你選的方向（感情／事業）</li>
+        <li>八字五行與日主重點</li>
+        <li>本月行動建議 3 件事</li>
+        <li class="no">感情＋事業雙專章</li>
+        <li class="no">90 天行動清單</li>
+      </ul>
+      <button class="btn btn-ghost pay-btn" data-plan="輕量解鎖 NT$149">解鎖輕量報告</button>
+    </div>
+    <div class="plan hot"><span class="hot-tag">最多人選</span>
+      <h3>完整報告</h3><p class="for">感情與事業，一次看完</p>
+      <div class="price"><small>NT$</small>349</div><p class="once">單次付清 · 永久保存 · 不續訂</p>
+      <ul>
+        <li>輕量解鎖全部內容</li>
+        <li>感情專章：關係模式與卡點</li>
+        <li>事業專章：節奏與轉職框架</li>
+        <li>大運流年十年走勢</li>
+        <li>未來 90 天行動清單</li>
+        <li>報告下載保存（PDF）</li>
+      </ul>
+      <button class="btn btn-gold pay-btn" data-plan="完整報告 NT$349">解鎖完整報告</button>
+    </div>
+    <div class="plan">
+      <h3>雙人關係盤</h3><p class="for">看你和他的相處模式</p>
+      <div class="price"><small>NT$</small>499</div><p class="once">單次付清 · 永久保存</p>
+      <ul>
+        <li>完整報告全部內容</li>
+        <li>雙人八字合盤分析</li>
+        <li>彼此的地雷與接收方式</li>
+        <li>溝通開口時機建議</li>
+        <li>關係 90 天行動清單</li>
+        <li class="no">不保證復合或結婚結果</li>
+      </ul>
+      <button class="btn btn-ghost pay-btn" data-plan="雙人關係盤 NT$499">解鎖關係盤</button>
+    </div>
+  </div>
+  <p class="pricing-note">※ 目前為預覽示意版，付費按鈕僅供示意，不會進行任何收款。正式上線後價格含稅、付款後立即解鎖。</p>
+</div></section>
+
+<section class="sec" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Trust &amp; safety</div>
+    <h2>我們把界線說在前面</h2>
+    <p>焦慮的時候最怕被騙。所以規則、價格、資料去向，全部公開寫清楚。</p></div>
+  <div class="trust-grid">
+    <div class="trust"><div class="ic">🔒</div><div><h3>生辰資料不外傳</h3>
+      <p>免費體驗的排盤在你的裝置上運算，不傳送到伺服器、不儲存、不需要姓名。重新整理就消失。</p></div></div>
+    <div class="trust"><div class="ic">🏷️</div><div><h3>價格一次講完</h3>
+      <p>NT$149 起單次付清，沒有訂閱、沒有自動續扣、沒有解鎖後再加價的章節。</p></div></div>
+    <div class="trust"><div class="ic">🌿</div><div><h3>不恐嚇、不賣改運</h3>
+      <p>我們不說你有劫數、不賣符咒手鍊、不保證復合或發財。報告是反思工具，決定永遠在你手上。</p></div></div>
+    <div class="trust"><div class="ic">↩️</div><div><h3>退款原則明示</h3>
+      <p>重複扣款、付款成功卻未解鎖、系統錯誤無法閱讀者全額退款。客製數位內容解鎖後不適用七日無條件退費，購買前會再次提醒。</p></div></div>
+  </div>
+  <div class="disclaimer"><b>娛樂聲明：</b>本服務所有內容（塔羅、八字、報告）僅供娛樂與自我反思參考，
+    不構成醫療、心理、法律、投資或人生重大決策建議，亦不保證任何特定結果（如復合、發財、錄取、結婚等）。
+    若你正經歷嚴重情緒困擾，請尋求專業心理協助；重要決定請諮詢相關專業人士，並以自己的判斷為準。</div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">FAQ</div><h2>常見問題</h2></div>
+  <div class="faq-list">
+    <details><summary>免費體驗真的不用付錢、不用註冊嗎？</summary>
+      <p>真的。塔羅抽牌與八字命盤摘要免註冊、免留姓名，直接在本頁使用。只有想看完整報告時，才需要單次付費解鎖。</p></details>
+    <details><summary>我的出生資料會被存起來或外洩嗎？</summary>
+      <p>免費體驗的排盤完全在你的裝置上以本機程式運算，資料不會傳送到任何伺服器，也不會被儲存。正式版付費報告的資料處理方式，會在購買前於隱私說明中完整告知。</p></details>
+    <details><summary>不知道出生時辰怎麼辦？</summary>
+      <p>可以在時辰欄位選「不確定時辰」，先看年、月、日三柱的摘要。完整報告會說明時辰不確定時哪些結論需要保留，不會假裝精確。</p></details>
+    <details><summary>報告能告訴我他會不會回來、我會不會發財嗎？</summary>
+      <p>不能，我們也不會這樣宣稱。報告提供的是關係模式、事業節奏與行動建議的反思角度，不保證復合、發財或任何特定結果。凡是保證結果的算命，都請你提高警覺。</p></details>
+    <details><summary>付費後可以看多久？會自動續訂嗎？</summary>
+      <p>單次付清、永久保存、隨時回看。我們不做訂閱制，不會自動扣款，也不會在你沒同意的情況下收費。</p></details>
+    <details><summary>和真人老師一對一諮詢有什麼不同？</summary>
+      <p>真人諮詢能即時追問，但需預約、按時計費（市場行情約 NT$245 起／20 分鐘）。我們的報告半夜也能看、價格固定、可反覆回看，適合先整理思緒；若需要深度對談，仍建議找信任的真人老師或專業諮商。</p></details>
+    <details><summary>不滿意可以退款嗎？</summary>
+      <p>重複扣款、付款成功卻未成功解鎖、系統錯誤導致無法閱讀者，全額退款。客製化數位內容在解鎖閱讀後不適用七日無條件退費，購買前頁面會再次提醒，請先用免費體驗確認內容合不合你。</p></details>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="final">
+  <div class="eyebrow" style="color:#E3C078">Free to start</div>
+  <h2>先抽三張牌，<br>聽聽自己心裡的聲音</h2>
+  <p>免費、免註冊、一分鐘完成。看完覺得有幫助，再決定要不要解鎖完整報告。</p>
+  <a class="btn btn-gold" href="#experience">✦ 免費抽牌體驗</a>
+</div></div>
+
+<footer><div class="wrap">
+  <div class="f-logo">☾ 星 語 小 屋</div>
+  塔羅牌面圖案為本站以程式繪製之原創圖形，牌義為本站自行撰寫。<br>
+  本服務僅供娛樂與自我反思，不保證任何特定結果，亦不取代醫療、心理、法律、財務等專業意見。<br>
+  生辰資料純本機運算，不傳送、不儲存。｜預覽示意版，尚未開放付款。
+</div></footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-ghost btn-sm" href="#pricing">NT$149 起</a>
+  <a class="btn btn-gold btn-sm" href="#experience">✦ 免費抽牌</a>
+</div>
+
+<div class="modal" id="payModal" hidden role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+  <div class="modal-box">
+    <div class="m-star">✦</div>
+    <h3 id="payModalTitle">付費解鎖（示意）</h3>
+    <p id="payModalText"></p>
+    <button class="btn btn-primary" id="payModalClose">知道了</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* tabs */
+var tabT=document.getElementById('tabTarot'),tabB=document.getElementById('tabBazi');
+var panT=document.getElementById('panelTarot'),panB=document.getElementById('panelBazi');
+function showTab(bazi){
+  tabT.classList.toggle('on',!bazi);tabB.classList.toggle('on',bazi);
+  panT.hidden=bazi;panB.hidden=!bazi;
+}
+tabT.addEventListener('click',function(){showTab(false)});
+tabB.addEventListener('click',function(){showTab(true)});
+
+/* tarot deck: 22 major arcana, original symbols + self-written meanings */
+var DECK=[
+{n:'愚者',en:'The Fool',num:'0',sym:'🌀',c:'#7C5CD6',kw:['新的開始','自由','冒險'],up:'一段尚未定型的旅程正要展開。保持好奇與彈性，先踏出第一步，答案會在路上慢慢浮現。',rev:'衝動或準備不足可能讓計畫偏離軌道。先確認基本條件與風險，再決定要不要跳下去。'},
+{n:'魔術師',en:'The Magician',num:'I',sym:'∞',c:'#B65C7A',kw:['行動力','整合','專注'],up:'你手邊的資源比想像中齊全，關鍵在於專注與主動出手。把想法化成具體步驟，今天就能推進一小步。',rev:'能量分散或溝通落差容易讓事情卡住。先釐清目標、確認資訊是否完整。'},
+{n:'女祭司',en:'The High Priestess',num:'II',sym:'☾',c:'#4A5FA5',kw:['直覺','沉澱','等待'],up:'有些答案還沒到浮出水面的時候。傾聽直覺、蒐集資訊，時機成熟時方向自然清楚。',rev:'忽略內心聲音或資訊不透明，可能造成誤判。先把事實查清楚。'},
+{n:'皇后',en:'The Empress',num:'III',sym:'❀',c:'#5D8A4E',kw:['滋養','豐盛','耐心'],up:'適合用溫和而持續的方式耕耘。照顧好自己與身邊的人，耐心會帶來回報。',rev:'過度付出或停滯不前，容易感到疲憊。先補充自己的能量。'},
+{n:'皇帝',en:'The Emperor',num:'IV',sym:'♜',c:'#8A5A2B',kw:['秩序','責任','穩定'],up:'建立規則與結構能帶來安定。把責任劃分清楚、按計畫推進，穩紮穩打更可靠。',rev:'控制欲或僵化可能引發摩擦。適度放手，彈性調整規則反而更有效。'},
+{n:'教皇',en:'The Hierophant',num:'V',sym:'🗝',c:'#A97C22',kw:['傳承','學習','規範'],up:'向有經驗的人請教，或依循成熟的方法前進，會少走許多冤枉路。',rev:'舊有框架未必適合現在的你。保留值得的傳統，同時允許自己嘗試新做法。'},
+{n:'戀人',en:'The Lovers',num:'VI',sym:'♥',c:'#B65C7A',kw:['選擇','連結','價值觀'],up:'一段關係或一個重要選擇正需要你真誠面對。坦誠溝通能拉近彼此距離。',rev:'價值觀落差或猶豫不決讓關係緊繃。先釐清自己真正在乎的是什麼。'},
+{n:'戰車',en:'The Chariot',num:'VII',sym:'✦',c:'#4A5FA5',kw:['意志','推進','自律'],up:'方向明確時，全力推進會有好進展。保持自律，阻礙多半能一一克服。',rev:'方向不一致或情緒失控容易讓進度失速。先校準目標，再重新出發。'},
+{n:'力量',en:'Strength',num:'VIII',sym:'☀',c:'#D98A2B',kw:['溫柔堅定','耐心','自信'],up:'真正的力量來自溫柔與耐心。以柔克剛、穩定情緒，你能化解眼前的緊張局面。',rev:'自我懷疑正在消耗你。對自己寬容一點，休息與求助都不是軟弱。'},
+{n:'隱者',en:'The Hermit',num:'IX',sym:'🕯',c:'#6B6F8A',kw:['獨處','反思','尋找答案'],up:'適合暫時退一步，獨處反思。答案不在外界的喧鬧裡，而在你誠實面對自己的時刻。',rev:'過度孤立可能讓你鑽牛角尖。適時與信任的人聊聊，視角會開闊許多。'},
+{n:'命運之輪',en:'Wheel of Fortune',num:'X',sym:'◎',c:'#7C5CD6',kw:['轉變','時機','循環'],up:'局勢正在轉動，新的機會可能以意想不到的方式出現。保持彈性，順勢而為。',rev:'暫時的低潮令人沮喪，但循環總會轉動。先穩住自己，避免在情緒中做重大決定。'},
+{n:'正義',en:'Justice',num:'XI',sym:'⚖',c:'#4A7A8A',kw:['公平','因果','理性'],up:'以事實與公平為準繩，事情會得到合理的結果。理性判斷比情緒反應更有利。',rev:'資訊不對等可能影響判斷。先補齊事實、聽取各方說法，再下結論。'},
+{n:'倒吊人',en:'The Hanged Man',num:'XII',sym:'⌛',c:'#5D8A7A',kw:['換位思考','等待','放下'],up:'暫停不是失敗，而是換個角度看事情的機會。放下執著，新的理解往往在停頓中出現。',rev:'無謂的拖延讓你停滯。分辨哪些等待值得、哪些只是逃避，做出取捨。'},
+{n:'死神',en:'Death',num:'XIII',sym:'🦋',c:'#55506E',kw:['結束與新生','蛻變','放手'],up:'某個階段正在結束，為新的開始騰出空間。勇敢告別不再適合的人事物。',rev:'抗拒改變只會延長不適。慢慢鬆手，先從最小的一步開始調整。'},
+{n:'節制',en:'Temperance',num:'XIV',sym:'≈',c:'#4A8A9A',kw:['平衡','調和','循序漸進'],up:'中庸與調和是此刻的關鍵。節奏穩一點，事情會朝和諧的方向發展。',rev:'失衡或過度極端容易引發問題。檢視生活各面向的分配，找回節奏。'},
+{n:'惡魔',en:'The Devil',num:'XV',sym:'⛓',c:'#8A3B4E',kw:['慾望','束縛','覺察'],up:'留意讓你被綁住的習慣與關係。看清束縛的來源，就是鬆綁的第一步。',rev:'你正在逐步掙脫舊有的束縛。保持覺察，別讓一時誘惑把你拉回原點。'},
+{n:'高塔',en:'The Tower',num:'XVI',sym:'⚡',c:'#B04A3A',kw:['突變','真相','重建'],up:'突如其來的變化可能打亂計畫，但也揭露了原本被掩蓋的問題。重建之後會更穩固。',rev:'你可能正在抗拒一場必要的改變。小規模的主動調整，能避免日後更大的震盪。'},
+{n:'星星',en:'The Star',num:'XVII',sym:'★',c:'#4A7AB5',kw:['希望','療癒','靈感'],up:'經歷風雨之後，希望重新亮起。適合療癒身心、許下願望。',rev:'信心低落時，先照顧好基本需求。希望沒有消失，只是需要重新連結。'},
+{n:'月亮',en:'The Moon',num:'XVIII',sym:'☽',c:'#5A5FA5',kw:['潛意識','不安','迷霧'],up:'事情還籠罩在迷霧中，不安容易放大恐懼。先不急著下結論，等資訊明朗再行動。',rev:'迷霧正在散去，真相逐漸清晰。面對曾經逃避的情緒，會讓你更自由。'},
+{n:'太陽',en:'The Sun',num:'XIX',sym:'☼',c:'#D98A2B',kw:['喜悅','活力','清晰'],up:'明朗與活力的一張牌。適合展現自己、享受當下，事情朝清晰正向的方向發展。',rev:'快樂被暫時遮蔽，可能是疲憊或期待落差。調整步調，陽光並沒有離開。'},
+{n:'審判',en:'Judgement',num:'XX',sym:'🔔',c:'#7C5CD6',kw:['覺醒','召喚','重新評估'],up:'內心有個聲音在召喚你做出改變。回顧過去、原諒自己，準備好迎接新的階段。',rev:'自我批判或遲疑讓你遲遲不前。放下過去的包袱，才能聽見下一步的方向。'},
+{n:'世界',en:'The World',num:'XXI',sym:'❀',c:'#5D8A4E',kw:['圓滿','完成','整合'],up:'一個循環即將圓滿完成，你的努力正在整合成果。也為下一個旅程留出空間。',rev:'只差最後一步卻感到卡關。檢視還缺哪一塊拼圖，補上它就能收尾。'}];
+var POS=['過去','現在','未來'];
+var LEAD={'過去':'這張牌映照著一路走來的你：','現在':'此刻的狀態與課題是：','未來':'若維持目前的方向，較可能發展的走向是：'};
+var topic='感情關係',drawn=[],hasDrawn=false;
+var spreadEl=document.getElementById('spread'),drawBtn=document.getElementById('drawBtn'),
+    flipAllBtn=document.getElementById('flipAllBtn'),readingsEl=document.getElementById('readings'),
+    summaryBox=document.getElementById('tarotSummary'),summaryText=document.getElementById('tarotSummaryText');
+function backHTML(h){return '<div class="face back"><div class="star">✦</div><div class="hint">'+h+'</div></div>'}
+function frontHTML(d){var c=d.card;
+  return '<div class="face front'+(d.rev?' rev':'')+'"><div class="num">'+c.num+'</div>'
+  +'<div class="sym" style="color:'+c.c+'">'+c.sym+'</div><div class="cname">'+c.n+'</div>'
+  +'<div class="csub">'+c.en+'</div>'+(d.rev?'<div class="rev-tag">逆位</div>':'')+'</div>'}
+function renderSlots(){document.querySelectorAll('.card3d').forEach(function(el,i){
+  el.classList.remove('flipped','waiting');
+  if(!hasDrawn){el.querySelector('.card-inner').innerHTML=backHTML('等待抽牌')}
+  else{el.querySelector('.card-inner').innerHTML=backHTML('點我翻牌')+frontHTML(drawn[i]);el.classList.add('waiting')}})}
+function drawCards(){var pool=DECK.slice();
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
+  drawn=pool.slice(0,3).map(function(card){return{card:card,rev:Math.random()<0.28,flipped:false}});
+  hasDrawn=true;readingsEl.innerHTML='';summaryBox.hidden=true;renderSlots();
+  drawBtn.textContent='↻ 重新洗牌再抽一次';flipAllBtn.hidden=false;flipAllBtn.disabled=false}
+function flipCard(i){if(!hasDrawn||drawn[i].flipped)return;drawn[i].flipped=true;
+  var el=spreadEl.querySelectorAll('.card3d')[i];el.classList.add('flipped');el.classList.remove('waiting');
+  setTimeout(function(){showReading(i)},380);
+  if(drawn.every(function(d){return d.flipped})){flipAllBtn.disabled=true;setTimeout(showSummary,650)}}
+function showReading(i){var d=drawn[i],c=d.card,pos=POS[i];var div=document.createElement('div');div.className='reading';
+  div.innerHTML='<div class="r-head"><span class="r-pos">'+pos+'</span><span class="r-name">'+c.n+'</span>'
+  +'<span class="r-dir">'+(d.rev?'逆位':'正位')+'</span></div><div class="kw">'
+  +c.kw.map(function(k){return '<span>'+k+'</span>'}).join('')+'</div><p>'+LEAD[pos]+(d.rev?c.rev:c.up)+'</p>';
+  readingsEl.appendChild(div)}
+function showSummary(){var names=drawn.map(function(d){return d.card.n+(d.rev?'(逆)':'')}).join('、');
+  var rc=drawn.filter(function(d){return d.rev}).length;var tone;
+  if(rc===0)tone='三張皆為正位，整體能量流動順暢，適合順著目前的方向穩步前進。';
+  else if(rc===3)tone='三張皆為逆位，提醒你先向內調整、放慢腳步，釐清卡點後再行動也不遲。';
+  else tone='牌陣中有順有逆，代表機會與課題並存；把握順勢的部分，同時留意逆位牌的提醒。';
+  summaryText.textContent='關於「'+topic+'」，本次抽到 '+names+'。'+tone+'牌面提供的是反思的角度，而非命定的答案——最終的選擇，始終在你手上。';
+  summaryBox.hidden=false}
+document.getElementById('topicChips').addEventListener('click',function(e){
+  var b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});
+  b.classList.add('on');topic=b.dataset.topic});
+drawBtn.addEventListener('click',drawCards);
+flipAllBtn.addEventListener('click',function(){[0,1,2].forEach(function(i){setTimeout(function(){flipCard(i)},i*260)})});
+spreadEl.addEventListener('click',function(e){var el=e.target.closest('.card3d');if(!el)return;
+  if(!hasDrawn){drawCards();return}flipCard(Number(el.dataset.i))});
+renderSlots();
+
+/* bazi: local-only simplified chart */
+var STEMS=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+var BRANCHES=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+var STEM_EL=['木','木','火','火','土','土','金','金','水','水'];
+var BRANCH_EL=['水','土','木','木','土','火','火','土','金','金','土','水'];
+var EL_COLOR={'木':'#5D8A4E','火':'#D96C5A','土':'#C9A24B','金':'#B9A8BE','水':'#5A8FD6'};
+var EL_TRAIT={'木':'如春木般重視成長與理想，仁厚而有企圖心','火':'如夏火般熱情明快，表達力強、感染力十足',
+'土':'如大地般踏實穩重，重承諾、給人安全感','金':'如秋金般果斷俐落，重視原則與效率',
+'水':'如流水般靈活聰慧，適應力強、想法多變'};
+var TERM=[[1,6,1],[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]];
+function monthBranch(m,d){var b=0;TERM.forEach(function(t){if(m>t[0]||(m===t[0]&&d>=t[1]))b=t[2]});return b}
+function computeBazi(dateStr,hourIdx){var p=dateStr.split('-').map(Number),y=p[0],m=p[1],d=p[2];
+  var yp=(m<2||(m===2&&d<4))?y-1:y;var yIdx=((yp-4)%60+60)%60;
+  var yStem=yIdx%10,yBranch=yIdx%12;var mBranch=monthBranch(m,d);
+  var mStem=((yStem%5)*2+2+((mBranch-2+12)%12))%10;
+  var diff=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1949,9,1))/86400000);
+  var dIdx=((diff%60)+60)%60,dStem=dIdx%10,dBranch=dIdx%12;
+  var hStem=null,hBranch=null;
+  if(hourIdx>=0){hBranch=hourIdx;hStem=((dStem%5)*2+hourIdx)%10}
+  return{pillars:[{lab:'年柱',stem:yStem,branch:yBranch},{lab:'月柱',stem:mStem,branch:mBranch},
+  {lab:'日柱',stem:dStem,branch:dBranch,day:true},{lab:'時柱',stem:hStem,branch:hBranch}],dayStem:dStem}}
+document.getElementById('baziForm').addEventListener('submit',function(e){e.preventDefault();
+  var dateStr=document.getElementById('birthDate').value;
+  if(!dateStr){alert('請先選擇出生日期');return}
+  var r=computeBazi(dateStr,Number(document.getElementById('birthHour').value));
+  document.getElementById('pillars').innerHTML=r.pillars.map(function(p){
+    if(p.stem===null)return '<div class="pillar"><div class="p-lab">'+p.lab+'</div><div class="p-gz">？？</div><div class="p-el">時辰未定</div></div>';
+    return '<div class="pillar'+(p.day?' day':'')+'"><div class="p-lab">'+p.lab+'</div><div class="p-gz">'
+    +STEMS[p.stem]+BRANCHES[p.branch]+'</div><div class="p-el">'+STEM_EL[p.stem]+' · '+BRANCH_EL[p.branch]+'</div></div>'}).join('');
+  var counts={'木':0,'火':0,'土':0,'金':0,'水':0};
+  r.pillars.forEach(function(p){if(p.stem===null)return;counts[STEM_EL[p.stem]]++;counts[BRANCH_EL[p.branch]]++});
+  var total=Object.values(counts).reduce(function(a,b){return a+b},0);
+  var sorted=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]});
+  var strong=sorted[0],weak=sorted[sorted.length-1],dayEl=STEM_EL[r.dayStem];
+  document.getElementById('baziSummary').innerHTML='你的日主為 <b>'+STEMS[r.dayStem]+dayEl+'</b>，'+EL_TRAIT[dayEl]+'。'
+  +'命盤中 <b>'+strong+'</b> 的能量較為明顯，'
+  +(counts[weak]===0?'而 <b>'+weak+'</b> 未出現，是值得留意的平衡課題；':'<b>'+weak+'</b> 相對較弱，可留意補足；')
+  +'完整格局、喜用神與大運流年，於付費報告中詳細解析。'
+  +'<br><span style="font-size:12px;color:#8B7A92">※ 摘要以節氣約略日期排盤，完整報告將以精確節氣時刻校正。</span>';
+  document.getElementById('elemBars').innerHTML=['木','火','土','金','水'].map(function(el){
+    var pct=total?Math.round(counts[el]/total*100):0;
+    return '<div class="elem-row"><span>'+el+'</span><div class="elem-track"><div class="elem-fill" style="width:'
+    +pct+'%;background:'+EL_COLOR[el]+'"></div></div><span>'+counts[el]+'</span></div>'}).join('');
+  var res=document.getElementById('baziResult');res.hidden=false;
+  res.scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+/* pay demo modal */
+var payModal=document.getElementById('payModal');
+document.querySelectorAll('.pay-btn').forEach(function(btn){btn.addEventListener('click',function(){
+  document.getElementById('payModalText').textContent='你選擇的是「'+btn.dataset.plan+'」。目前為預覽示意版，尚未開放付款，不會收取任何費用。正式上線後，付款完成即可立即查看完整報告。';
+  payModal.hidden=false})});
+document.getElementById('payModalClose').addEventListener('click',function(){payModal.hidden=true});
+payModal.addEventListener('click',function(e){if(e.target===payModal)payModal.hidden=true});
+
+/* demo mode for screenshot verification */
+if(new URLSearchParams(location.search).get('demo')==='1'){
+  document.getElementById('birthDate').value='1995-05-20';
+  drawCards();[0,1,2].forEach(function(i){flipCard(i)});
+  document.title='DEMO-OK';
+}
+</script>
+<section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>購買前，先講清楚</h2><ul><li><b>價格：</b>頁面標示為方案價格，正式收款前會再明示總價、期間與包含功能，不會偷偷加價。</li><li><b>退費與取消：</b>目前為預覽、尚未收款、不會自動扣款；正式推出時，退費與取消方式會寫在付款頁，確認後再付。</li><li><b>個資：</b>只蒐集提供服務需要的資料，不販售名單；正式推出時提供刪除與匯出方式。</li><li><b>效果：</b>不保證業績、排名、及格或特定結果；先用免費版確認適合再付費。</li><li><b>客服與合約：</b>客服信箱 muuuselab@gmail.com；正式推出時提供服務期間與發票資訊；不綁長約的方案會在價格區標明。</li></ul></section><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>服務條款・隱私政策・退費政策（範本）</h2><p><b>服務條款：</b>本服務依頁面標示之方案與期間提供；使用者應提供正確資料並自行確認送出內容；不保證業績、排名、及格或特定結果；違反法令或濫用服務得暫停使用。</p><p><b>隱私政策：</b>僅蒐集提供服務必要之資料，不販售個人資料；使用者得請求查詢、更正、匯出與刪除；正式推出時公告保存期間，聯絡窗口 muuuselab@gmail.com。</p><p><b>退費政策：</b>正式收款前於付款頁明示退費條件、申請方式與處理天數；未開始使用之方案得申請退費，已使用期間依比例或方案約定處理。</p><p>※ 以上為範本，上線收款前須經律師審閱並依實際營運主體、付款方式與服務內容定稿。</p></section><footer data-muuse-lab-footer style="max-width:880px;margin:0 auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7;font-size:15px"><p>Muuse Lab ｜ <a href="../">產品目錄</a> ｜ 客服信箱：<a href="mailto:muuuselab@gmail.com">muuuselab@gmail.com</a></p></footer></body>
+</html>
