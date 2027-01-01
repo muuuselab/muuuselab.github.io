@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日題練 DailyQ｜高普考・護理師國考刷題，一價全包 NT$299/月</title>
+<meta name="description" content="免費刷題、逐題解析、錯題本與弱點分析。刷題＋詳解＋分析一價全包 NT$299/月，不分拆收費、不賣虛擬幣。">
+<style>
+:root{--navy:#0b1f3a;--navy2:#122c52;--teal:#0f766e;--teal2:#14b8a6;--amber:#f59e0b;--bg:#f6f8fb;--card:#fff;--ink:#14202e;--muted:#5b6b7c;--line:#e2e8f0;--green:#15803d;--greenbg:#e7f6ec;--red:#b42318;--redbg:#fdecea;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.logo{font-weight:900;font-size:20px;letter-spacing:.02em}.logo b{color:var(--teal)}.logo span{color:var(--amber)}
+.nav{display:none;gap:26px;font-size:15px;color:var(--muted);font-weight:600}.nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:800;font-family:inherit;background:var(--amber);color:#231600;box-shadow:0 8px 20px rgba(245,158,11,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.teal{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.3)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
+.btn.sm{padding:9px 18px;font-size:14.5px}
+.hero{background:radial-gradient(900px 500px at 85% -10%,#1d4e6b 0,transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#0d3b4c);color:#fff;padding:52px 0 64px;overflow:hidden}
+.heroGrid{display:grid;gap:38px;align-items:center}
+.pill{display:inline-block;background:rgba(20,184,166,.18);border:1px solid rgba(20,184,166,.5);color:#7ef0dd;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.22;margin:16px 0 14px;font-weight:900}
+h1 .hl{color:var(--amber)}h1 .hl2{color:#2dd4bf}
+.sub{font-size:clamp(16px,2.4vw,19px);color:#c7d5e8;max-width:34em;margin:0 0 26px}
+.ctaRow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ctaNote{font-size:13.5px;color:#9db4cf;margin-top:12px}
+.stats{display:flex;gap:0;margin-top:36px;border-top:1px solid rgba(255,255,255,.16);padding-top:20px;flex-wrap:wrap}
+.stat{flex:1 1 30%;min-width:100px}.stat b{display:block;font-size:24px;color:#fff}.stat span{font-size:13px;color:#9db4cf}
+.phone{background:#fff;color:var(--ink);border-radius:28px;padding:20px 18px 18px;box-shadow:0 30px 60px rgba(0,0,0,.4);max-width:460px;width:100%;margin:0 auto}
+.phoneHead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:8px}
+.phoneHead .subj{color:var(--teal);font-weight:800;font-size:14px}
+.bar{height:8px;background:#e0efec;border-radius:99px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:99px;transition:width .35s}
+.qtext{font-size:17px;font-weight:800;line-height:1.6;margin:0 0 12px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;font-size:15px;font-family:inherit;cursor:pointer;color:var(--ink);line-height:1.55}
+.opt:hover{border-color:var(--teal2)}.opt .L{flex:0 0 auto;width:25px;height:25px;border-radius:50%;background:#e0efec;color:var(--teal);font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center}
+.opt.correct{border-color:var(--green);background:var(--greenbg)}.opt.correct .L{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--redbg)}.opt.wrong .L{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.explain{display:none;margin-top:12px;border-radius:14px;padding:12px 13px;font-size:14px}
+.explain.show{display:block}.explain.ok{background:var(--greenbg);border:1px solid #bfe6cc}.explain.no{background:var(--redbg);border:1px solid #f5c6c0}
+.explain b{display:block;margin-bottom:3px}.explain.ok b{color:var(--green)}.explain.no b{color:var(--red)}
+.nextBtn{width:100%;margin-top:12px}.hidden{display:none!important}
+.scoreBig{font-size:48px;font-weight:900;color:var(--teal);text-align:center;line-height:1.1}
+.scoreSub{text-align:center;color:var(--muted);font-size:14px;margin:4px 0 14px}
+.weakRow{margin-bottom:11px}.weakTop{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.weakBar{height:10px;background:#edf1f0;border-radius:99px;overflow:hidden}.weakBar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.weakBar i.low{background:#d97706}.weakBar i.bad{background:var(--red)}
+section{padding:64px 0}.secTag{color:var(--teal);font-weight:900;letter-spacing:.14em;font-size:13px;text-align:center}
+h2{font-size:clamp(26px,4.4vw,38px);text-align:center;margin:8px 0 10px;font-weight:900;line-height:1.3}
+.secSub{text-align:center;color:var(--muted);max-width:42em;margin:0 auto 40px;font-size:16px}
+.grid{display:grid;gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
+.feat .ic{width:48px;height:48px;border-radius:14px;background:#e0efec;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:14px}
+.feat h3{margin:0 0 6px;font-size:18px}.feat p{margin:0;color:var(--muted);font-size:15px}
+.feat .tag{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--teal);background:#e0efec;border-radius:99px;padding:2px 10px}
+.feat .tag.amber{color:#92400e;background:#fef3c7}
+.cats{display:grid;gap:16px}
+.cat{border-radius:var(--r);padding:28px 24px;color:#fff;position:relative;overflow:hidden}
+.cat.a{background:linear-gradient(140deg,#0f766e,#134e4a)}.cat.b{background:linear-gradient(140deg,#1d4e89,#0b1f3a)}
+.cat h3{margin:0 0 6px;font-size:22px}.cat p{margin:0 0 14px;color:rgba(255,255,255,.85);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 12px;font-size:13px}
+.steps{display:grid;gap:16px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:var(--muted);font-size:15px}
+.compare{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.compare table{width:100%;border-collapse:collapse;font-size:15px}
+.compare th,.compare td{padding:15px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.compare th{background:#f1f5f9}.compare td.us{background:#ecfdf5;font-weight:700}
+.compare .x{color:var(--red)}.compare .o{color:var(--green);font-weight:800}
+.pricing{display:grid;gap:18px;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--teal);box-shadow:0 20px 44px rgba(15,118,110,.18);position:relative}
+.hotBadge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--amber);color:#231600;font-weight:900;font-size:13px;border-radius:99px;padding:4px 16px;white-space:nowrap}
+.plan h3{margin:0;font-size:17px;color:var(--muted)}
+.price{font-size:42px;font-weight:900;margin:8px 0 2px}.price small{font-size:15px;color:var(--muted);font-weight:700}
+.plan .per{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.plan ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font-size:15px}
+.plan li::before{content:"✓ ";color:var(--teal);font-weight:900}
+.plan li.off{color:#a8b6c4}.plan li.off::before{content:"— ";color:#cbd5e1}
+.plan .btn{margin-top:auto;width:100%}
+.trust{display:grid;gap:16px}
+.trustItem{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.trustItem .ic{font-size:24px;flex:0 0 auto}.trustItem h3{margin:0 0 4px;font-size:16px}.trustItem p{margin:0;color:var(--muted);font-size:14.5px}
+.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+summary{cursor:pointer;font-weight:800;font-size:16px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--teal);font-size:20px}details[open] summary::after{content:"–"}
+details p{margin:10px 0 2px;color:var(--muted);font-size:15px}
+.final{background:linear-gradient(150deg,var(--navy),#0d3b4c);color:#fff;text-align:center;border-radius:26px;padding:52px 24px}
+.final h2{color:#fff}.final p{color:#c7d5e8;margin:0 auto 26px;max-width:36em}
+footer{padding:36px 0 110px;color:var(--muted);font-size:13.5px;text-align:center;line-height:1.8}
+.stickyCta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center}
+.stickyCta .p{font-weight:900;font-size:17px;line-height:1.2}.stickyCta .p small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.stickyCta .btn{flex:1}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}.cats,.steps,.trust{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(3,1fr)}.nav{display:flex}}
+@media(min-width:1000px){.heroGrid{grid-template-columns:1.08fr .92fr}.grid{grid-template-columns:repeat(3,1fr)}.pricing{grid-template-columns:repeat(3,1fr)}.trust{grid-template-columns:repeat(4,1fr)}.stickyCta{display:none}footer{padding-bottom:40px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <a class="logo" href="#">每日<b>題練</b><span>.</span></a>
+  <nav class="nav"><a href="#features">功能</a><a href="#exams">考試別</a><a href="#compare">為什麼選我們</a><a href="#pricing">價格</a><a href="#faq">常見問題</a></nav>
+  <a class="btn sm" href="#try">免費試刷</a>
+</div></header>
+
+<div class="hero"><div class="wrap heroGrid">
+  <div>
+    <span class="pill">高普考・護理師國考刷題</span>
+    <h1>刷題、詳解、弱點分析<br><span class="hl">一價全包</span>，<span class="hl2">不分拆收費</span></h1>
+    <p class="sub">別再為「無限刷題」買一張卡、為「看詳解」再買一張卡。每日題練每月 NT$299 全部解鎖：歷屆試題、逐題解析、錯題本、弱點追蹤，手機打開就能練。</p>
+    <div class="ctaRow">
+      <a class="btn" href="#try">免費刷 10 題 →</a>
+      <a class="btn ghost" href="#pricing">看方案價格</a>
+    </div>
+    <p class="ctaNote">免下載・免綁卡試用・隨時取消</p>
+    <div class="stats">
+      <div class="stat"><b>NT$299</b><span>每月一價全包</span></div>
+      <div class="stat"><b>逐題解析</b><span>答完立刻看懂</span></div>
+      <div class="stat"><b>0 虛擬幣</b><span>不賣幣、不計次</span></div>
+    </div>
+  </div>
+  <div class="phone" id="try">
+    <div id="quizBox">
+      <div class="phoneHead"><span class="subj" id="subjLabel">行政學</span><span id="progLabel">第 1 / 10 題</span></div>
+      <div class="bar"><i id="progBar"></i></div>
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div class="explain" id="explainBox"><b id="explainTag"></b><span id="explainText"></span></div>
+      <button class="btn teal nextBtn hidden" id="nextBtn" type="button">下一題</button>
+    </div>
+    <div id="resultBox" class="hidden">
+      <div class="scoreBig" id="scoreBig">0 分</div>
+      <p class="scoreSub" id="scoreSub"></p>
+      <div id="weakList"></div>
+      <button class="btn teal nextBtn" id="retryBtn" type="button">重練錯題</button>
+      <button class="btn ghost nextBtn" id="restartBtn" type="button">再練一次</button>
+    </div>
+  </div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <p class="secTag">FEATURES</p><h2>不是題庫而已，是你的弱點教練</h2>
+  <p class="secSub">刷得多不如刷得準。每一次作答都轉成看得懂的進度與下一步。</p>
+  <div class="grid">
+    <div class="feat"><div class="ic">⚡</div><h3>逐題即時解析</h3><p>選完立刻知道對錯與為什麼，不必整卷寫完才對答案，零碎時間也能練。</p><span class="tag">免費版就有</span></div>
+    <div class="feat"><div class="ic">🎯</div><h3>弱點科目分析</h3><p>依科目統計正確率，哪一科拖後腿一目了然，複習先補最弱的。</p><span class="tag">訂閱解鎖</span></div>
+    <div class="feat"><div class="ic">📕</div><h3>錯題本自動收藏</h3><p>答錯自動收錄，間隔複習提醒你回來重練，錯過的不再錯第二次。</p><span class="tag">訂閱解鎖</span></div>
+    <div class="feat"><div class="ic">📅</div><h3>每日任務・循序進度</h3><p>設定考試日期，系統排好每天題量，照著練就好，不用自己排行程。</p><span class="tag amber">規劃中</span></div>
+    <div class="feat"><div class="ic">⏱️</div><h3>整卷模擬考</h3><p>依正式考試題數與時間計時作答，考前熟悉節奏與配速。</p><span class="tag amber">規劃中</span></div>
+    <div class="feat"><div class="ic">📱</div><h3>手機優先・免下載</h3><p>通勤、午休、睡前，開網頁就刷；進度跨裝置同步。</p><span class="tag">免費版就有</span></div>
+  </div>
+</div></section>
+
+<section id="exams" style="padding-top:0"><div class="wrap">
+  <p class="secTag">EXAMS</p><h2>先專注兩個客群，做到最好</h2>
+  <p class="secSub">不貪多。先把高普考與護理師的題庫、解析與弱點分析做深。</p>
+  <div class="cats">
+    <div class="cat a"><h3>高普考</h3><p>共同科目與熱門類科專業科目，依年度與科目自由組卷。</p>
+      <div class="chips"><span class="chip">國文</span><span class="chip">法學緒論</span><span class="chip">行政學</span><span class="chip">行政法</span><span class="chip">政治學</span><span class="chip">經濟學</span></div></div>
+    <div class="cat b"><h3>護理師國考</h3><p>五科歷屆試題逐題解析，情境題拆解選項陷阱。</p>
+      <div class="chips"><span class="chip">基礎醫學</span><span class="chip">基本護理學</span><span class="chip">內外科護理</span><span class="chip">產兒科護理</span><span class="chip">精神社區護理</span></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="secTag">HOW IT WORKS</p><h2>三步驟，開始有效率地刷</h2>
+  <p class="secSub"></p>
+  <div class="steps">
+    <div class="step"><h3>免費刷題</h3><p>不用註冊先刷 10 題，逐題解析馬上看，適不適合自己說了算。</p></div>
+    <div class="step"><h3>看弱點報告</h3><p>作答後產生科目正確率與錯題清單，知道時間該花在哪。</p></div>
+    <div class="step"><h3>訂閱全解鎖</h3><p>NT$299/月解鎖完整題庫、錯題本與弱點追蹤，考完隨時取消。</p></div>
+  </div>
+</div></section>
+
+<section id="compare" style="padding-top:0"><div class="wrap">
+  <p class="secTag">WHY DAILYQ</p><h2>跟常見分拆收費比一比</h2>
+  <p class="secSub">市面常見做法：刷題一張卡、詳解另一張卡、進階功能再耗虛擬幣。我們只收一次。</p>
+  <div class="compare"><table>
+    <tr><th style="width:34%">項目</th><th>常見分拆收費平台</th><th>每日題練</th></tr>
+    <tr><td>無限刷題＋看詳解</td><td><span class="x">✕</span> 分開賣，合計約 NT$400/月起</td><td class="us"><span class="o">✓</span> NT$299/月一價全包</td></tr>
+    <tr><td>免費版逐題解析</td><td><span class="x">✕</span> 詳解需付費解鎖</td><td class="us"><span class="o">✓</span> 免費刷題就附解析</td></tr>
+    <tr><td>虛擬幣／計次額度</td><td><span class="x">✕</span> 進階功能另耗幣</td><td class="us"><span class="o">✓</span> 訂閱內全含，不賣幣</td></tr>
+    <tr><td>弱點分析與錯題本</td><td>部分需更高方案</td><td class="us"><span class="o">✓</span> 訂閱即含</td></tr>
+    <tr><td>取消訂閱</td><td>依各平台規定</td><td class="us"><span class="o">✓</span> 隨時取消，不綁約</td></tr>
+  </table></div>
+  <p style="color:var(--muted);font-size:13px;text-align:center;margin-top:12px">比較依據 2027-01-01 公開定價查證，詳見競品對照文件；各平台價格以其官網為準。</p>
+</div></section>
+
+<section id="pricing" style="padding-top:0"><div class="wrap">
+  <p class="secTag">PRICING</p><h2>簡單定價，沒有陷阱</h2>
+  <p class="secSub">先免費刷，覺得有用再訂閱。所有付費方案功能相同，差別只在期間。</p>
+  <div class="pricing">
+    <div class="plan"><h3>免費版</h3><div class="price">NT$0</div><p class="per">不用綁卡</p>
+      <ul><li>每日免費刷題</li><li>逐題即時解析</li><li>弱點科目統計（當次）</li><li class="off">完整歷屆題庫</li><li class="off">錯題本與間隔複習</li><li class="off">整卷模擬考</li></ul>
+      <a class="btn ghost" href="#try">免費開始刷</a></div>
+    <div class="plan hot"><span class="hotBadge">最受歡迎・一價全包</span><h3>月訂閱</h3><div class="price">NT$299<small> / 月</small></div><p class="per">約 NT$10/天・隨時取消</p>
+      <ul><li>完整歷屆題庫無限刷</li><li>全部逐題解析</li><li>錯題本＋間隔複習</li><li>弱點分析與進度追蹤</li><li>整卷模擬考</li><li>不賣虛擬幣、無計次額度</li></ul>
+      <button class="btn unlockBtn" type="button">訂閱解鎖全部</button></div>
+    <div class="plan"><h3>季訂閱（90 天）</h3><div class="price">NT$799<small> / 季</small></div><p class="per">約 NT$266/月・考前衝刺最划算</p>
+      <ul><li>月訂閱全部功能</li><li>一次付清，不自動續訂</li><li>適合考前 3 個月衝刺</li><li>錯題本完整保留</li></ul>
+      <button class="btn teal unlockBtn" type="button">選擇季訂閱</button></div>
+  </div>
+  <p id="unlockNote" style="text-align:center;color:var(--teal);font-weight:700;min-height:1.6em;margin-top:18px"></p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="secTag">TRUST</p><h2>題目哪裡來？講清楚</h2>
+  <p class="secSub"></p>
+  <div class="trust">
+    <div class="trustItem"><div class="ic">🏛️</div><div><h3>歷屆試題公開來源</h3><p>題目取自考選部公開之歷屆試題與標準答案，標示年度與科目。</p></div></div>
+    <div class="trustItem"><div class="ic">✍️</div><div><h3>解析自行撰寫</h3><p>逐題解析由本站整理撰寫，不複製其他平台的詳解與筆記。</p></div></div>
+    <div class="trustItem"><div class="ic">🔒</div><div><h3>不綁約・隨時取消</h3><p>月訂閱隨時取消，取消後可用至當期結束，不再扣款。</p></div></div>
+    <div class="trustItem"><div class="ic">🙋</div><div><h3>發現錯誤可回報</h3><p>每題附回報入口，經查證有誤即修正並標示更新日期。</p></div></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <p class="secTag">FAQ</p><h2>常見問題</h2><p class="secSub"></p>
+  <div class="faq">
+    <details><summary>免費版可以刷多少題？</summary><p>免費版每日提供免費刷題額度並附逐題解析，先體驗再決定要不要訂閱。本頁上方 10 題範例免註冊即可刷。</p></details>
+    <details><summary>NT$299 包含哪些功能？還要另外買詳解嗎？</summary><p>不用。刷題、全部解析、錯題本、弱點分析與模擬考都在 NT$299/月內，不分拆收費、不賣虛擬幣。</p></details>
+    <details><summary>題目是歷屆試題嗎？解析可靠嗎？</summary><p>正式題庫為考選部公開歷屆試題，解析由本站自行整理；本頁體驗題為自製範例題，非歷屆試題。解析僅供學習參考，發現錯誤歡迎回報修正。</p></details>
+    <details><summary>可以隨時取消嗎？</summary><p>可以。月訂閱隨時取消，取消後仍可使用至當期結束；季訂閱一次付清、不自動續訂。</p></details>
+    <details><summary>需要下載 App 嗎？</summary><p>不用。手機、平板、電腦開網頁就能刷，進度跨裝置同步（同步功能規劃中）。</p></details>
+    <details><summary>護理師和高普考可以一起訂嗎？</summary><p>訂閱期間兩個考試別題庫都可使用，適合同時準備或還在選擇方向的考生。</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="final">
+  <h2>今天先免費刷 10 題</h2>
+  <p>看看解析寫得好不好、弱點報告準不準，再決定要不要花 NT$299。</p>
+  <a class="btn" href="#try">開始免費試刷 →</a>
+</div></div></section>
+
+<footer><div class="wrap">
+  每日題練 DailyQ（預覽版，未正式上線・不收款）<br>
+  本頁 10 題為自製範例題，非歷屆試題；正式題庫來源為考選部公開試題，解析由本站自行整理，僅供學習參考。<br>
+  本站非考選部官方產品，與各補習班無關。
+</div></footer>
+
+<div class="stickyCta">
+  <div class="p">NT$299<small>每月一價全包</small></div>
+  <a class="btn" href="#try">免費試刷</a>
+</div>
+
+<script>
+var QUESTIONS=[
+{subject:"行政學",q:"下列何者最符合「行政」一詞在公共行政學中的基本意涵？",options:["政府機關為實現公共目標所進行的管理活動","企業為追求利潤所進行的生產活動","個人為休閒娛樂所安排的日常活動","法院為審理案件所進行的裁判活動"],answer:0,explain:"公共行政關注政府機關如何運用人力、經費與制度達成公共目標；企業營利、個人休閒與司法裁判都不是行政學所指的行政。"},
+{subject:"行政學",q:"機關首長將部分決策權交由下級主管在一定範圍內自行處理，此種管理作法稱為？",options:["集權","授權","分工","協調"],answer:1,explain:"授權是上級將權力與責任一併交給下級在授權範圍內行使；集權是權力集中於上層。"},
+{subject:"行政學",q:"下列何者屬於我國中央政府的行政機關？",options:["立法院","司法院","行政院","監察院"],answer:2,explain:"行政院為最高行政機關；立法院為立法機關、司法院為司法機關、監察院為監察機關。"},
+{subject:"行政學",q:"公務人員執行職務時應依法行政，下列敘述何者正確？",options:["只要結果對民眾有利，程序可以省略","上級口頭指示可以取代法律規定","行政行為應有法律依據並遵守法定程序","法規未規定時可任意限制人民權利"],answer:2,explain:"依法行政要求行政行為須有法律依據、遵守法定程序；限制人民權利更須有明確法律授權。"},
+{subject:"法學緒論",q:"下列何者是憲法在我國法規範體系中的地位？",options:["與法律效力相同","效力低於行政命令","為最高位階的根本大法","僅供參考、無拘束力"],answer:2,explain:"憲法是國家根本大法，位階最高；法律、命令與憲法牴觸者無效。"},
+{subject:"法學緒論",q:"民法上「行為能力」主要是指下列何種能力？",options:["能獨立為有效法律行為的能力","能擔任公職的能力","能繳納稅捐的能力","能提起刑事告訴的能力"],answer:0,explain:"行為能力是能以自己的意思表示，獨立發生法律效果的能力。"},
+{subject:"法學緒論",q:"下列何者屬於刑法所稱的「故意」？",options:["應注意而未注意","明知並有意使其發生","因不可抗力而發生","完全不知情而誤觸"],answer:1,explain:"故意是明知構成犯罪的事實並有意使其發生；「應注意而未注意」屬於過失。"},
+{subject:"國文",q:"「亡羊補牢」一詞的寓意為何？",options:["損失已經造成，補救也沒有用","出了問題後及時補救，仍可避免更大損失","做事要未雨綢繆、防患未然","比喻人多力量大"],answer:1,explain:"亡羊補牢指及時補救仍能防止再次損失；未雨綢繆才是事前預防。"},
+{subject:"國文",q:"下列詞語中，何者用字完全正確？",options:["再接再厲","一愁莫展","迫不急待","金榜提名"],answer:0,explain:"「再接再厲」正確；其餘應為「一籌莫展」「迫不及待」「金榜題名」。"},
+{subject:"國文",q:"「落花有意，流水無情」常用來比喻什麼？",options:["雙方情投意合","一方有情、另一方無意","時光飛逝難以挽回","自然景色優美動人"],answer:1,explain:"比喻一方有意親近，另一方卻無意回應。"}];
+var state={queue:[],index:0,answered:false,results:[]};
+function $(id){return document.getElementById(id)}
+function startQuiz(q){state.queue=q.slice();state.index=0;state.results=[];$("resultBox").classList.add("hidden");$("quizBox").classList.remove("hidden");render()}
+function render(){state.answered=false;var it=state.queue[state.index];
+$("subjLabel").textContent=it.subject;$("progLabel").textContent="第 "+(state.index+1)+" / "+state.queue.length+" 題";
+$("progBar").style.width=(state.index/state.queue.length*100)+"%";$("qText").textContent=it.q;
+$("explainBox").className="explain";$("nextBtn").classList.add("hidden");
+var box=$("opts");box.innerHTML="";var L=["A","B","C","D"];
+it.options.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.className="opt";
+b.innerHTML='<span class="L">'+L[i]+'</span><span></span>';b.lastChild.textContent=t;
+b.addEventListener("click",function(){answer(i,b)});box.appendChild(b)});}
+function answer(c,btn){if(state.answered)return;state.answered=true;var it=state.queue[state.index];
+var ok=(c===it.answer);state.results.push({q:it,correct:ok});
+var opts=$("opts").children;for(var i=0;i<opts.length;i++){opts[i].disabled=true;if(i===it.answer)opts[i].classList.add("correct")}
+if(!ok)btn.classList.add("wrong");
+var box=$("explainBox");box.className="explain show "+(ok?"ok":"no");
+$("explainTag").textContent=ok?"答對了！":"答錯了，正確答案是 "+["A","B","C","D"][it.answer];
+$("explainText").textContent=it.explain;
+$("progBar").style.width=((state.index+1)/state.queue.length*100)+"%";
+var n=$("nextBtn");n.textContent=(state.index===state.queue.length-1)?"看成績與弱點":"下一題";n.classList.remove("hidden");}
+$("nextBtn").addEventListener("click",function(){if(state.index<state.queue.length-1){state.index++;render()}else showResult()});
+function showResult(){$("quizBox").classList.add("hidden");$("resultBox").classList.remove("hidden");
+var total=state.results.length,right=state.results.filter(function(r){return r.correct}).length;
+var score=total?Math.round(right/total*100):0;$("scoreBig").textContent=score+" 分";
+$("scoreSub").textContent="答對 "+right+" / "+total+" 題"+(score>=80?"，狀態不錯！":score>=60?"，把錯題練一次更穩。":"，先補最弱的科目。");
+var by={};state.results.forEach(function(r){var s=r.q.subject;if(!by[s])by[s]={right:0,total:0};by[s].total++;if(r.correct)by[s].right++});
+var list=$("weakList");list.innerHTML="";
+Object.keys(by).forEach(function(s){var d=by[s],pct=Math.round(d.right/d.total*100);
+var cls=pct>=80?"":pct>=50?"low":"bad";var row=document.createElement("div");row.className="weakRow";
+row.innerHTML='<div class="weakTop"><span></span><span>'+d.right+'/'+d.total+' 題 · '+pct+'%</span></div><div class="weakBar"><i class="'+cls+'" style="width:'+pct+'%"></i></div>';
+row.querySelector(".weakTop span").textContent=s;list.appendChild(row)});
+var wrong=state.results.filter(function(r){return !r.correct}).map(function(r){return r.q});
+var rb=$("retryBtn");rb.disabled=!wrong.length;rb.textContent=wrong.length?("重練錯題（"+wrong.length+" 題）"):"全部答對，沒有錯題";
+rb.onclick=function(){if(wrong.length)startQuiz(wrong)};}
+$("restartBtn").addEventListener("click",function(){startQuiz(QUESTIONS)});
+document.querySelectorAll(".unlockBtn").forEach(function(b){b.addEventListener("click",function(){
+$("unlockNote").textContent="預覽版示意：正式上線後在此開通訂閱，目前不收款。";})});
+startQuiz(QUESTIONS);
+</script>
+<section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>購買前，先講清楚</h2><ul><li><b>價格：</b>頁面標示為方案價格，正式收款前會再明示總價、期間與包含功能，不會偷偷加價。</li><li><b>退費與取消：</b>目前為預覽、尚未收款、不會自動扣款；正式推出時，退費與取消方式會寫在付款頁，確認後再付。</li><li><b>個資：</b>只蒐集提供服務需要的資料，不販售名單；正式推出時提供刪除與匯出方式。</li><li><b>效果：</b>不保證業績、排名、及格或特定結果；先用免費版確認適合再付費。</li><li><b>客服與合約：</b>客服信箱 muuuselab@gmail.com；正式推出時提供服務期間與發票資訊；不綁長約的方案會在價格區標明。</li></ul></section><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>服務條款・隱私政策・退費政策（範本）</h2><p><b>服務條款：</b>本服務依頁面標示之方案與期間提供；使用者應提供正確資料並自行確認送出內容；不保證業績、排名、及格或特定結果；違反法令或濫用服務得暫停使用。</p><p><b>隱私政策：</b>僅蒐集提供服務必要之資料，不販售個人資料；使用者得請求查詢、更正、匯出與刪除；正式推出時公告保存期間，聯絡窗口 muuuselab@gmail.com。</p><p><b>退費政策：</b>正式收款前於付款頁明示退費條件、申請方式與處理天數；未開始使用之方案得申請退費，已使用期間依比例或方案約定處理。</p><p>※ 以上為範本，上線收款前須經律師審閱並依實際營運主體、付款方式與服務內容定稿。</p></section><footer data-muuse-lab-footer style="max-width:880px;margin:0 auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7;font-size:15px"><p>Muuse Lab ｜ <a href="../">產品目錄</a> ｜ 客服信箱：<a href="mailto:muuuselab@gmail.com">muuuselab@gmail.com</a></p></footer></body>
+</html>
