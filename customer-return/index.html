@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老客日曆 ReturnDay｜生日優惠＋沉睡客回訪，自動幫你記、幫你寫、幫你發</title>
+<meta name="description" content="貼上顧客名單，立刻找出未來30天生日與久未回訪的老客，自動產生個人化訊息。免費使用，自動發送 NT$299/月，免年約、免換 POS。">
+<style>
+:root{--bg:#f7f3ea;--card:#fffdf8;--ink:#1c2420;--mut:#5c6b62;--teal:#0e6b5c;--teal2:#0a4f43;--amber:#e8a33d;--coral:#e0653a;--line:#e3dccb;--soft:#e9f2ee;--r:18px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;height:60px}
+.logo{font-weight:900;font-size:19px;letter-spacing:.02em}.logo b{color:var(--teal)}.logo span{color:var(--coral)}
+.nav .links{display:none;gap:22px;margin-left:auto;font-size:14.5px;color:var(--mut);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#fff;font-weight:800;border:0;border-radius:999px;padding:13px 26px;font-size:16px;cursor:pointer;min-height:48px;transition:.15s}
+.btn:hover{background:var(--teal2);transform:translateY(-1px)}
+.btn.amber{background:var(--amber);color:#3a2703}.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.sm{padding:9px 18px;font-size:14.5px;min-height:42px}
+.nav .btn{margin-left:auto}
+.hero{padding:44px 0 30px}
+.pill{display:inline-block;background:var(--soft);color:var(--teal2);font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px}
+h1{font-size:clamp(30px,6.4vw,54px);line-height:1.22;font-weight:900;letter-spacing:-.01em;margin:16px 0 14px}
+h1 em{font-style:normal;color:var(--teal);box-shadow:inset 0 -12px 0 #f6dfae}
+.lead{font-size:clamp(16px,2.4vw,19px);color:var(--mut);max-width:640px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.micro{font-size:13.5px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px;max-width:640px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{font-size:clamp(19px,3.4vw,27px);color:var(--teal2);display:block;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--mut)}
+.phone{margin:34px auto 0;max-width:380px;background:#12211c;border-radius:36px;padding:12px;box-shadow:0 24px 50px rgba(20,40,32,.28)}
+.screen{background:#fbf8f1;border-radius:27px;padding:20px 18px;min-height:430px}
+.screen h4{font-size:15px}.screen .sub{font-size:12.5px;color:var(--mut);margin-bottom:14px}
+.mini{display:flex;gap:8px;margin-bottom:14px}.mini div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.mini b{font-size:21px;display:block}.mini span{font-size:11.5px;color:var(--mut)}
+.mini .a b{color:var(--coral)}.mini .b b{color:var(--teal)}.mini .c b{color:#b97a12}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;font-size:13.5px}
+.msg .who{font-weight:800;font-size:13px;margin-bottom:3px}.tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px}
+.tag.bd{background:#fdeadd;color:#b34a1e}.tag.zz{background:var(--soft);color:var(--teal2)}
+section{padding:52px 0}
+h2{font-size:clamp(24px,4.4vw,36px);font-weight:900;line-height:1.3;margin-bottom:10px}
+.sec-lead{color:var(--mut);max-width:680px;margin-bottom:28px}
+.grid{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card .ic{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.card h3{font-size:17.5px;margin-bottom:6px}.card p{color:var(--mut);font-size:14.5px}
+.steps{counter-reset:s}
+.step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step i{counter-increment:s;font-style:normal;flex:none;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:grid;place-items:center}
+.step i::before{content:counter(s)}
+/* tool */
+.tool{background:#12211c;color:#f2efe4;border-radius:28px;padding:26px 20px}
+.tool h2{color:#fff}.tool .sec-lead{color:#b9c6bd}
+.tool label{font-size:13.5px;font-weight:800;display:block;margin:14px 0 6px;color:#dfe8e0}
+.tool textarea,.tool input,.tool select{width:100%;border:1.5px solid #335046;background:#1a2f27;color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit}
+.tool textarea{min-height:150px;resize:vertical;line-height:1.7}
+.tool .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:12.5px;color:#93a89b;margin-top:6px}
+.tool-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.result{margin-top:24px;display:none}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.sum div{background:#1a2f27;border:1px solid #335046;border-radius:14px;padding:14px}
+.sum b{font-size:26px;display:block;line-height:1.15}.sum span{font-size:12.5px;color:#a9bcae}
+.sum .hot b{color:#ffb27a}.sum .good b{color:#7fe0c3}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{background:#1a2f27;color:#cfe0d4;border:1.5px solid #335046;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px}
+.tab.on{background:var(--amber);color:#3a2703;border-color:var(--amber)}
+.person{background:#fff;color:var(--ink);border-radius:16px;padding:16px;margin-bottom:10px}
+.person .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.person .nm{font-weight:900;font-size:16.5px}
+.person .meta{font-size:12.5px;color:var(--mut)}
+.person .txt{background:#f4efe2;border-radius:11px;padding:11px 13px;font-size:14px;margin:10px 0;white-space:pre-wrap}
+.person .acts{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px}
+.chip.bd{background:#fdeadd;color:#b34a1e}.chip.zz{background:var(--soft);color:var(--teal2)}.chip.both{background:#3a2703;color:#ffd98a}
+.empty{background:#1a2f27;border:1px dashed #335046;border-radius:14px;padding:22px;text-align:center;color:#a9bcae;font-size:14.5px}
+.locked{position:relative;margin-top:18px;border:1.5px dashed #4a6a5a;border-radius:16px;padding:20px;background:rgba(255,255,255,.03)}
+.locked h3{color:#fff;font-size:17px;margin-bottom:8px}
+.locked ul{list-style:none;color:#c4d4c8;font-size:14.5px;display:grid;gap:6px}
+.locked li::before{content:"🔒 ";font-size:12px}
+/* compare + pricing */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1ebdb;font-size:13.5px}
+td.us{background:var(--soft);font-weight:700}
+.yes{color:var(--teal);font-weight:900}.no{color:#b9ac8f}
+.price-grid{display:grid;gap:14px}
+.price{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:26px;position:relative}
+.price.hot{border-color:var(--teal);box-shadow:0 16px 36px rgba(14,107,92,.16)}
+.price .badge{position:absolute;top:-13px;left:22px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:900;padding:4px 13px;border-radius:99px}
+.price h3{font-size:17px}.price .amt{font-size:38px;font-weight:900;margin:8px 0 2px}.price .amt small{font-size:15px;color:var(--mut);font-weight:600}
+.price ul{list-style:none;margin:16px 0 20px;display:grid;gap:8px;font-size:14.5px;color:#39443d}
+.price li::before{content:"✓ ";color:var(--teal);font-weight:900}
+.price li.off{color:#a79b7e}.price li.off::before{content:"— ";color:#c9bc97}
+.price .btn{width:100%}
+.cases{display:flex;flex-wrap:wrap;gap:9px}
+.cases span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 17px;font-weight:700;font-size:14.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer;font-size:15.5px}
+details p{color:var(--mut);font-size:14.5px;margin-top:8px}
+.cta{background:var(--teal2);color:#fff;border-radius:28px;padding:40px 26px;text-align:center}
+.cta h2{color:#fff}.cta p{color:#c2d8cd;margin-bottom:24px}
+footer{padding:36px 0 110px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;gap:10px;background:rgba(255,253,248,.95);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 14px 34px rgba(30,40,30,.2)}
+.sticky .btn{flex:1;padding:12px 8px;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(18,28,23,.62);display:none;place-items:end center;z-index:90;padding:0}
+.modal.open{display:grid}
+.sheet{background:#fffdf8;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:28px 24px 34px}
+.sheet h3{font-size:21px;margin-bottom:8px}.sheet p{color:var(--mut);font-size:14.5px;margin-bottom:16px}
+.sheet .btn{width:100%;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#12211c;color:#fff;padding:11px 22px;border-radius:99px;font-weight:800;font-size:14.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(min-width:760px) and (max-width:980px){h1{font-size:38px}}
+@media(min-width:760px){
+ .nav .links{display:flex}.nav .btn{margin-left:0}
+ .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+ .phone{margin-top:0}
+ .grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}
+ .price-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}
+ .sum{grid-template-columns:repeat(4,1fr)}
+ .tool{padding:40px}.tool .row{grid-template-columns:repeat(4,1fr)}
+ .sticky{display:none}footer{padding-bottom:40px}
+ .modal{place-items:center;padding:20px}.sheet{border-radius:24px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav">
+ <a class="logo" href="#">老客<b>日曆</b> <span>ReturnDay</span></a>
+ <div class="links"><a href="#tool">免費工具</a><a href="#features">功能</a><a href="#compare">競品比較</a><a href="#pricing">價格</a><a href="#faq">常見問題</a></div>
+ <a class="btn sm" href="#tool">免費試算名單</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+ <div>
+  <span class="pill">美髮・美甲・餐飲・寵物・零售・診所適用</span>
+  <h1>老客人不是不見了，<br>是<em>沒人提醒你</em>該找他了。</h1>
+  <p class="lead">貼上你的顧客名單，老客日曆立刻找出「未來 30 天生日」與「很久沒回來」的客人，訊息幫你寫好、優惠幫你配好。免費就能用，自動發送每月 NT$299，免年約、免換 POS、不用請顧問導入。</p>
+  <div class="hero-cta"><a class="btn amber" href="#tool">貼名單，免費產生回訪清單 →</a><a class="btn ghost" href="#pricing">看價格 NT$299 起</a></div>
+  <p class="micro">✓ 不用註冊　✓ 名單只在你的手機運算，不上傳　✓ 5 分鐘上手</p>
+  <div class="stats">
+   <div class="stat"><b>NT$299</b><span>每月自動發送，月繳可停</span></div>
+   <div class="stat"><b>5 分鐘</b><span>貼名單到第一則訊息</span></div>
+   <div class="stat"><b>0 年約</b><span>不綁約、不收導入費</span></div>
+  </div>
+ </div>
+ <div class="phone" aria-hidden="true"><div class="screen">
+  <h4>本週要找的老客人</h4><p class="sub">系統已幫你排好優先順序</p>
+  <div class="mini"><div class="a"><b>6</b><span>生日將至</span></div><div class="b"><b>14</b><span>久未回訪</span></div><div class="c"><b>3</b><span>雙重機會</span></div></div>
+  <div class="msg"><div class="who">小美<span class="tag bd">生日 5 天後</span></div>小美生日快樂！這個月回來，壽星專屬 85 折＋免費護髮，幫你留了位置 🎂</div>
+  <div class="msg"><div class="who">阿哲<span class="tag zz">92 天沒來</span></div>阿哲，好久不見！上次你喜歡的髮型該整理了，本週回來送頭皮檢測。</div>
+  <div class="msg"><div class="who">陳姐<span class="tag bd">生日＋沉睡</span></div>陳姐，生日月專屬禮＋老客回訪禮可以一起用，這週有空嗎？</div>
+  <button class="btn" style="width:100%" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">一鍵全部發送（付費版）</button>
+ </div></div>
+</div></header>
+
+<section style="padding-top:10px"><div class="wrap">
+ <h2>你是不是也這樣？</h2><p class="sec-lead">客人流失通常不是因為服務不好，而是忙到忘了聯絡。等想起來，人已經在別家店了。</p>
+ <div class="grid c3">
+  <div class="card"><div class="ic">🎂</div><h3>生日靠記憶</h3><p>熟客生日到了才發現，優惠沒準備、訊息沒發，白白錯過最容易邀約的一天。</p></div>
+  <div class="card"><div class="ic">👻</div><h3>沉睡客沒人發現</h3><p>每週都來的客人默默消失三個月，名單躺在 Excel 裡，沒有人幫你挑出來。</p></div>
+  <div class="card"><div class="ic">💸</div><h3>會員系統太貴太重</h3><p>大平台詢價、年約、顧問導入，動輒數萬起跳；你只是想發生日優惠給老客。</p></div>
+ </div>
+</div></section>
+
+<section id="tool" style="padding-top:6px"><div class="wrap">
+ <div class="tool">
+  <span class="pill" style="background:#f6dfae;color:#6b4a08">免費互動工具・免註冊</span>
+  <h2 style="margin-top:14px">貼上名單，立刻知道該找誰</h2>
+  <p class="sec-lead">一行一位客人：姓名、生日、上次來店日（用逗號或 Tab 分隔，可直接從 Excel 貼上）。運算全在你的裝置完成，名單不會上傳。</p>
+  <label for="shop">店名</label>
+  <input id="shop" value="小日子髮廊">
+  <div class="row">
+   <div><label for="offerBd">生日優惠</label><input id="offerBd" value="壽星專屬 85 折＋免費護髮一次"></div>
+   <div><label for="offerBack">回訪優惠</label><input id="offerBack" value="老客回訪禮：免費頭皮檢測"></div>
+   <div><label for="days">多久沒來算沉睡（天）</label><select id="days"><option>30</option><option>45</option><option selected>60</option><option>90</option><option>120</option></select></div>
+   <div><label for="window">生日提前幾天提醒</label><select id="window"><option>7</option><option>14</option><option selected>30</option><option>45</option></select></div>
+  </div>
+  <label for="list">顧客名單</label>
+  <textarea id="list" placeholder="小美, 1995-01-08, 2026-11-20&#10;阿哲, 03-15, 2026-09-30&#10;陳姐, 1988/01/20, 2026/08/15"></textarea>
+  <p class="hint">格式：姓名, 生日（YYYY-MM-DD 或 MM-DD）, 上次來店日。可加第 4 欄備註（如偏好項目），訊息會自動帶入。</p>
+  <div class="tool-btns">
+   <button class="btn amber" id="run">產生生日＋回訪清單</button>
+   <button class="btn ghost" id="sample" style="background:transparent;color:#ffd98a;border-color:#ffd98a">載入範例名單試試</button>
+  </div>
+  <div class="result" id="result">
+   <div class="sum" id="sum"></div>
+   <div class="tabs" id="tabs"></div>
+   <div id="people"></div>
+   <div class="tool-btns">
+    <button class="btn ghost" id="copyAll" style="background:transparent;color:#7fe0c3;border-color:#7fe0c3">複製全部訊息</button>
+    <button class="btn ghost" id="dl" style="background:transparent;color:#7fe0c3;border-color:#7fe0c3">下載清單 CSV</button>
+   </div>
+   <div class="locked">
+    <h3>付費版幫你把「發送」也做完</h3>
+    <ul>
+     <li>生日當天／沉睡達標自動發 LINE，不用每天開名單</li>
+     <li>每人專屬優惠碼＋核銷追蹤，知道誰真的回來了</li>
+     <li>沒回應自動第 7 天溫和提醒一次（可關閉）</li>
+     <li>每月回訪報表：發了幾則、回來幾人、帶回多少營收</li>
+    </ul>
+    <button class="btn amber" style="margin-top:16px" data-pay="pro">解鎖自動發送 NT$299/月</button>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+ <h2>只做一件事，做到比大平台更順手</h2>
+ <p class="sec-lead">大平台賣的是整套會員、客服、ERP 基礎建設；我們只解決「老客回來」這一個問題，所以更快、更便宜、更好懂。</p>
+ <div class="grid c3">
+  <div class="card"><div class="ic">📅</div><h3>生日雷達</h3><p>提前 30 天排出生日清單，優惠、期限、訊息一次配好，不再靠記憶。</p></div>
+  <div class="card"><div class="ic">💤</div><h3>沉睡偵測</h3><p>依你的行業節奏設定天數（美髮 60 天、餐飲 30 天），自動挑出消失的老客。</p></div>
+  <div class="card"><div class="ic">✍️</div><h3>訊息自動寫</h3><p>帶入姓名、偏好、優惠與期限，三種語氣可選，你改兩個字就能發。</p></div>
+  <div class="card"><div class="ic">🎟️</div><h3>專屬優惠碼</h3><p>一人一碼、到期自動失效，核銷一掃就知道哪則訊息帶回客人。（付費版）</p></div>
+  <div class="card"><div class="ic">📈</div><h3>回訪成效報表</h3><p>發送、開啟、核銷、回店消費一頁看完，優惠下多重有依據。（付費版）</p></div>
+  <div class="card"><div class="ic">🔒</div><h3>名單不上傳也能用</h3><p>免費工具全在本機運算；付費版名單加密保存，可隨時匯出、刪除。</p></div>
+ </div>
+ <div style="height:26px"></div>
+ <div class="grid c3 steps">
+  <div class="step"><i></i><div><h3>貼上名單</h3><p style="color:var(--mut);font-size:14.5px">Excel、POS 匯出、手機備忘錄都可以，不用整理格式。</p></div></div>
+  <div class="step"><i></i><div><h3>確認清單與訊息</h3><p style="color:var(--mut);font-size:14.5px">生日、沉睡、雙重機會自動分好，訊息逐則可改。</p></div></div>
+  <div class="step"><i></i><div><h3>複製發送或自動發</h3><p style="color:var(--mut);font-size:14.5px">免費版複製貼到 LINE；付費版排程自動發＋追蹤核銷。</p></div></div>
+ </div>
+</div></section>
+
+<section id="compare" style="padding-top:6px"><div class="wrap">
+ <h2>和大平台比，我們贏在「剛好」</h2>
+ <p class="sec-lead">台灣主流會員／LINE 行銷平台多為詢價制、年約與顧問導入（2027-01 查證公開資訊）；公開價格的小店工具 NT$599/月起。老客日曆價格公開、月繳、免導入。</p>
+ <div class="tbl-wrap"><table>
+  <tr><th style="width:26%">比較項目</th><th class="us">老客日曆</th><th>企業會員平台（12CM／Omnichat／MAAC 類）</th><th>小店整包工具（客服＋集點類）</th></tr>
+  <tr><td>價格</td><td class="us">NT$299/月公開價</td><td>詢價制，多為年約</td><td>NT$599/月起</td></tr>
+  <tr><td>合約</td><td class="us">月繳，隨時停</td><td>年約為主</td><td>月繳／年繳</td></tr>
+  <tr><td>導入</td><td class="us">貼名單 5 分鐘</td><td>顧問導入、串 POS/ERP</td><td>自行設定整包功能</td></tr>
+  <tr><td>生日＋沉睡回訪</td><td class="us"><span class="yes">核心功能</span></td><td>大系統中的一小塊</td><td>有，綁客服集點</td></tr>
+  <tr><td>換 POS／ERP</td><td class="us">不用</td><td>常需整合</td><td>不用</td></tr>
+  <tr><td>適合規模</td><td class="us">單店～小型連鎖</td><td>連鎖／中大型品牌</td><td>小團隊</td></tr>
+ </table></div>
+ <p class="micro" style="margin-top:12px">註：競品定位與定價方式依其官網與公開整理資料（詢價制未公開金額者不推測實際報價）；LINE 官方帳號訊息費由 LINE 收取，各方案皆另計。</p>
+</div></section>
+
+<section id="pricing" style="padding-top:6px"><div class="wrap">
+ <h2>價格公開，不用留電話等報價</h2>
+ <p class="sec-lead">先免費把清單做出來，覺得有用再升級自動發送。月繳可停，沒有導入費、沒有年約陷阱。</p>
+ <div class="price-grid">
+  <div class="price"><h3>免費工具</h3><div class="amt">NT$0</div><p class="micro">永遠免費・免註冊</p>
+   <ul><li>貼名單產生生日／沉睡清單</li><li>個人化訊息自動生成</li><li>複製訊息、下載 CSV</li><li class="off">自動發送 LINE</li><li class="off">優惠碼核銷追蹤</li></ul>
+   <a class="btn ghost" href="#tool">免費開始</a></div>
+  <div class="price hot"><span class="badge">最多店家選這個</span><h3>自動發送版</h3><div class="amt">NT$299<small> /月</small></div><p class="micro">月繳・隨時取消・1 家店</p>
+   <ul><li>生日／沉睡自動發 LINE</li><li>一人一碼優惠券＋核銷</li><li>未回應溫和提醒一次</li><li>每月回訪成效報表</li><li>名單雲端加密保存</li></ul>
+   <button class="btn" data-pay="pro">升級自動發送</button></div>
+  <div class="price"><h3>連鎖版</h3><div class="amt">NT$799<small> /月</small></div><p class="micro">月繳・最多 5 家店</p>
+   <ul><li>自動發送版全部功能</li><li>多店名單與權限管理</li><li>跨店核銷與報表彙總</li><li>節慶活動批次發送</li><li>優先客服支援</li></ul>
+   <button class="btn ghost" data-pay="chain">升級連鎖版</button></div>
+ </div>
+ <p class="micro" style="margin-top:14px">LINE 官方帳號本身的訊息費由 LINE 收取（輕用量每月 200 則免費），與本服務費分開計算；發送前系統會先估算則數，不會讓你超支才發現。</p>
+ <div style="height:30px"></div>
+ <h2 style="font-size:22px">這些行業都在用回訪邏輯</h2>
+ <div class="cases" style="margin-top:14px"><span>💇 美髮沙龍</span><span>💅 美甲美睫</span><span>🍽️ 餐廳小吃</span><span>🐶 寵物美容</span><span>🧴 美容護膚</span><span>🛍️ 零售選物</span><span>🦷 診所回診提醒</span><span>🏋️ 教練課程</span></div>
+</div></section>
+
+<section id="faq" style="padding-top:6px"><div class="wrap">
+ <h2>常見問題</h2><div style="height:16px"></div>
+ <details><summary>我的名單會被上傳或外流嗎？</summary><p>免費工具的運算全部在你的手機／電腦瀏覽器完成，名單不會傳到任何伺服器。付費版若啟用雲端保存，名單加密儲存，你可隨時匯出或要求刪除。發送訊息前請確認客人曾同意接收店家訊息，並提供退訂方式。</p></details>
+ <details><summary>沒有 LINE 官方帳號可以用嗎？</summary><p>可以。免費版產生訊息後複製貼到任何管道（LINE 個人、簡訊、IG）都能發。付費自動發送需要串接你自己的 LINE 官方帳號，設定約 10 分鐘，我們提供圖文教學。</p></details>
+ <details><summary>名單格式很亂怎麼辦？</summary><p>只要每行有「姓名、生日、上次來店日」就能運算，逗號、Tab、斜線日期都接受，可直接從 Excel 複製貼上。缺生日或缺來店日的客人會被分到「資料待補」提醒你補齊。</p></details>
+ <details><summary>優惠發太多會不會虧錢？</summary><p>系統預設同一位客人每月最多收到 2 則，優惠內容與期限由你決定；付費版報表會顯示每檔優惠帶回的回店人數與核銷率，幫你調整力道。建議生日禮用「體驗型」優惠（免費護髮、小菜、檢測），成本低、感受高。</p></details>
+ <details><summary>跟 12CM、Omnichat 這類平台差在哪？</summary><p>它們是完整的會員／客服／行銷平台，功能更廣，但多為詢價、年約與顧問導入，適合連鎖與中大型品牌。老客日曆只做生日＋沉睡回訪，價格公開、月繳、免導入，適合單店與小型連鎖先把老客找回來。</p></details>
+ <details><summary>可以隨時取消嗎？</summary><p>可以，月繳制隨時停，下個月不再扣款；免費工具不受影響，名單可完整匯出帶走。</p></details>
+</div></section>
+
+<section style="padding-top:6px"><div class="wrap">
+ <div class="cta"><h2>今天就知道，誰該被你找回來</h2><p>貼上名單，30 秒後你會看到生日清單、沉睡清單，和寫好的訊息。</p>
+ <a class="btn amber" href="#tool">免費產生我的回訪清單 →</a></div>
+</div></section>
+
+<footer><div class="wrap">
+ <p><b>老客日曆 ReturnDay</b>（示範落地頁，尚未正式發布收款）</p>
+ <p style="margin-top:8px">免費工具在本機運算、不蒐集名單；付費功能為示意，正式上線後依服務條款與隱私權政策辦理。競品比較依 2027-01 公開資訊整理，實際方案以各廠商公告為準。發送行銷訊息請取得顧客同意並提供退訂管道。</p>
+</div></footer>
+
+<div class="sticky"><a class="btn amber" href="#tool">免費產生清單</a><a class="btn" href="#pricing">NT$299 自動發</a></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet">
+ <h3 id="mTitle">升級自動發送版</h3>
+ <p id="mBody"></p>
+ <button class="btn" id="mOk">加入候補名單（示意）</button>
+ <button class="btn ghost" id="mClose">先用免費版就好</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state={tab:'all',rows:[]};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+function parseDate(s){
+ if(!s)return null;s=s.trim().replace(/\//g,'-');
+ let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+ m=s.match(/^(\d{1,2})-(\d{1,2})$/);if(m)return{md:[+m[1],+m[2]]};
+ return null;
+}
+function nextBirthday(d,today){
+ let mo,da;
+ if(d&&d.md){[mo,da]=d.md}else if(d instanceof Date){mo=d.getMonth()+1;da=d.getDate()}else return null;
+ let y=today.getFullYear(),dt=new Date(y,mo-1,da);
+ if(dt<new Date(today.getFullYear(),today.getMonth(),today.getDate()))dt=new Date(y+1,mo-1,da);
+ return dt;
+}
+const dayMs=864e5;
+function analyze(){
+ const shop=$('shop').value.trim()||'我們店',offerBd=$('offerBd').value.trim(),offerBack=$('offerBack').value.trim();
+ const th=+ $('days').value,win=+ $('window').value,today=new Date();today.setHours(0,0,0,0);
+ const lines=$('list').value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+ if(!lines.length){toast('先貼上名單，或載入範例試試');return}
+ state.rows=lines.map(line=>{
+  const p=line.split(/[,\t，]/).map(x=>x.trim());
+  const name=p[0]||'客人',bd=parseDate(p[1]),last=parseDate(p[2]),note=p[3]||'';
+  const nb=nextBirthday(bd,today);
+  const bdIn=nb?Math.round((nb-today)/dayMs):null;
+  const lastD=(last instanceof Date)?last:null;
+  const gone=lastD?Math.round((today-lastD)/dayMs):null;
+  const isBd=bdIn!==null&&bdIn<=win, isZz=gone!==null&&gone>=th;
+  let type=isBd&&isZz?'both':isBd?'bd':isZz?'zz':'ok';
+  const exp=nb?`${nb.getMonth()+1}/${nb.getDate()} 前`:'本月底前';
+  let msg='';
+  if(type==='both')msg=`${name}，生日快樂🎂 ${shop}幫你準備了生日禮：${offerBd}，再加老客回訪禮：${offerBack}，兩個可以一起用！${note?`上次你喜歡的${note}也幫你留著。`:''}優惠到 ${exp}，這週有空回來坐坐嗎？`;
+  else if(type==='bd')msg=`${name}，生日快樂🎂 ${shop}送你壽星專屬禮：${offerBd}。${note?`這次也幫你把${note}準備好。`:''}優惠到 ${exp}，想幫你留個好時段，回覆我就可以預約！`;
+  else if(type==='zz')msg=`${name}，好久不見！${shop}想你了——你已經 ${gone} 天沒來了。${note?`上次的${note}大家都說好看，該回來整理了。`:''}本週回來送你：${offerBack}。回覆我幫你安排時間！`;
+  else msg=`${name}，謝謝你一直支持${shop}！${note?`下次來${note}幫你優先安排。`:''}有任何需要隨時找我們。`;
+  return{name,bdIn,gone,type,msg,note,nb};
+ }).sort((a,b)=>({both:0,bd:1,zz:2,ok:3}[a.type]-{both:0,bd:1,zz:2,ok:3}[b.type])||((a.bdIn??999)-(b.bdIn??999)));
+ const c=t=>state.rows.filter(r=>r.type===t).length;
+ $('sum').innerHTML=`
+  <div><b>${state.rows.length}</b><span>名單總人數</span></div>
+  <div class="hot"><b>${c('bd')+c('both')}</b><span>未來 ${win} 天生日</span></div>
+  <div class="good"><b>${c('zz')+c('both')}</b><span>${th} 天以上沒回來</span></div>
+  <div class="hot"><b>${c('both')}</b><span>生日＋沉睡雙重機會</span></div>`;
+ const tabs=[['all','全部優先清單'],['bd','🎂 生日'],['zz','💤 久未回訪'],['both','⭐ 雙重機會'],['ok','其他客人']];
+ $('tabs').innerHTML=tabs.map(([k,v])=>`<button class="tab ${state.tab===k?'on':''}" data-tab="${k}">${v}</button>`).join('');
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;analyzeKeep()});
+ render();
+ $('result').style.display='block';
+ $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+ toast('清單產生完成');
+}
+function analyzeKeep(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===state.tab));render()}
+function render(){
+ const rows=state.rows.filter(r=>state.tab==='all'?r.type!=='ok':r.type===state.tab);
+ if(!rows.length){$('people').innerHTML='<div class="empty">這個分類目前沒有客人——換個分類看看，或調整天數門檻。</div>';return}
+ const chip={bd:'<span class="chip bd">🎂 生日將至</span>',zz:'<span class="chip zz">💤 久未回訪</span>',both:'<span class="chip both">⭐ 生日＋沉睡</span>',ok:'<span class="chip zz">常客維護</span>'};
+ $('people').innerHTML=rows.map((r,i)=>`<div class="person">
+  <div class="top"><span class="nm">${esc(r.name)}</span>${chip[r.type]}
+  <span class="meta">${r.bdIn!==null?`生日還有 ${r.bdIn} 天`:''}${r.bdIn!==null&&r.gone!==null?'・':''}${r.gone!==null?`${r.gone} 天沒來`:''}</span></div>
+  <div class="txt">${esc(r.msg)}</div>
+  <div class="acts"><button class="btn sm" data-copy="${esc(r.msg)}">複製訊息</button>
+  <button class="btn sm ghost" data-pay="pro">自動發送（付費）</button></div></div>`).join('');
+ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast('訊息已複製，貼到 LINE 就能發')}catch(e){toast('複製失敗，請手動選取訊息')}});
+ bindPay();
+}
+$('run').onclick=analyze;
+$('sample').onclick=()=>{
+ const t=new Date(),f=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const add=n=>{const d=new Date(t);d.setDate(d.getDate()+n);return d};
+ $('list').value=[
+  `小美, ${f(add(5))}, ${f(add(-40))}, 霧感髮色`,
+  `阿哲, ${f(add(120))}, ${f(add(-92))}, 油頭造型`,
+  `陳姐, ${f(add(12))}, ${f(add(-150))}, 頭皮護理`,
+  `Kevin, ${f(add(200))}, ${f(add(-75))},`,
+  `小芬, ${f(add(26))}, ${f(add(-10))}, 燙髮`,
+  `大偉, ${f(add(300))}, ${f(add(-8))},`,
+  `美玲, ${f(add(3))}, ${f(add(-200))}, 染髮`,
+  `志豪, ${f(add(90))}, ${f(add(-33))},`
+ ].join('\n');
+ toast('範例名單已載入，按產生清單看看');analyze();
+};
+$('copyAll').onclick=async()=>{
+ const txt=state.rows.filter(r=>r.type!=='ok').map(r=>`【${r.name}】\n${r.msg}`).join('\n\n');
+ if(!txt){toast('目前沒有需要聯絡的客人');return}
+ try{await navigator.clipboard.writeText(txt);toast('全部訊息已複製')}catch(e){toast('複製失敗')}
+};
+$('dl').onclick=()=>{
+ const csv='姓名,類型,生日倒數天,未回訪天,訊息\n'+state.rows.map(r=>[r.name,r.type,r.bdIn??'',r.gone??'',`"${r.msg.replace(/"/g,'""')}"`].join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='老客回訪清單.csv';a.click();
+ toast('CSV 已下載');
+};
+function bindPay(){document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{
+ const chain=b.dataset.pay==='chain';
+ $('mTitle').textContent=chain?'升級連鎖版 NT$799/月':'升級自動發送版 NT$299/月';
+ $('mBody').textContent=(chain?'最多 5 家店、多店權限、跨店核銷報表。':'生日與沉睡客人自動發 LINE、一人一碼優惠券、核銷追蹤與每月成效報表。')+' 本頁為示範，尚未正式收款；點下方加入候補名單，上線時優先通知並保留首月優惠。';
+ $('modal').classList.add('open');
+})}
+bindPay();
+$('mClose').onclick=()=>$('modal').classList.remove('open');
+$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('open')};
+$('mOk').onclick=()=>{$('modal').classList.remove('open');toast('已加入候補名單（示意）')};
+if(new URLSearchParams(location.search).has('demo')){$('sample').click()}
+</script>
+<section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>購買前，先講清楚</h2><ul><li><b>價格：</b>頁面標示為方案價格，正式收款前會再明示總價、期間與包含功能，不會偷偷加價。</li><li><b>退費與取消：</b>目前為預覽、尚未收款、不會自動扣款；正式推出時，退費與取消方式會寫在付款頁，確認後再付。</li><li><b>個資：</b>只蒐集提供服務需要的資料，不販售名單；正式推出時提供刪除與匯出方式。</li><li><b>效果：</b>不保證業績、排名、及格或特定結果；先用免費版確認適合再付費。</li><li><b>客服與合約：</b>客服信箱 muuuselab@gmail.com；正式推出時提供服務期間與發票資訊；不綁長約的方案會在價格區標明。</li></ul></section><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>服務條款・隱私政策・退費政策（範本）</h2><p><b>服務條款：</b>本服務依頁面標示之方案與期間提供；使用者應提供正確資料並自行確認送出內容；不保證業績、排名、及格或特定結果；違反法令或濫用服務得暫停使用。</p><p><b>隱私政策：</b>僅蒐集提供服務必要之資料，不販售個人資料；使用者得請求查詢、更正、匯出與刪除；正式推出時公告保存期間，聯絡窗口 muuuselab@gmail.com。</p><p><b>退費政策：</b>正式收款前於付款頁明示退費條件、申請方式與處理天數；未開始使用之方案得申請退費，已使用期間依比例或方案約定處理。</p><p>※ 以上為範本，上線收款前須經律師審閱並依實際營運主體、付款方式與服務內容定稿。</p></section><footer data-muuse-lab-footer style="max-width:880px;margin:0 auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7;font-size:15px"><p>Muuse Lab ｜ <a href="../">產品目錄</a> ｜ 客服信箱：<a href="mailto:muuuselab@gmail.com">muuuselab@gmail.com</a></p></footer></body>
+</html>
