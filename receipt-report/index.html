@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月月清｜拍下收據，月底自動變月報</title>
+<meta name="description" content="小店、工作室、接案者專用：收據照片批次整理、自動分類、產生月報表與會計師整理包。免費先整理第一個月，Pro 每月 NT$149 起。">
+<style>
+:root{--bg:#eef2f1;--card:#fff;--ink:#17201e;--mut:#5c6b67;--line:#d8e0dd;--teal:#0f766e;--teal-d:#0b5a54;--teal-l:#e0efec;--blue:#2f5d8a;--amber:#a16207;--amber-l:#fff4e0;--red:#b42318;--r:20px;--sh:0 10px 30px rgba(15,60,55,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:76px}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}input,select{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(238,242,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;letter-spacing:.02em}
+.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#14b8a6);color:#fff;display:grid;place-items:center;font-style:normal;font-size:17px;box-shadow:var(--sh)}
+.nav nav{display:none;margin-left:auto;gap:22px;font-size:15px;color:var(--mut);font-weight:600}
+.nav .cta{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:16px;min-height:48px;transition:.15s}
+.btn-p{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.28)}
+.btn-p:hover{background:var(--teal-d);transform:translateY(-1px)}
+.btn-o{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+.btn-s{padding:9px 16px;min-height:42px;font-size:15px}
+.hero{padding:44px 0 30px;background:radial-gradient(700px 380px at 85% -60px,#cfe8e2,transparent),radial-gradient(520px 300px at -80px 120px,#fdeecb,transparent)}
+.badge{display:inline-flex;gap:7px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--teal-d)}
+.badge b{color:var(--amber)}
+h1{font-size:clamp(32px,7.4vw,56px);line-height:1.22;font-weight:900;letter-spacing:.01em;margin:18px 0 14px}
+h1 .hl{color:var(--teal);position:relative;white-space:nowrap}
+h1 .hl:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:#fde68a;z-index:-1;border-radius:4px}
+.sub{font-size:clamp(16px,2.6vw,19px);color:var(--mut);max-width:640px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.hero-note{font-size:14px;color:var(--mut)}
+.hero-note b{color:var(--teal-d)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px}
+.stat b{display:block;font-size:clamp(22px,5vw,32px);color:var(--teal-d);line-height:1.2}
+.stat span{font-size:13.5px;color:var(--mut)}
+section{padding:52px 0 8px}
+.kicker{color:var(--teal);font-weight:900;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+h2{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.3;margin:8px 0 10px}
+.lead{color:var(--mut);max-width:680px;font-size:16.5px}
+.grid{display:grid;gap:14px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card .ic{width:46px;height:46px;border-radius:14px;background:var(--teal-l);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.steps{counter-reset:s}
+.step{position:relative;padding-left:70px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:grid;place-items:center}
+.pain{display:grid;gap:10px;margin-top:22px}
+.pain div{background:#fff;border:1px dashed #cbd5d1;border-radius:14px;padding:14px 18px;font-size:15.5px}
+.pain b{color:var(--red)}
+/* demo */
+.demo{background:linear-gradient(180deg,#0d3f3a,#0f766e);border-radius:28px;padding:26px 18px 30px;color:#eafffb;margin-top:26px;box-shadow:var(--sh)}
+.demo h2{color:#fff}.demo .lead{color:#bfe6df}
+.demo-box{background:#fff;color:var(--ink);border-radius:20px;padding:18px;margin-top:20px}
+.demo-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.upload{flex:1 1 220px;border:2px dashed #9fc6bf;border-radius:16px;padding:16px;text-align:center;background:#f4faf8;cursor:pointer}
+.upload:hover{border-color:var(--teal)}
+.upload b{color:var(--teal-d);display:block;font-size:16px}
+.upload span{font-size:13.5px;color:var(--mut)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.addform{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.addform label{font-size:13px;font-weight:700;color:var(--mut);display:block}
+.addform input,.addform select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:4px;background:#fff;min-height:46px}
+.addform .full{grid-column:1/-1}
+.report-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 6px}
+.report-head h3{font-size:19px}
+.total{font-size:15px;color:var(--mut)}.total b{font-size:26px;color:var(--teal-d)}
+.bars{display:grid;gap:8px;margin:14px 0}
+.bar{display:grid;grid-template-columns:74px 1fr 86px;gap:10px;align-items:center;font-size:14px}
+.bar .track{height:12px;background:var(--teal-l);border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--teal),#2dd4bf);border-radius:99px;transition:width .4s}
+.bar .amt{text-align:right;font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--mut);min-height:38px}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+th{background:#f4faf8;text-align:left;padding:11px 12px;color:var(--mut);font-size:13px;white-space:nowrap}
+td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:middle}
+td.amt,th.amt{text-align:right;font-weight:800;white-space:nowrap}
+.tag{display:inline-block;background:var(--teal-l);color:var(--teal-d);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.tag.warn{background:var(--amber-l);color:var(--amber)}
+.del{border:0;background:none;color:#9db3ad;font-size:18px;padding:6px}
+.del:hover{color:var(--red)}
+.demo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lock{position:relative}
+.lock:after{content:"Pro";position:absolute;top:-9px;right:-6px;background:var(--amber);color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:2px 8px}
+.demo-hint{font-size:13.5px;color:var(--mut);margin-top:12px}
+/* compare + pricing */
+.cmpwrap{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.cmp{min-width:640px}
+.cmp td,.cmp th{padding:13px 14px}
+.cmp .me{background:#f0faf7;font-weight:800;color:var(--teal-d)}
+.cmp .price{font-size:17px}
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:20px}
+.toggle button{border:0;background:none;border-radius:999px;padding:9px 20px;font-weight:800;color:var(--mut);min-height:42px}
+.toggle button.on{background:var(--teal);color:#fff}
+.plans{display:grid;gap:14px;margin-top:20px}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:24px;position:relative}
+.plan.hot{border-color:var(--teal);box-shadow:var(--sh)}
+.plan .pop{position:absolute;top:-13px;left:22px;background:var(--teal);color:#fff;font-size:12.5px;font-weight:900;border-radius:99px;padding:4px 12px}
+.plan h3{font-size:18px}
+.plan .p{font-size:38px;font-weight:900;color:var(--teal-d);margin:8px 0 2px}
+.plan .p small{font-size:15px;color:var(--mut);font-weight:600}
+.plan .save{color:var(--amber);font-weight:800;font-size:14px;min-height:22px}
+.plan ul{list-style:none;margin:14px 0 20px;display:grid;gap:8px;font-size:15px}
+.plan li:before{content:"✓ ";color:var(--teal);font-weight:900}
+.plan li.no{color:#a7b8b3}.plan li.no:before{content:"— ";color:#c3d0cc}
+.plan .btn{width:100%}
+.faq{display:grid;gap:10px;margin-top:22px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.faq summary{font-weight:800;cursor:pointer;font-size:16px}
+.faq p{color:var(--mut);margin-top:8px;font-size:15px}
+.final{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border-radius:28px;padding:40px 24px;text-align:center;margin:56px 0 20px}
+.final h2{color:#fff}.final p{color:#c9ece6;max-width:560px;margin:0 auto 22px}
+.final .btn{background:#fff;color:var(--teal-d)}
+footer{padding:34px 0 20px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line);margin-top:40px}
+footer .cols{display:grid;gap:16px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center}
+.sticky div{flex:1;font-size:13.5px;line-height:1.35}
+.sticky b{display:block;font-size:15px}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(440px,92vw);width:100%;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(10,35,32,.55)}
+.modal{padding:28px 24px;text-align:center}
+.modal .ic{font-size:40px}
+.modal h3{font-size:21px;margin:10px 0 8px}
+.modal p{color:var(--mut);font-size:15px;margin-bottom:18px}
+.modal .btn{width:100%;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:999px;padding:11px 20px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(min-width:720px){
+ body{padding-bottom:0}.sticky{display:none}
+ .nav nav{display:flex}.nav .cta{margin-left:0}
+ .grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(2,1fr)}
+ .plans{grid-template-columns:repeat(3,1fr);align-items:stretch}
+ .addform{grid-template-columns:130px 1fr 130px 150px auto;align-items:end}
+ .addform .full{grid-column:auto}
+ .demo{padding:36px 34px 40px}.demo-box{padding:24px}
+ footer .cols{grid-template-columns:2fr 1fr 1fr}
+ .hero{padding:64px 0 44px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="logo" href="#"><i>清</i>月月清</a>
+ <nav><a href="#demo">免費試整理</a><a href="#features">功能</a><a href="#compare">價格比較</a><a href="#pricing">方案</a><a href="#faq">常見問題</a></nav>
+ <a class="btn btn-p btn-s cta" href="#demo">免費整理第一個月</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <span class="badge">小店・工作室・接案者專用 <b>不用學會計</b></span>
+ <h1>拍下收據，<br>月底自動變<span class="hl">一張月報</span></h1>
+ <p class="sub">不用再把一疊收據、發票、停車單塞進鞋盒，月底熬夜打 Excel。平常拍照丟進來，月月清幫你分類、加總、抓重複與缺漏，月底一鍵產出月報表，直接交給會計師或記帳士。</p>
+ <div class="hero-cta">
+  <a class="btn btn-p" href="#demo">▶ 先用範例免費試整理</a>
+  <a class="btn btn-o" href="#pricing">看方案 NT$149 起</a>
+ </div>
+ <p class="hero-note">免費版每月 30 張・免綁卡・<b>示範在本機執行，照片不會上傳</b></p>
+ <div class="stats">
+  <div class="stat"><b>3 分鐘</b><span>整理完一個月收據（範例實測流程）</span></div>
+  <div class="stat"><b>NT$149</b><span>Pro 月費，約完整記帳系統的 1/3 以下</span></div>
+  <div class="stat"><b>0 科目</b><span>不用懂借貸、傳票與會計科目</span></div>
+ </div>
+</div></div>
+
+<section><div class="wrap">
+ <p class="kicker">你是不是也這樣</p>
+ <h2>月底最痛苦的，不是記帳，是「找收據」</h2>
+ <div class="pain">
+  <div>🧾 收據散在<b>皮夾、車上、LINE 相簿</b>，月底才發現少了好幾張</div>
+  <div>📱 員工代墊先拍照傳群組，<b>沒人整理、沒人核對</b>，報銷吵半天</div>
+  <div>🧮 交給記帳士的是一袋單據，<b>對方還要再收整理費</b>，你也不知道錢花去哪</div>
+  <div>💸 完整記帳軟體每月 NT$399–750 起，還要學科目與傳票，<b>只用一成功能</b></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <p class="kicker">怎麼用</p>
+ <h2>三步驟，月底不再熬夜</h2>
+ <div class="grid grid3 steps">
+  <div class="card step"><h3>拍照丟進來</h3><p>收據、發票、停車單、加油單，拿到就拍。批次上傳也行，不用當下分類。</p></div>
+  <div class="card step"><h3>確認金額與分類</h3><p>系統先整理好日期、店家、金額與分類，你滑一下確認；重複的、金額怪怪的會先提醒你。</p></div>
+  <div class="card step"><h3>一鍵產出月報</h3><p>分類加總、明細表、會計師整理包一次完成。自己看得懂花去哪，交件也不用再解釋。</p></div>
+ </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+ <div class="demo">
+  <p class="kicker" style="color:#7fe3d2">免費互動示範</p>
+  <h2>現在就試：把收據整理成月報</h2>
+  <p class="lead">下面是 2026 年 12 月的範例收據（小吃店）。你可以上傳自己的收據照片預覽、新增一筆、刪除、篩選分類，並免費匯出 CSV。所有操作只在你的裝置上進行。</p>
+  <div class="demo-box">
+   <div class="demo-tools">
+    <label class="upload" for="fileIn"><b>📷 上傳收據照片</b><span>點此選擇照片（可多選）・本機預覽不上傳</span></label>
+    <input type="file" id="fileIn" accept="image/*" multiple hidden>
+    <button class="btn btn-o btn-s" id="resetBtn" type="button">↺ 還原範例</button>
+   </div>
+   <div class="thumbs" id="thumbs"></div>
+   <form class="addform" id="addForm">
+    <div><label>日期<input type="date" id="fDate" required></label></div>
+    <div><label>店家 / 說明<input type="text" id="fStore" placeholder="例如：全聯、加油站" required></label></div>
+    <div><label>分類<select id="fCat"></select></label></div>
+    <div><label>金額（NT$）<input type="number" id="fAmt" min="1" placeholder="0" required></label></div>
+    <button class="btn btn-p full" type="submit">＋ 加入月報</button>
+   </form>
+   <div class="report-head">
+    <h3>📊 2026 年 12 月支出月報</h3>
+    <p class="total">共 <span id="cnt">0</span> 張・合計 <b id="sum">NT$0</b></p>
+   </div>
+   <div class="bars" id="bars"></div>
+   <div class="filters" id="filters"></div>
+   <div class="tblwrap"><table>
+    <thead><tr><th>日期</th><th>店家 / 說明</th><th>分類</th><th class="amt">金額</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table></div>
+   <div class="demo-actions">
+    <button class="btn btn-p btn-s" id="csvBtn" type="button">⬇ 免費匯出 CSV</button>
+    <button class="btn btn-o btn-s lock" data-lock="會計師整理包（PDF）" type="button">📄 會計師整理包 PDF</button>
+    <button class="btn btn-o btn-s lock" data-lock="重複收據偵測" type="button">🔍 重複偵測</button>
+    <button class="btn btn-o btn-s lock" data-lock="缺漏與異常提醒" type="button">🔔 缺漏提醒</button>
+   </div>
+   <p class="demo-hint">免費版可整理與匯出 CSV；PDF 整理包、重複偵測、缺漏提醒為 Pro 功能（點按看說明）。示範不會收款、不會上傳你的照片。</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+ <p class="kicker">功能</p>
+ <h2>只做一件事，做到比整套系統順手</h2>
+ <p class="lead">完整記帳軟體什麼都有，但你要的只是把收據變月報。月月清把這一件事做完整：</p>
+ <div class="grid grid3">
+  <div class="card"><div class="ic">📷</div><h3>批次拍照上傳</h3><p>一次丟十幾張，逐張確認金額與分類，不用一張一張建檔。</p></div>
+  <div class="card"><div class="ic">🗂️</div><h3>小店分類模板</h3><p>食材、包材、水電、租金、行銷……依行業先備好分類，也可自訂。</p></div>
+  <div class="card"><div class="ic">👯</div><h3>重複收據偵測</h3><p>同一張拍兩次、員工重複報銷，系統先抓出來提醒，不重複入帳。</p></div>
+  <div class="card"><div class="ic">🔔</div><h3>缺漏與異常提醒</h3><p>固定支出這個月沒出現、金額突然暴增，月底前先告訴你。</p></div>
+  <div class="card"><div class="ic">📦</div><h3>會計師整理包</h3><p>月報 PDF＋明細 Excel＋憑證清單打包，記帳士打開就能接著做。</p></div>
+  <div class="card"><div class="ic">📈</div><h3>分類預算看板</h3><p>每個分類花多少、比上月多還少，一眼看懂，不用看財務報表。</p></div>
+  <div class="card"><div class="ic">👥</div><h3>員工代墊收集</h3><p>員工拍照上傳、你核准，月底自動彙總每人代墊金額。</p></div>
+  <div class="card"><div class="ic">🔎</div><h3>搜尋與標籤</h3><p>用店家、金額、標籤找舊收據，報稅、對帳、查帳不用翻鞋盒。</p></div>
+  <div class="card"><div class="ic">🔒</div><h3>資料隨時帶走</h3><p>CSV／Excel 隨時匯出，不綁約、不綁系統，停用也能帶走全部資料。</p></div>
+ </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+ <p class="kicker">價格比較</p>
+ <h2>為什麼只要 NT$149？因為我們不賣你用不到的</h2>
+ <p class="lead">台灣常見雲端記帳入門價約 NT$399–750/月，功能包含傳票、三大報表、進銷存等整套系統。月月清只做收據月報，所以更便宜、也更快上手。需要完整會計與申報，請繼續用它們或交給專業人士。</p>
+ <div class="cmpwrap"><table class="cmp">
+  <thead><tr><th>比較</th><th class="me">月月清 Pro</th><th>財報雲</th><th>藍途記帳 Lite</th><th>鼎新 A1 雲端會計</th></tr></thead>
+  <tbody>
+   <tr><td>公開入門價</td><td class="me price">NT$149/月</td><td>NT$399/月起</td><td>年繳 NT$9,000（約 NT$750/月）</td><td>NT$700/月</td></tr>
+   <tr><td>定位</td><td class="me">收據照片 → 月報</td><td>完整雲端記帳</td><td>完整雲端記帳</td><td>會計＋可擴充 ERP</td></tr>
+   <tr><td>拍照整理收據</td><td class="me">✓ 核心功能</td><td>✓ App 拍照辨識</td><td>官網載無內建 AI 辨識</td><td>✓ AI 憑證辨識</td></tr>
+   <tr><td>要學會計科目</td><td class="me">不用</td><td>需理解帳務概念</td><td>主打不懂會計可用</td><td>雲端會計需懂科目</td></tr>
+   <tr><td>傳票／三大報表／申報</td><td class="me">不做（交給會計師）</td><td>✓（申報加購）</td><td>✓ 報表（不做申報）</td><td>✓（模組加購）</td></tr>
+   <tr><td>加購方式</td><td class="me">一價全含</td><td>模組各 +NT$200–700</td><td>按帳本計價</td><td>模組各 NT$600–800</td></tr>
+  </tbody>
+ </table></div>
+ <p class="demo-hint">競品價格與功能整理自各廠商公開頁面（2027-01-01 查證），實際以官網公告為準；功能範圍不同，請依需求選擇。</p>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+ <p class="kicker">方案</p>
+ <h2>先免費整理第一個月，好用再升級</h2>
+ <div class="toggle" role="tablist">
+  <button id="tMonthly" class="on" type="button">月繳</button>
+  <button id="tYearly" type="button">年繳省 20%</button>
+ </div>
+ <div class="plans">
+  <div class="plan">
+   <h3>免費版</h3><p class="p">NT$0<small> /月</small></p><p class="save">免綁卡</p>
+   <ul><li>每月 30 張收據</li><li>分類月報表</li><li>CSV 匯出</li><li class="no">會計師整理包 PDF</li><li class="no">重複偵測與缺漏提醒</li></ul>
+   <a class="btn btn-o" href="#demo">免費試整理</a>
+  </div>
+  <div class="plan hot">
+   <span class="pop">最多人選</span>
+   <h3>Pro</h3><p class="p">NT$<span data-m="149" data-y="119">149</span><small> /月</small></p><p class="save" data-save>年繳每月只要 NT$119</p>
+   <ul><li>每月 300 張收據</li><li>批次上傳＋分類模板</li><li>會計師整理包（PDF＋Excel）</li><li>重複偵測、缺漏與異常提醒</li><li>分類預算看板、搜尋標籤</li></ul>
+   <button class="btn btn-p" data-lock="Pro 方案" type="button">升級 Pro</button>
+  </div>
+  <div class="plan">
+   <h3>店家版</h3><p class="p">NT$<span data-m="299" data-y="239">299</span><small> /月</small></p><p class="save" data-save>年繳每月只要 NT$239</p>
+   <ul><li>Pro 全部功能</li><li>多店／多帳本</li><li>3 位成員與權限</li><li>員工代墊收集與核准</li><li>每月自動提醒交收據</li></ul>
+   <button class="btn btn-o" data-lock="店家版方案" type="button">升級店家版</button>
+  </div>
+ </div>
+ <p class="demo-hint">示範頁面：升級按鈕僅顯示說明，不會收款。正式上線前將公布退費與資料保存條款。</p>
+</div></section>
+
+<section><div class="wrap">
+ <p class="kicker">適合誰</p>
+ <h2>這些人，月底最有感</h2>
+ <div class="grid grid2">
+  <div class="card"><div class="ic">🍜</div><h3>小吃店、咖啡店、零售小店</h3><p>食材、包材、水電瓦斯單據多，先拍照、月底一張表看清成本。</p></div>
+  <div class="card"><div class="ic">🎨</div><h3>工作室與接案者</h3><p>專案支出、代墊、交通餐費分標籤，結案對帳不用翻聊天紀錄。</p></div>
+  <div class="card"><div class="ic">🛒</div><h3>團購主、電商賣家</h3><p>進貨、運費、包材、廣告費分類彙總，每月毛利自己先估。</p></div>
+  <div class="card"><div class="ic">🧑‍💼</div><h3>有記帳士、但不想交一袋單據的人</h3><p>整理包直接寄出，對方省時間，你也看得懂自己花了什麼。</p></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <p class="kicker">常見問題</p>
+ <h2>先回答你最想問的</h2>
+ <div class="faq">
+  <details><summary>我完全不懂會計，可以用嗎？</summary><p>可以。月月清只用「分類」不用會計科目，你只要確認日期、店家、金額，月報自動加總。正式帳務與申報仍建議交給會計師或記帳士。</p></details>
+  <details><summary>它會取代我的記帳士嗎？</summary><p>不會，也不應該。月月清負責把收據整理成乾淨的月報與整理包，讓記帳士不用再花時間整理單據；申報與稅務判斷仍由專業人士負責。</p></details>
+  <details><summary>照片會上傳到哪裡？安全嗎？</summary><p>本示範頁完全在本機執行，照片不會離開你的裝置。正式版上線前會公布儲存位置、加密、保存期限與刪除方式，並提供隨時匯出與刪除。</p></details>
+  <details><summary>免費版夠用嗎？</summary><p>每月 30 張以內、只需要分類月報與 CSV 的小店夠用。單據多、需要整理包與提醒，再升級 Pro（NT$149/月）。</p></details>
+  <details><summary>跟財報雲、藍途、鼎新 A1 有什麼不同？</summary><p>它們是完整記帳／ERP 系統（傳票、報表、進銷存、申報模組），入門約 NT$399–750/月起並有模組加購。月月清只做收據月報一件事，所以更便宜、不用學整套系統。</p></details>
+  <details><summary>可以隨時取消嗎？資料帶得走嗎？</summary><p>可以。CSV／Excel 隨時匯出，取消後仍可下載歷史月報（正式條款上線前公布）。</p></details>
+ </div>
+</div></section>
+
+<div class="wrap"><div class="final">
+ <h2>這個月的收據，現在就整理完</h2>
+ <p>先用範例免費試一次：上傳、確認、產出月報。好用，再用 NT$149 把每個月的月底還給自己。</p>
+ <a class="btn" href="#demo">免費試整理 →</a>
+</div></div>
+
+<footer><div class="wrap cols">
+ <div><a class="logo" href="#"><i>清</i>月月清</a><p style="margin-top:10px">收據照片月報整理工具（示範版，未正式發布）。本工具提供支出整理與月報彙總，不取代會計師、記帳士之專業判斷與正式申報責任；稅務事項請依最新法規與專業意見確認。</p></div>
+ <div><b>產品</b><p><a href="#demo">免費試整理</a><br><a href="#features">功能</a><br><a href="#pricing">方案</a></p></div>
+ <div><b>比較</b><p><a href="#compare">價格比較</a><br><a href="#faq">常見問題</a></p></div>
+</div></footer>
+
+<div class="sticky">
+ <div><b>免費整理第一個月</b>Pro NT$149/月起・免綁卡</div>
+ <a class="btn btn-p btn-s" href="#demo">開始試用</a>
+</div>
+
+<dialog id="lockDlg"><div class="modal">
+ <div class="ic">🔒</div>
+ <h3 id="lockTitle">Pro 功能</h3>
+ <p id="lockText">此功能在 Pro 方案解鎖（NT$149/月，年繳 NT$119/月）。目前為示範頁面，不會收款；你可以先用免費版整理並匯出 CSV。</p>
+ <button class="btn btn-p" id="lockOk" type="button">知道了，先用免費版</button>
+ <button class="btn btn-o" id="lockPrice" type="button">看方案比較</button>
+</div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS=["食材進貨","包材耗材","水電瓦斯","租金","交通油資","行銷廣告","人事餐費","其他"];
+const SAMPLE=[
+ ["2026-12-02","全聯福利中心","食材進貨",1840],["2026-12-03","傳統市場阿婆菜攤","食材進貨",960],
+ ["2026-12-05","台電電費","水電瓦斯",3210],["2026-12-06","店面租金","租金",28000],
+ ["2026-12-08","包裝材料行","包材耗材",1250],["2026-12-10","中油加油站","交通油資",900],
+ ["2026-12-12","全聯福利中心","食材進貨",2210],["2026-12-15","外送平台廣告","行銷廣告",1500],
+ ["2026-12-18","員工餐費","人事餐費",780],["2026-12-20","自來水費","水電瓦斯",640],
+ ["2026-12-22","傳統市場阿婆菜攤","食材進貨",1120],["2026-12-26","停車費","交通油資",240]
+].map((r,i)=>({id:i+1,date:r[0],store:r[1],cat:r[2],amt:r[3]}));
+let data=JSON.parse(JSON.stringify(SAMPLE)),filter="全部",nextId=100;
+const $=s=>document.querySelector(s),fmt=n=>"NT$"+n.toLocaleString("zh-TW");
+const fCat=$("#fCat");CATS.forEach(c=>fCat.add(new Option(c,c)));
+$("#fDate").value="2026-12-28";
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function render(){
+ const rows=data.filter(r=>filter==="全部"||r.cat===filter).sort((a,b)=>a.date.localeCompare(b.date));
+ $("#rows").innerHTML=rows.length?rows.map(r=>`<tr><td>${r.date.slice(5).replace("-","/")}</td><td>${r.store}${r.pending?' <span class="tag warn">待確認</span>':""}</td><td><span class="tag">${r.cat}</span></td><td class="amt">${fmt(r.amt)}</td><td><button class="del" data-del="${r.id}" aria-label="刪除">✕</button></td></tr>`).join(""):'<tr><td colspan="5" style="text-align:center;color:var(--mut)">這個分類還沒有收據</td></tr>';
+ const sum=data.reduce((s,r)=>s+r.amt,0);$("#sum").textContent=fmt(sum);$("#cnt").textContent=data.length;
+ const byCat={};data.forEach(r=>byCat[r.cat]=(byCat[r.cat]||0)+r.amt);
+ const max=Math.max(...Object.values(byCat),1);
+ $("#bars").innerHTML=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="bar"><span>${c}</span><div class="track"><div class="fill" style="width:${Math.round(v/max*100)}%"></div></div><span class="amt">${fmt(v)}</span></div>`).join("");
+ $("#filters").innerHTML=["全部",...CATS.filter(c=>byCat[c])].map(c=>`<button type="button" class="chip ${c===filter?"on":""}" data-f="${c}">${c}</button>`).join("");
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{data=data.filter(r=>r.id!=b.dataset.del);render();toast("已刪除一筆，月報已更新")});
+ document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+}
+$("#addForm").addEventListener("submit",e=>{e.preventDefault();
+ const amt=+$("#fAmt").value,store=$("#fStore").value.trim();
+ if(!store||!amt)return;
+ const dup=data.some(r=>r.store===store&&r.amt===amt&&r.date===$("#fDate").value);
+ data.push({id:nextId++,date:$("#fDate").value,store,cat:fCat.value,amt});filter="全部";render();
+ toast(dup?"⚠️ 這筆與既有收據相同日期、店家與金額，可能是重複（Pro 可自動偵測）":"已加入月報 ✓");
+ e.target.reset();$("#fDate").value="2026-12-28";});
+$("#fileIn").addEventListener("change",e=>{
+ const files=[...e.target.files];if(!files.length)return;
+ files.forEach(f=>{const img=document.createElement("img");img.src=URL.createObjectURL(f);img.alt="收據照片預覽";$("#thumbs").appendChild(img)});
+ $("#fStore").focus();toast(`已載入 ${files.length} 張照片預覽，請在下方確認店家、分類與金額後加入月報`);
+});
+$("#resetBtn").onclick=()=>{data=JSON.parse(JSON.stringify(SAMPLE));filter="全部";$("#thumbs").innerHTML="";render();toast("已還原範例收據")};
+$("#csvBtn").onclick=()=>{
+ const csv="\ufeff日期,店家/說明,分類,金額\n"+data.map(r=>[r.date,`"${r.store.replace(/"/g,'""')}"`,r.cat,r.amt].join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="2026-12-支出月報.csv";a.click();toast("CSV 已下載 ✓");
+};
+const dlg=$("#lockDlg");
+document.querySelectorAll("[data-lock]").forEach(b=>b.onclick=()=>{$("#lockTitle").textContent=b.dataset.lock+"・Pro 解鎖";dlg.showModal()});
+$("#lockOk").onclick=()=>dlg.close();
+$("#lockPrice").onclick=()=>{dlg.close();location.hash="#pricing"};
+function setBilling(yearly){
+ $("#tMonthly").classList.toggle("on",!yearly);$("#tYearly").classList.toggle("on",yearly);
+ document.querySelectorAll("[data-m]").forEach(el=>el.textContent=yearly?el.dataset.y:el.dataset.m);
+ document.querySelectorAll("[data-save]").forEach((el,i)=>{const y=[119,239][i];el.textContent=yearly?`年繳 NT$${(y*12).toLocaleString()}，省 20%`:`年繳每月只要 NT$${y}`});
+}
+$("#tMonthly").onclick=()=>setBilling(false);$("#tYearly").onclick=()=>setBilling(true);
+render();
+</script>
+<section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>購買前，先講清楚</h2><ul><li><b>價格：</b>頁面標示為方案價格，正式收款前會再明示總價、期間與包含功能，不會偷偷加價。</li><li><b>退費與取消：</b>目前為預覽、尚未收款、不會自動扣款；正式推出時，退費與取消方式會寫在付款頁，確認後再付。</li><li><b>個資：</b>只蒐集提供服務需要的資料，不販售名單；正式推出時提供刪除與匯出方式。</li><li><b>效果：</b>不保證業績、排名、及格或特定結果；先用免費版確認適合再付費。</li><li><b>客服與合約：</b>客服信箱 muuuselab@gmail.com；正式推出時提供服務期間與發票資訊；不綁長約的方案會在價格區標明。</li></ul></section><section style="max-width:880px;margin:24px auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7"><h2>服務條款・隱私政策・退費政策（範本）</h2><p><b>服務條款：</b>本服務依頁面標示之方案與期間提供；使用者應提供正確資料並自行確認送出內容；不保證業績、排名、及格或特定結果；違反法令或濫用服務得暫停使用。</p><p><b>隱私政策：</b>僅蒐集提供服務必要之資料，不販售個人資料；使用者得請求查詢、更正、匯出與刪除；正式推出時公告保存期間，聯絡窗口 muuuselab@gmail.com。</p><p><b>退費政策：</b>正式收款前於付款頁明示退費條件、申請方式與處理天數；未開始使用之方案得申請退費，已使用期間依比例或方案約定處理。</p><p>※ 以上為範本，上線收款前須經律師審閱並依實際營運主體、付款方式與服務內容定稿。</p></section><footer data-muuse-lab-footer style="max-width:880px;margin:0 auto;padding:20px;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7;font-size:15px"><p>Muuse Lab ｜ <a href="../">產品目錄</a> ｜ 客服信箱：<a href="mailto:muuuselab@gmail.com">muuuselab@gmail.com</a></p></footer></body>
+</html>
